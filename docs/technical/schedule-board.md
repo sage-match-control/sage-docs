@@ -174,8 +174,19 @@ card with a mark takes `.team-tint`, a gradient from the left team's colour to t
 edge and chip keep the bracket's colour. The colour key is
 `CAT_META` with one entry per bracket, keyed `G<n>`, and `PO` for every
 playoff; a bracket with no entry reads `BR <n>` in grey. A team cell keeps its
-chips on one line (`.cell.team`). The rest of this section describes category-coloured
-events.
+chips on one line (`.cell.team`).
+
+A team event with a second round robin keys its Round 2 brackets `R2-<n>` (from `events.json`'s
+`round2`; with no entry `R2 <n>` in grey), and a tiebreaker match `TB` (*Tiebreaker* in grey without
+an entry). A team event with division colours (`events.json`'s `divisions`, read as
+`EventConfig.divisionColors`) marks every match of a listed division with the division's colour: a
+7px stripe down the cell's left edge in place of the bracket's (4px on paper) and a chip with the row's
+`divisionLabel` (`Select · A`, `Prime`) in place of the bracket chip, whose bracket it names; the
+cell's tint and the legend still key the bracket. The board sets `--div` and `--div-text` on the cell
+and adds `.div`, whose chip row wraps rather than run off a narrow cell. Such a match that isn't needed
+(a Prime XD decider once its matchup is 2–0) reads **Not needed** in words in place of its score
+(`.fo-not-needed`), greyed, on screen and in print. A division the map lacks, and every event without
+the map, shows none of this. The rest of this section describes category-coloured events.
 
 Read directly off the color-coded SCHEDULE tab of the source spreadsheet so
 the wall display and the workbook's own printed schedule agree. These are

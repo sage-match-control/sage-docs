@@ -37,6 +37,25 @@ has been replaced.
 
 ---
 
+## [2.110.0] — 2026-11-30
+
+### Added
+
+- [Event data config](technical/event-data-config.md): three team-event settings, `pointMeasure`
+  (`"differential"` or `"quotient"`), `round2` (the Round 1 brackets feeding each Round 2 bracket) and
+  `divisions` (a colour per division).
+
+### Changed
+
+- [Schedule board](features/schedule-board.md) and its [technical page](technical/schedule-board.md): a
+  second round of brackets has its own colours and chips (**R2 1** …), a tiebreaker match reads
+  **Tiebreaker**, and an event with divisions marks every card with its division's colour, a stripe and a
+  chip (**Select · A**, **Prime**), on screen and on paper; a Prime XD decider reads **XD decider**, and
+  **Not needed** once its matchup ends 2–0.
+- [Site engine](technical/site-engine.md): `bracketKeyOf` reads a bracket named by a capitalised word
+  (`Prime`); `EventConfig` carries `round2` and `divisionColors`; the board's rows carry `division` and
+  `divisionLabel`, and its categories `R2-<n>` and `TB`.
+
 ## [2.109.0] — 2026-11-30
 
 ### Changed

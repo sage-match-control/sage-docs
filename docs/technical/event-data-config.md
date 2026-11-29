@@ -118,6 +118,26 @@ default).
   sends two teams level on wins and at 1–1 head-to-head straight to **Tied**,
   skipping the head-to-head quotient. Anything else keeps the quotient.
   `sage-tools-api` never reads it.
+- `pointMeasure` (team events only, optional): `"differential"` (points for minus
+  points against) or `"quotient"`, the default. It picks which of the two the
+  public pages show beside PF and PA and which a ranking compares; Control Center
+  shows both. The Pampanga Inter-Club sets `"differential"`. `sage-tools-api`
+  never reads it.
+- `round2` (team events only, optional): a second round robin fed by the first
+  round's bracket winners, `{ "<Round 2 bracket>": ["<Round 1 bracket>", ...] }`
+  (`"1": ["A", "B", "C"]`). A match whose side is a Round 2 slot (`RR2-A`, or
+  `RR2-A3` once a team is typed in) belongs to the Round 2 bracket listing its
+  slot's letter or its typed team's Round 1 bracket; the schedule board colours it
+  as `R2-<n>`. Malformed entries are dropped with a console warning on the page.
+  `sage-tools-api` never reads it.
+- `divisions` (team events only, optional): a hex colour per division, keyed by
+  `STANDINGSCSV`'s `division` column (`"Select": "#3E5C76"`). Every match of a
+  listed division carries the colour as a stripe and a chip on the schedule
+  board, on screen and in print. A placeholder side's division comes from its
+  slot: a bracket the slot names (`QF-1A`), else the one division whose initial
+  the slot starts with (`SF-S1`); on a day with one division, every side has it.
+  Not `display.divisions`, a standard event's labels. `sage-tools-api` never
+  reads it.
 - `teamScoring` (team events only, optional) is the event's scoring rule.
   `"points"`, the default, decides a matchup on total points and ranks a
   bracket on points scored. `"games"` decides a matchup on matches won and then

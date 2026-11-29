@@ -206,10 +206,33 @@ tiebreaker row with no `matchUp` is always counted. The API's completion stamp a
 rule ([Sync pipeline § Facility completion](sync-pipeline.md#facility-completion)).
 
 `domain/brackets.js` keys a team's bracket from `STANDINGSCSV`'s `bracket`: `bracketKeyOf` gives a
-number (`"1"` → `1`) or one upper-case letter (`"a"` → `"A"`), and anything else (blank, `#N/A`,
-`AB`) is no bracket. `compareBrackets` sorts no bracket first, then numbers by value, then letters
-A–Z. A lettered bracket reads **Bracket A** wherever a numbered one reads **Bracket 1**, and the
-schedule board's category for it is `GA`.
+number (`"1"` → `1`), one upper-case letter (`"a"` → `"A"`) or a capitalised word as written
+(`"Prime"`, the Pampanga Inter-Club's one Prime bracket), and anything else (blank, `#N/A`, `AB`,
+`PRIME`) is no bracket. `compareBrackets` sorts no bracket first, then numbers by value, then letters
+and words A–Z. A lettered bracket reads **Bracket A** wherever a numbered one reads **Bracket 1**, and the
+schedule board's category for it is `GA` (`GPrime` for the word).
+
+A team event with a second round robin or with divisions
+([Pampanga Inter-Club](../specs/not-started/pampanga-interclub-year-end-2026-spec.md) §4.1) carries
+two more settings on `EventConfig`, read by `eventConfigFrom`:
+
+- `round2`, from `events.json`'s `round2`: Round 2 bracket number → the Round 1 bracket letters whose
+  winners play in it (`{ "1": ["A", "B", "C"] }`); a key that isn't a number or a value that isn't a
+  list of letters is dropped with a warning, `{}` without it.
+- `divisionColors`, from `events.json`'s `divisions`: division → hex colour, kept as `teamColors` is
+  (hex only, `{}` without it). Not `display.divisions`, a standard event's labels.
+
+`domain/schedule-grid.js` reads both on a team day. `buildScheduleData`'s `round2` option gives a match
+whose side is in the `RR2` stage (`RR2-A`, or `RR2-A3` once A3 is typed in) the category `R2-<n>`: the
+Round 2 bracket listing its slot's letter, or its typed team's Round 1 bracket; without a listing it
+stays `PO`. A side in the `TB` stage (a tiebreaker match, `TB-P1`) takes `TB`. Every team row carries
+`division` and `divisionLabel`: the division of its side's team from `STANDINGSCSV`'s `division`
+column (read by the board itself, not `rowsToStandings`); on a day with one division, that one; for a
+placeholder, the division of a bracket its slot names (`QF-1A`: bracket A's teams') or the one division
+whose initial the slot starts with (`SF-S1`: Select); else `null`. The label adds a group-stage match's
+bracket (`Select · A`) unless it is the division's own name (`Prime`). A `_TB` match whose division is
+`Prime` is that division's XD decider, so its pair label is **XD decider** rather than **TB**; whether
+it is needed is the usual `deciders.js` rule.
 
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages
