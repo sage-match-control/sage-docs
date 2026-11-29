@@ -1,9 +1,9 @@
 # Spec — Pampanga Pickleball Club Inter-Club Tournament, Year-End 2026
 
 > **Status: not started.** Written 2026-11-29 from the organiser's pubmats and the owner's answers
-> in chat that day (§7). It holds the event, its three divisions, their formats and rules, the
+> in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
 > workbook contract the site is built against (§4.1), the Day 1 workbook's first read (§4.2), the
-> labels (§4.3), what the engine does not do yet (§5) and the build's phases (§6); §8 lists the
+> labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's phases (§7); §9 lists the
 > questions still open. Each phase's edits, checks and fixture follow the
 > [event spec template](../event-spec-template.md).
 >
@@ -408,12 +408,18 @@ change, built test-first as its own phase before the pages (template §1.2).
    - Prime: matchups won, **match points** (3/2/1/0), a point differential from **MD and WD
      only**, a two-team fallback for teams that never met, and a multi-team head-to-head step that
      applies only when every tied team met every other.
-   - **Point differential or quotient** will be a setting the owner can switch (to be talked
-     through later). It is the case the not-started [Ranking rules](ranking-rules-spec.md) spec
-     waits for: standings ordered by a list of named rules in `events.json` instead of another
-     ranker in the engine.
-   - The Standings table shows point differential (Prime for certain; Choice and Select with the
-     setting above).
+   - **Point differential or quotient is a new event setting** in `events.json`,
+     `"pointMeasure": "differential" | "quotient"`. Without it an event keeps today's quotient, so
+     every past event is unchanged; this event sets `"differential"`. It decides which of the two the
+     public pages (the Hub, the board and the wall screens) show, and which the ranking uses where it
+     compares points. It is the first step towards the not-started
+     [Ranking rules](ranking-rules-spec.md) spec, which waits for an organiser like this one:
+     standings ordered by a list of named rules in `events.json` instead of another ranker in the
+     engine.
+   - The public Standings table keeps **PF and PA** and shows the event's measure beside them: for
+     this event W–L for matchups, W–L for matches, PF, PA and PD.
+   - **Control Center always shows both**, point differential and quotient, whatever the setting,
+     so the operator can answer either question.
 5. **Scoring.** `events.json`'s `scoring` (`{ to: 11, winBy: 1, podiumWinBy: 2 }`) already covers
    win-by-1 and the podium's win-by-2. The cap at 15 is left to the referee, so nothing is added
    for it. In every division the win-by-2 matches are the Gold and Bronze matchups' only, which is
@@ -436,9 +442,133 @@ column, the Round 2 and `TB` stages, and Prime's decider rows.
 
 ---
 
-## 6. Phases
+## 6. The screens
 
-**Everything in §5 is needed for the event (Q19): nothing is left out.** The phases are ordered so
+Eighteen courts is more than any screen SAGE runs today was laid out for. This section is what each
+screen shows on Day 1, decided with the owner on 29 Nov against mockups on the owner's Design canvas
+("Inter-Club Day 1 wall screens"). Day 2 uses the same screens, with Day 2's day key in each link.
+Everything marked **New** is built; everything else exists.
+
+### 6.1 The screens and their links
+
+Every link is under `https://sage-match-control.github.io/events/pampanga-interclub-2026/`, except
+the two tools. Four pages, seven links, twelve open tabs.
+
+| Screen | Scaling | Shows | Link |
+| --- | --- | --- | --- |
+| 49" ultrawide, 3840×1080 | 100% | Schedule, courts 1–12 (crowd) | `schedule.html?day=pampanga-interclub-day1&courts=1-12&wall=1` |
+| 29" ultrawide, 2560×1080, beside it | 100% | Schedule, courts 13–18 (crowd) | `schedule.html?day=pampanga-interclub-day1&courts=13-18&wall=1` |
+| 43" 4K TV #1 | 225% | Live matches (crowd) | `index.html?wall=live` |
+| 43" 4K TV #2 | 200% | Standings: Round 1, Round 2, Playoffs (crowd) | `index.html?wall=standings` |
+| 32" TV, 1920×1080, at the desk | 100% | The operator board | `schedule.html?day=pampanga-interclub-day1&halves=1&staff=1` |
+| Laptop, 1920×1080 | 100% | Control Center, Live Matches | `/tools/control-center` |
+| 24" monitor, 1920×1080, left 2/3 | 100% | Control Center, Mission Control | `/tools/control-center` (a second window) |
+| 24" monitor, right 1/3, top | 100% | The clock | `/tools/clock?title=Pampanga%20Inter-Club%20Tournament` |
+| 24" monitor, right 1/3, below | 100% | What the crowd sees | A small Chrome window, one tab for each of the four crowd links |
+
+`?day=`, `?courts=`, `?staff=1` and the clock's `?title=` exist. `wall=`, `halves=` and `view=`
+(§6.2) are **New**. `staff=1` shows the not-checked-in marks only in a browser with Control Center
+open and signed in, so the 32" is best an extra display of the laptop. The Hub opens on today's day
+by itself.
+
+### 6.2 The crowd screens (New)
+
+All four use the event's cream palette (§4) and size their text from the screen, so the scaling in
+§6.1 need only be roughly right.
+
+- **Schedule wall** (`schedule.html?wall=1`): the board with larger type, the current time slot and
+  the next three only, following the time. Each cell: the pair (WD, MD, XD), the bracket, both teams
+  with a club logo and their players underneath, and the live score; live in orange, finished in
+  olive with **Final**. The 29" sets its text about 18% larger, so the two ultrawides read the same
+  size on the glass.
+- **Live matches wall** (`index.html?wall=live`): all 18 courts in two columns, courts 1–9 and
+  10–18, always in court order. Each court is a face-off card: court number, pair and bracket on the
+  left; the two teams facing each other, each with its logo and team name, and the score between
+  them; under each team its **players, the most prominent text on the card** after the score, with
+  "vs" between; the matchup score on the right. An idle court reads **No match playing**, as the Live
+  Matches view does today.
+- **Standings wall** (`index.html?wall=standings`), three views it moves through by itself:
+  **Round 1** (all 14 brackets in rows of four, the last row's two brackets centred), **Round 2** (its
+  four brackets in a 2×2 grid, each team with "Winner of A" under it) and **Playoffs** (a bracket
+  tree). Every table shows Matchups and Matches (won–lost), PF, PA and the event's measure (PD,
+  §5.4); the leader of each bracket is marked. The tree runs left to right: the four Round 2
+  winners ("Winner of Bracket 1"), the semifinals, then Gold with Bronze below it. Each semifinal and
+  medal box is a small table, a row per team and columns WD, MD, XD and **Won**, the live match in
+  orange; a path still alive is a dark line, a team that is out fades, a slot not yet decided is
+  dashed. It moves to Round 2 when Round 1's last matchup is played, and to the Playoffs when Round 2
+  ends. `&view=round1|round2|playoffs` fixes one view: the backup if the override (§6.5) is not ready.
+
+### 6.3 The desk (New)
+
+- **Operator board** (`schedule.html?halves=1`): courts 1–9 over courts 10–18 on one 1920×1080
+  screen, each half its own grid of the same time slots, so a row in the top half always matches the
+  row below. Each cell: match number, pair, the two team codes, the score, and a red dot when a
+  player is not checked in (the staff view). Colour by state: done, in play, not started; the
+  current slot is outlined in both halves. The halves share one scroll position: scrolling either
+  moves both. It follows the time by itself; after the operator scrolls away, a **Back to now**
+  button shows, and it returns by itself after a minute.
+- **Live Matches in two columns**: Control Center's Live Matches tab lays its court rows out in two
+  columns, courts 1–9 and 10–18, on a wide screen (one on a narrow one), so all 18 fit 1920×1080
+  without scrolling. Nothing else about the tab changes: the court cell still opens Court Control.
+- **What the crowd sees**: no build. A small Chrome window of four tabs, the crowd links, switched
+  with Ctrl+1 to Ctrl+4. It shows what each link renders on the operator's own PC, not whether the TV
+  itself is on: a check that a screen is up is for a later event, as it needs the live Worker.
+
+### 6.4 The Hub on a phone
+
+- **Match Finder, a team searched (New card):** the team name, then the roster (its WD, MD and XD
+  pairs), then a summary card, then the matchup cards as today. The card is the team version of
+  the standard events' pair summary (`views/pair-summary.js`): a dark block with **Playing now** and
+  the courts, or **Next matchup** with its time and courts, the opponent and the matchup score; the
+  division and the round and bracket; a status (Playing now, In Round 2, In the Semifinals,
+  Champions, Did not advance); the rank ("#1 of 4 in Round 2 · Bracket 2"); Matchups, Matches, PF,
+  PA and the event's measure; and **Progression**, a row per stage reached (Round 1, Round 2, the
+  semifinal, the medal match) with where the team finished or what is next.
+- **Match Finder, a player searched (New card):** the player's name and tags, then the team's roster
+  with the player marked (as today), then **the same team summary card** as a team search (the owner's
+  choice: it says more than a card of the player's own pair would), then the player's matches, as
+  today.
+- **Standings, round tabs and a bracket dropdown (New):** three tabs, **Round 1 · Round 2 ·
+  Playoffs**, opening on the round in play now. Under them a **Bracket** dropdown whose choices follow
+  the open tab: on Round 1, **All brackets** then Bracket A to N; on Round 2, **All brackets** then
+  Bracket 1 to 4. The Playoffs tab has no dropdown: its bracket tree shows the semifinals, Gold and
+  Bronze together. A single bracket shows its table, where its winner goes, and its matchups. The tab
+  and the bracket are remembered in the browser. There is no "your team" choice.
+- **Standings and Match Finder link both ways (New for a team event):** a team's row in a Standings
+  table opens that team in Match Finder, its summary card first, as a standard event's row opens its
+  pair today (`views/standings.js`). On the summary card, the standing block (the rank, Matchups,
+  Matches, PF, PA and the measure) is a link, "See Bracket 2 in Standings": it opens Standings on that
+  round's tab with that bracket chosen, the team's row marked. Each **Progression** row is a link too:
+  Round 1 to the Round 1 tab on the team's Round 1 bracket, Round 2 to the Round 2 tab on its Round 2
+  bracket, a semifinal or medal match to the Playoffs tab.
+- **Standings columns:** # · Team · Matchups (MU) · Matches (M) · PF · PA · the measure (PD), with a
+  one-line key for the short labels.
+
+### 6.5 Control Center (New)
+
+- **Standings:** the same round tabs and bracket dropdown as the Hub (§6.4), and both measures, PD and quotient,
+  whatever the event's `pointMeasure`.
+- **Mission Control, Wall screens tile:** the four crowd links and the operator board's link for the
+  selected day, to open on each screen's PC.
+- **Mission Control, Standings TV card:** **Auto · Round 1 · Round 2 · Playoffs**, and what the
+  standings wall shows now. A choice is saved by `sage-tools-api` (a new `/v3` route and setting,
+  with its tests and a version bump) and reaches every open standings wall through the day's
+  republish and the live Worker within a second or two, on any machine; **Auto** hands back to the
+  automatic switching. The live Worker itself does not change.
+- **Mission Control, Bracket progress card:** a row per bracket of the round the standings wall
+  shows (it follows the Standings TV card: Auto, Round 1, Round 2 or Playoffs, so the desk and the
+  crowd see the same round). A bracket being played shows a progress bar and "6 of 10 matchups". A
+  finished one shows who won and where it goes next: "Team B2 won · in RR2-BrB ✓" once its next
+  slot holds the team's code; until then, in amber, "Team C2 won · type C2 into RR2-BrC" with
+  **Done** to tick it off, the reminder for the typed slots (Q28). A tied bracket shows **Tied** and
+  the teams level, in amber, for the organiser's tiebreaker match (Q25). On Round 2 the next slots are
+  the semifinals' (`SF-1` …); on Playoffs the rows are the semifinals, Gold and Bronze.
+
+---
+
+## 7. Phases
+
+**Everything in §5 and §6 is needed for the event (Q19): nothing is left out.** The phases are ordered so
 that each builds on the one before and Day 1's needs come before Day 2's. Each engine phase is
 test-first, on fixtures in §4.1's shape (template §1.2), and lands on one branch per the owner's
 rule; the harness runs once at the end, before the merge. All of it reaches the site's `main` by
@@ -446,21 +576,29 @@ rule; the harness runs once at the end, before the merge. All of it reaches the 
 
 | Phase | What | Repos | Needs |
 | --- | --- | --- | --- |
-| 1 | **Divisions and the rankings.** Each team's division from `STANDINGSCSV` (one division when the column is absent); Choice and Select's ranking (matchups won, head-to-head, matches won, point differential, **Tied**); point differential in Standings | site | §4.1 |
+| 1 | **Divisions and the rankings.** Each team's division from `STANDINGSCSV` (one division when the column is absent); Choice and Select's ranking (matchups won, head-to-head, matches won, point differential, **Tied**); the `pointMeasure` setting (§5.4); the Standings columns of §6.4, and both measures in Control Center | site | §4.1 |
 | 2 | **Choice's Round 2.** The `RR2` stage, its four brackets from the map in `events.json`, Round 2 standings shown apart from Round 1 | site | 1 |
 | 3 | **Prime.** The XD decider counting for the matchup and its match points, never for point differential; Prime's ranking; the partial round robin checked | site; `sage-tools-api` only if the fixture shows the decider skip differs | 1 |
 | 4 | **Tiebreaker matches.** The `TB` stage, greyed out while its slots are placeholders and not a match left; the score dialog knowing it is to 7 | site **and** `sage-tools-api` (`facilityCompletion.mjs`, with the parity test, a patch version and its own deploy) | 1 |
 | 5 | **Club logos.** A team's club from `STANDINGSCSV`'s `club`, its logo where a team's mark sits, on the Hub, the board and Control Center | site | 1; the logo files (Q29) can come last |
 | 6 | **The event.** The `events.json` entry (both days, `scoring`, `display`, `lineupRules`, `attendance: "desks"`, `scoreEntry: "links"`), the two boards, the Hub, the desk and scorer pages, the logo and QR | site, `event-data` | 1–5 |
-| 7 | **The dry run**, per day, on each workbook once it passes §4.1 | — | Q18 |
+| 7 | **The operator board** (§6.3): `schedule.html?halves=1`, the two halves with one scroll and **Back to now** | site | — |
+| 8 | **The crowd screens** (§6.2): the schedule wall (`?wall=1`), the live matches wall (`?wall=live`, players prominent), the standings wall (`?wall=standings`: Round 1, Round 2, the playoffs tree, automatic switching, `&view=`) | site | 1, 2 |
+| 9 | **The desk in Control Center** (§6.3, §6.5): Live Matches in two columns; Mission Control's Wall screens tile and Bracket progress card | site | 2 |
+| 10 | **Hub and Control Center Standings and Match Finder** (§6.4, §6.5): the round tabs and bracket dropdown on both; the team summary card on team and player searches | site | 1, 2 |
+| 11 | **The Standings TV override** (§6.5): the setting and its `/v3` route, the Mission Control card, the wall listening | `sage-tools-api` (a minor version, its tests and a deploy), site | 8 |
+| 12 | **The dry run**, per day, on each workbook once it passes §4.1, with every screen of §6.1 open on its own device | — | Q18 |
 
-Phases 2, 3 and 4 depend only on 1, and 5 and 6 can start beside them. The workbooks (Q18) gate
-only phase 7 and the sync setup. The risk is the date: seven phases in two days, three of them new
-engine work. If one slips past Tuesday, it ships only with the owner's go-ahead past the freeze.
+Phases 2, 3 and 4 depend only on 1, and 5, 6 and 7 can start beside them. The workbooks (Q18) gate
+only phase 12 and the sync setup. The risk is the date: eleven build phases in two days, three of them
+new engine work. Phases 7 to 11 are in the order the owner's screens need them: the operator board
+first (18 courts do not fit the laptop without it), then the crowd screens, the desk, the Hub, and
+the override last, since `&view=` stands in for it. If one slips past Tuesday, it ships only with
+the owner's go-ahead past the freeze.
 
 ---
 
-## 7. Answered, 2026-11-29
+## 8. Answered, 2026-11-29
 
 | # | Question | Answer |
 | --- | --- | --- |
@@ -472,7 +610,7 @@ engine work. If one slips past Tuesday, it ships only with the owner's go-ahead 
 | Q9 | Prime's tiebreaker match | Laid out in the workbook; greyed out on the site when it isn't needed |
 | Q10 | Is the XD decider's pair hidden until both teams declare? | No: the desk handles it. No `lineupReveal` |
 | Q11 | How is the XD decider's pair recorded? | By its players' names, as for any other match |
-| Q13 | Do match points and point differential show in Standings? | Point differential shows. A switch between point differential and quotient comes later, to be talked through |
+| Q13 | Do match points and point differential show in Standings? | Point differential shows, beside PF and PA. A new event setting, `pointMeasure` (`"differential"` or `"quotient"`, default quotient), picks which the public pages show and rank by; this event uses `"differential"`. Control Center always shows both (§5.4) |
 | Q23 | Choice and Select, three teams level: are matchups won, matches won and point differential counted among the tied teams, or over the whole bracket? | The whole bracket: all its matches. The two-team head-to-head can't be level (§2) |
 | Q24 | Choice and Select, three teams level: when a step leaves two of them level, what then? | Their head-to-head matchup |
 | Q5 | Choice and Select: three teams still level after point differential | A tiebreaker match, to 7, win by 1 |
@@ -483,7 +621,7 @@ engine work. If one slips past Tuesday, it ships only with the owner's go-ahead 
 | Q27 | Prime: three or more teams still level after point differential | The organiser decides; the site shows them as Tied |
 | Q16 | The short link and the QR image | `tinyurl.com/SAGExInterclub2026`; the owner makes the QR image from it |
 | Q4, Q7 | Each day's times, and how Select and Prime share the 18 courts | Assume a 9:00 AM start both days; the slots and the court sharing come from each workbook's `SCHEDULE`, as usual |
-| Q19 | What can the event run without? | Nothing: every item of §5 is built (§6) |
+| Q19 | What can the event run without? | Nothing: every item of §5 is built (§7) |
 | Q21 | The labels | As in §4.3 |
 | Q22 | Team colours and lineup checks | No team colours: club logos instead (Q29). Lineup checks for each pair's kind only, as warnings in Control Center: WD two women, MD two men, XD and Prime's decider one of each. No fixed-pair check (the workbook builds each pair from the roster) and no one-division check (it spans two workbooks; the desk checks it) |
 | Q28 | How a team reaches its Round 2, semifinal or medal slot | As at past team events: the organiser types the winner's code into the slot (`RR2-BrA` becomes `RR2-A3`). Filling it by formula from the standings would be better, and is a workbook improvement for later (§4.1) |
@@ -492,11 +630,12 @@ engine work. If one slips past Tuesday, it ships only with the owner's go-ahead 
 | Q15 | The event key and the day keys | `pampanga-interclub-2026`; `pampanga-interclub-day1` and `pampanga-interclub-day2` |
 | Q17 | Which logo heads the Hub and the board | The tournament's title graphic; the Daily Rally badge goes elsewhere on the page |
 | Q20 | Attendance and score entry | Both by links: `"attendance": "desks"` (the desk page, `attendance.html`) and `"scoreEntry": "links"` (the scorer page, `scorer.html`) |
-| — | Unclear details | Left as open questions (§8), never guessed |
+| — | The screens | As in §6: the screen plan and links, the cream crowd screens with players prominent on the live wall, PF and PA on the standings wall, the playoffs as a tree, automatic switching with an override in Control Center, a Bracket progress card that follows it, the operator board in two halves, Live Matches in two columns, the roster above the new team summary card (on team and player searches, with **Progression**), round tabs and a bracket dropdown for Standings on the Hub and in Control Center |
+| — | Unclear details | Left as open questions (§9), never guessed |
 
 ---
 
-## 8. Open questions
+## 9. Open questions
 
 | # | Question | Why it matters |
 | --- | --- | --- |

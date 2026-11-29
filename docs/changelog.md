@@ -37,6 +37,19 @@ has been replaced.
 
 ---
 
+## [2.106.0] — 2026-11-29
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md) gains §6, the
+  screens: every screen at the venue and the desk with its link, the crowd screens (the schedule across two
+  ultrawides, the live matches wall with players prominent, the standings wall moving from Round 1 to Round 2 to a
+  playoffs tree, with PF and PA), the operator board in two halves, Live Matches in two columns, Mission Control's
+  Wall screens tile, Standings TV override and Bracket progress card, and on the Hub the team summary card on team
+  and player searches with its Progression, round tabs with a bracket dropdown in Standings, and links between
+  Standings and Match Finder both ways. A new event setting, `pointMeasure`, picks point differential or quotient on
+  the public pages; Control Center shows both. The phases grow to twelve, the screen work in the owner's order.
+
 ## [2.105.0] — 2026-11-29
 
 ### Added
