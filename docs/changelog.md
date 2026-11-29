@@ -37,6 +37,21 @@ has been replaced.
 
 ---
 
+## [2.108.0] — 2026-11-29
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md): §7's phases are
+  reordered by what depends on what and by the owner's priority, the schedule board first so each day's schedule
+  can be printed to PDF early, and each is now a brief an implementer can build from without other context: a
+  briefing (the repos, what to read first, the rules, the dependencies), the people's tasks, and for every phase
+  its goal, what to build, the tests to write first, the checks and the docs. Thirteen phases: the event and the
+  print-ready board, the board's operator and wall modes, the engine (divisions and rankings, Round 2, Prime,
+  tiebreaker matches), the Hub and staff pages, the Hub's Standings and Match Finder, the crowd walls, Control
+  Center, the Standings TV override, club logos and the dry run. New `events.json` settings: `round2`,
+  `divisions`, `teamRanking` and `pointMeasure`. The event's title is "Pampanga Pickleball Club Inter-Club
+  Tournament Year-End 2026".
+
 ## [2.107.0] — 2026-11-29
 
 ### Changed

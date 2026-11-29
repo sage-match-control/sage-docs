@@ -1,4 +1,4 @@
-# Spec — Pampanga Pickleball Club Inter-Club Tournament, Year-End 2026
+# Spec — Pampanga Pickleball Club Inter-Club Tournament Year-End 2026
 
 > **Status: not started.** Written 2026-11-29 from the organiser's pubmats and the owner's answers
 > in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
@@ -12,7 +12,7 @@
 > 1 December**. After that, push only with the owner's explicit go-ahead. The engine changes in §5
 > are the risk to that date.
 
-Build the event pages for the **Pampanga Pickleball Club Inter-Club Tournament, Year-End 2026**,
+Build the event pages for the **Pampanga Pickleball Club Inter-Club Tournament Year-End 2026**,
 a two-day **team** tournament organised by **Daily Rally** (Daily Rally Pickleball Club) and
 presented by **Dr. Daily**, on **5–6 December 2026** at the **Pampanga Pickleball Center**, and
 register the event so the live system knows it. It has three divisions: **Choice** on Day 1,
@@ -40,7 +40,7 @@ From the pubmats and the owner.
 | Fact | Value |
 | --- | --- |
 | Organiser | Daily Rally (Daily Rally Pickleball Club, est. 2025). Presented by Dr. Daily |
-| Event name | Pampanga Pickleball Club Inter-Club Tournament, Year-End 2026 |
+| Event name | Pampanga Pickleball Club Inter-Club Tournament Year-End 2026 |
 | Dates | Saturday 5 and Sunday 6 December 2026: two days |
 | Venue | Pampanga Pickleball Center, **18 courts** |
 | Workbooks | **One per day**, so each day is one facility in `events.json` |
@@ -635,33 +635,324 @@ divisions share them. Decided with the owner on 29 Nov against the Day 2 mockups
 
 ## 7. Phases
 
-**Everything in §5 and §6 is needed for the event (Q19): nothing is left out.** The phases are ordered so
-that each builds on the one before and Day 1's needs come before Day 2's. Each engine phase is
-test-first, on fixtures in §4.1's shape (template §1.2), and lands on one branch per the owner's
-rule; the harness runs once at the end, before the merge. All of it reaches the site's `main` by
-**Tuesday 1 December**.
+Everything in §5 and §6 is needed for the event (Q19): nothing is left out. The phases are ordered by
+what depends on what and by the owner's priority: **the schedule board first**, because the operators
+print each day's schedule to PDF from it (the board's own print sheets) well before the event; the
+engine next, since every standings view stands on it; then the Hub, the crowd walls and Control
+Center. Each phase is a brief that an implementer with no other context can build from this spec
+alone (§7.1).
 
-| Phase | What | Repos | Needs |
-| --- | --- | --- | --- |
-| 1 | **Divisions and the rankings.** Each team's division from `STANDINGSCSV` (one division when the column is absent); Choice and Select's ranking (matchups won, head-to-head, matches won, point differential, **Tied**); the `pointMeasure` setting (§5.4); the Standings columns of §6.4, and both measures in Control Center | site | §4.1 |
-| 2 | **Choice's Round 2.** The `RR2` stage, its four brackets from the map in `events.json`, Round 2 standings shown apart from Round 1 | site | 1 |
-| 3 | **Prime.** The XD decider counting for the matchup and its match points, never for point differential; Prime's ranking; the partial round robin checked | site; `sage-tools-api` only if the fixture shows the decider skip differs | 1 |
-| 4 | **Tiebreaker matches.** The `TB` stage, greyed out while its slots are placeholders and not a match left; the score dialog knowing it is to 7 | site **and** `sage-tools-api` (`facilityCompletion.mjs`, with the parity test, a patch version and its own deploy) | 1 |
-| 5 | **Club logos.** A team's club from `STANDINGSCSV`'s `club`, its logo where a team's mark sits, on the Hub, the board and Control Center | site | 1; the logo files (Q29) can come last |
-| 6 | **The event.** The `events.json` entry (both days, `scoring`, `display`, `lineupRules`, `attendance: "desks"`, `scoreEntry: "links"`), the two boards, the Hub, the desk and scorer pages, the logo and QR | site, `event-data` | 1–5 |
-| 7 | **The operator board** (§6.3): `schedule.html?halves=1`, the two halves with one scroll and **Back to now** | site | — |
-| 8 | **The crowd screens** (§6.2, and Day 2 in §6.6: the division stripes and chips, the decider cell, the standings wall in two independent halves): the schedule wall (`?wall=1`), the live matches wall (`?wall=live`, players prominent), the standings wall (`?wall=standings`: Round 1, Round 2, the playoffs tree, automatic switching, `&view=`) | site | 1, 2 |
-| 9 | **The desk in Control Center** (§6.3, §6.5): Live Matches in two columns; Mission Control's Wall screens tile and Bracket progress card | site | 2 |
-| 10 | **Hub and Control Center Standings and Match Finder** (§6.4, §6.5, §6.6): the tabs (rounds on Day 1, divisions on Day 2) and the dropdown on both; the team summary card on team and player searches | site | 1, 2 |
-| 11 | **The Standings TV override** (§6.5, §6.6): the setting, one per division on Day 2, and its `/v3` route, the Mission Control card, the wall listening | `sage-tools-api` (a minor version, its tests and a deploy), site | 8 |
-| 12 | **The dry run**, per day, on each workbook once it passes §4.1, with every screen of §6.1 open on its own device | — | Q18 |
+### 7.1 Briefing: read this before any phase
 
-Phases 2, 3 and 4 depend only on 1, and 5, 6 and 7 can start beside them. The workbooks (Q18) gate
-only phase 12 and the sync setup. The risk is the date: eleven build phases in two days, three of them
-new engine work. Phases 7 to 11 are in the order the owner's screens need them: the operator board
-first (18 courts do not fit the laptop without it), then the crowd screens, the desk, the Hub, and
-the override last, since `&view=` stands in for it. If one slips past Tuesday, it ships only with
-the owner's go-ahead past the freeze.
+**Where.** Three repos under `D:\Personal\SAGE` (Git Bash paths `/d/Personal/SAGE/...`):
+
+- `sage-match-control.github.io`: the site. The engine is `lib/v1/` (`domain/` rules, `data/`,
+  `views/`, `apps/`, `css/`); team events live in `lib/v1/domain/teams.js`, `deciders.js`,
+  `lib/v1/views/teams.js`; the board is `lib/v1/apps/schedule-board.js` with
+  `lib/v1/domain/schedule-grid.js`; Control Center is `tools/control-center.html`. Tests:
+  `cd _tests && npm test` (unit, `node --test`), `npm run verify` (unit and the screenshot
+  comparison harness).
+- `event-data`: `config/events.json`, the registry every page reads.
+- `sage-tools-api`: the Cloud Run API, deployed on push to `main`. Tests: `npm test`,
+  `npm run verify`. `src/sync/domain/facilityCompletion.mjs` mirrors the site's played rules.
+
+**Read first, every phase:** this spec's §2–§6 (the formats, the workbook contract §4.1, the screens
+§6), the workspace `CLAUDE.md` (`D:\Personal\SAGE\CLAUDE.md`), `_templates/CLAUDE.md` in the site
+(the event runbook and §8, the engine's versioning rule) and
+`sage-docs/docs/technical/site-engine.md`. Nothing is in a chat log: what is not written here or in
+those files is not decided, and is asked, not guessed.
+
+**Rules.**
+
+- `lib/v1/` changes are **compatible only**: add a module, an export, an option or a CSS class; never
+  remove or rename one, never change an export's parameters or return shape for an existing caller.
+  One module may only start using another's new export in a later push. Every past event must look
+  and behave the same.
+- **Tests first**: write the failing test, watch it fail, then make it pass. A test is never weakened
+  to pass. A rule changed in the site's played or BYE rules changes `facilityCompletion.mjs` in the
+  same phase, and `_tests/unit/parity-server.test.mjs` must pass.
+- **Line endings:** read each file's with `git ls-files --eol <file>` before editing; never `sed -i`
+  in the site checkout (it strips CR on this machine); a scripted edit is a Node script that keeps
+  the file's line ending.
+- **`sage-tools-api`:** every code change bumps `package.json`'s version and adds a README changelog
+  entry with a **Tests:** line, and passes `npm run verify` before its push (workspace `CLAUDE.md`).
+- **Docs:** a phase that changes what a page does updates its `sage-docs` pages (the features page
+  and `technical/site-engine.md` or the API page) with a MINOR docs version (changelog entry and
+  `mkdocs.yml`'s `copyright` line).
+- **Branches and pushes:** Phases 1 and 2 (the board) are each pushed to the site's `main` as soon as
+  they pass, because the PDFs are needed early. Phases 3 to 11 share one branch,
+  `pampanga-interclub-2026`, and `npm run verify` runs once at the end, before the merge (the owner's
+  rule for a spec's build). Every push and merge is the owner's yes in chat. Nothing reaches the
+  site's `main` after **Tuesday 1 December** without the owner's explicit go-ahead.
+- **Fixtures:** each phase checks its pages on fixtures shaped exactly like §4.1, written by a Node
+  script into `_fixtures/pampanga-interclub-2026/` (`day1-pre`, `day1-mid`, `day2-mid`, and the
+  states a phase names), loaded on localhost with `?fixture=<state>`. The fixture and its
+  `_fixtures/config.json` line are **never committed**: the harness reads that file. Each phase's
+  unit tests carry their own small inline data instead.
+- **Every phase ends in a report**: what changed, the test counts before and after, what was checked
+  in a browser and at which widths, and what was not done.
+
+**Dependencies at a glance.**
+
+| Phase | Builds | Needs |
+| --- | --- | --- |
+| 1 | Register the event; the schedule board, print-ready, both days | §4.1 |
+| 2 | The board's two new modes: the operator board in halves, the crowd schedule wall | 1 |
+| 3 | Divisions, Choice and Select's ranking, `pointMeasure` | — |
+| 4 | Choice's Round 2 | 3 |
+| 5 | Prime: the counting decider, match points, its ranking | 3 |
+| 6 | Tiebreaker matches (site and API) | 3 |
+| 7 | The Hub page and the staff pages | 1, 3–5 |
+| 8 | The Hub's Standings tabs, the team summary card, the links | 7 |
+| 9 | The crowd walls on the Hub: live matches and standings | 4, 5, 7 |
+| 10 | Control Center for the desk | 3–5, 9 |
+| 11 | The Standings TV override | 9, 10 |
+| 12 | Club logos | 1, 7; the files (Q29) |
+| 13 | The dry run, per day | all; the workbooks (Q18) |
+
+Phases 3, 4, 5 and 6 can be built in that order or 4, 5 and 6 side by side once 3 is in. Phase 12
+waits only for the logo files.
+
+### 7.2 People's tasks, before and between phases
+
+Not the implementer's: these are the operators' and the workbook builder's.
+
+- **Both workbooks:** `STANDINGSCSV` F1 back to `bracket` (and `Teams` B3 to `Bracket`); `CSV`
+  working; every §4.2 and §4.4 fix. Phase 1's PDFs print whatever the workbook holds, so they are
+  printed after these.
+- **The Day 2 workbook** rebuilt to §4.4 before Phase 1's Day 2 board can be checked on real data.
+- **The images:** the tournament title graphic and the Daily Rally logo (Q17), `qr.png` from the short
+  link (Q16), the club logos (Q29).
+- **Live sync**, once Phase 1 is pushed: share each workbook with the service account, then
+  **SAGE → Set up live sync** with the day key and the facility name `Pampanga Pickleball Center`
+  (`_templates/CLAUDE.md` §2, steps 8 and 13).
+
+### 7.3 Phase 1: register the event and the schedule board
+
+**Goal.** The event exists in `events.json`, and `events/pampanga-interclub-2026/schedule.html`
+shows and prints both days correctly, so the operators can export each day's schedule to PDF.
+
+**Build.**
+
+1. **`events.json`** (`event-data`), added by a Node script that refuses to run unless the file is in
+   `JSON.stringify(…, null, 2)` form and the key is absent (the runbook's rule): key
+   `pampanga-interclub-2026`; `"type": "team"`; `"title": "Pampanga Pickleball Club Inter-Club Tournament Year-End 2026"`;
+   `"attendance": "desks"`; `"scoreEntry": "links"`; `"scoring": { "to": 11, "winBy": 1,
+   "podiumWinBy": 2 }`; `"pointMeasure": "differential"` (the pages read it from Phase 3); days
+   `pampanga-interclub-day1` (`"date": "2026-12-05"`, `"label": "Dec 5 · Choice"`) and
+   `pampanga-interclub-day2` (`"2026-12-06"`, `"Dec 6 · Select and Prime"`), each `"isLive": "auto"`
+   with one facility `{ "name": "Pampanga Pickleball Center", "sheetId": … }` (Day 1
+   `1EBhCajYPS_UF0FnKv7es38gWLMlSrQiBPmAf6f1VpXc`, Day 2 `1Mpp6yGQqaKjziVE84SXvrWqhEA_ge5Pdm8q_MFFNYaA`);
+   `display.pairs` `{ "1": WD, "2": MD, "3": XD }` (full and short names); `display.seedLabels` for
+   every placeholder of §4.1 with §4.3's labels ("Winner of A", "Winner of Bracket 1", "1st of A",
+   "Seed 1", "Winner of SF1", "Loser of SF1"); `"round2": { "1": ["A","B","C"], "2":
+   ["D","E","F","G"], "3": ["H","I","J","K"], "4": ["L","M","N"] }` (new, read from Phase 1 by the
+   board and from Phase 4 by the standings); `"divisions": { "Select": "#3E5C76", "Prime": "#8E3B46" }`
+   (new). `event-data/config/README.md` documents the three new keys in the same commit.
+2. **The board page**: copy `_templates/team-tournament-template/schedule.html` to the event folder,
+   fill its tokens (`_templates/CLAUDE.md` §2–3; `{{SCHEDULE_DAY_KEY}}` is
+   `pampanga-interclub-day1`), re-skin its `THEME` block to the cream palette of §4 (cream ground,
+   charcoal, orange) keeping the house-colours block, and add it to
+   `_tests/unit/house-colours.test.mjs`. `CAT_META`: Choice's brackets `GA` … `GN`, Round 2's
+   `R2-1` … `R2-4`, Select's `GA` … `GD` are told apart from Choice's by the day (each day has one
+   board view), Prime's `GPrime`, and `PO` for every playoff. `bracketKeyOf` (`lib/v1/domain/brackets.js`) reads a number or one letter today: a bracket named `Prime` is checked first and, if refused, accepted compatibly in this phase.
+3. **Engine, the board's categories** (`lib/v1/domain/schedule-grid.js`, compatible): a side whose
+   stage is `RR2` takes the category `R2-<n>` from `round2` (the bracket its slot letter, or its
+   typed team's Round 1 bracket, belongs to), not `PO`; a `TB` side takes `TB` (label
+   "Tiebreaker"); a Prime match whose codes end `_TB` is labelled "XD decider".
+4. **Engine, the division on the board** (Day 2): each cell reads its team's `division` from
+   `STANDINGSCSV` (or a placeholder's from its slot, §5.3) and, when `events.json` has `divisions`,
+   draws a stripe down its left edge and a chip ("Select · A", "Prime") in that colour, on screen and
+   in print. A Prime decider cell that is not needed shows as **Not needed**, greyed, on screen and in
+   print.
+
+**Tests first.** In `_tests/unit/domain/`: the category of an `RR2` side by its slot and by a typed
+team; a `TB` side; a decider's label; a cell's division from `STANDINGSCSV` and from a placeholder; a
+past team event's categories unchanged (PickleDrive's fixture).
+
+**Check.** On fixtures `day1-pre` and `day2-pre`, at 1440px: the board shows all 18 courts, Round 2
+cells chipped "R2 1" … "R2 4", Day 2's cells striped and chipped by division; **Print** (Save as
+PDF) gives landscape A4 sheets with the same chips and stripes, nothing cut off. `npm test` passes.
+
+**Done when** the owner can open the board for each day and save its PDF. **Docs:** the board's
+features page and `technical/site-engine.md` (the new categories, `round2`, `divisions`).
+
+### 7.4 Phase 2: the board's two new modes
+
+**Goal.** The operator board on the desk's 32" and the crowd schedule wall on the two ultrawides
+(§6.2, §6.3), both on `schedule.html`, by setting in the link.
+
+**Build** (`lib/v1/apps/schedule-board.js` and `lib/v1/css/schedule-board.css`, compatible; without
+the new settings the board is unchanged):
+
+- `?halves=1`: courts split into two halves stacked on one screen (the first half of the court list
+  over the second), each its own grid of the same time slots, sharing one scroll position; each cell
+  match number, pair chip, the two team codes, the score, the division stripe (Phase 1) and, with
+  `?staff=1`, the not-checked-in dot; the current slot outlined in both halves; follows the time;
+  after a manual scroll a **Back to now** button, and a return to now after 60 s of no scrolling.
+- `?wall=1`: larger type sized from the screen width, the current slot and the next three only,
+  following the time; each cell pair, division, both teams with players underneath, score; live
+  orange, final olive. Composes with `?courts=`. Never printed differently from the normal board.
+
+**Tests first:** the halves' court split (18 → 1–9 / 10–18; an odd count), the slot window
+(current and next three), the "back to now" timer as a pure function of the last scroll time.
+
+**Check:** the §6.1 links on fixtures at 1920×1080 (halves) and 3840×1080 and 2560×1080 (wall, 100%
+scaling): nothing scrolls sideways, the two halves scroll together. **Docs:** the board's features
+page (the two modes and their links).
+
+### 7.5 Phase 3: divisions, the rankings and `pointMeasure`
+
+**Goal.** The team engine knows each team's division and ranks Choice and Select by §2's rules;
+`pointMeasure` picks point differential or quotient.
+
+**Build** (`lib/v1/domain/teams.js`, new `lib/v1/domain/` modules as needed, compatible):
+
+- `division` read from `STANDINGSCSV` (absent: one division for the day), carried on each team and
+  matchup; a placeholder's from its slot (§5.3).
+- A ranker for Choice and Select (§2, Q23–Q25): matchups won; two level, their head-to-head matchup;
+  three or more level, over the whole bracket, matches won then point differential, two left level
+  going to head-to-head; still level, **Tied** (the organiser decides, Q25). Chosen for this event by
+  a new event setting (`"teamRanking": "inter-club"`), every other event keeping its ranker.
+- `pointMeasure` (`"differential"` | `"quotient"`, default quotient): the public tables show the
+  chosen measure beside PF and PA; Control Center's tables show both.
+- The public Standings columns for this event: # · Team · Matchups (W–L) · Matches (W–L) · PF · PA ·
+  PD (§6.4).
+
+**Tests first:** each ranking rule on small brackets (a clear order; two level on head-to-head; three
+in a circle broken by matches won; three broken by PD; two left after PD; three still level reading
+Tied); `pointMeasure` absent, quotient, differential; PickleDrive's, Millennium's and Ladies'
+Dink's rankings unchanged. **Docs:** `technical/site-engine.md`, the Hub's features page.
+
+### 7.6 Phase 4: Choice's Round 2
+
+**Goal.** Round 2's four brackets have their own standings, apart from Round 1's (§2.1, §5.1).
+
+**Build:** the `RR2` stage as a second group stage in `teams.js`: its brackets from `round2`, its
+standings computed from its matchups by Phase 3's ranker, its seats labelled from `seedLabels` until
+typed; Round 1 and Round 2 kept apart in every view that lists brackets. The semifinal slots `SF-1` …
+`SF-4` follow Round 2.
+
+**Tests first:** a fixture-shaped day with Round 1 finished and Round 2 half played: Round 2's tables,
+a typed and an untyped seat, Round 1's tables untouched. **Docs:** `technical/site-engine.md`.
+
+### 7.7 Phase 5: Prime
+
+**Goal.** Prime is played and ranked by §3.
+
+**Build:** a Prime matchup is MD and WD plus its `_TB` decider (§4.1); the decider counts for the
+matchup and its match points (3/2/1/0) and never for point differential (MD and WD only); Prime's
+ranker (§3: two level, head-to-head, else match points then PD; three or more, head-to-head only if
+all met, then match points, then PD, two left going to the two-team rules; still level, **Tied**,
+Q27); the partial round robin (each team plays 4 of 6) needs no special case, but is tested. Check
+on a fixture that `deciders.js`'s skip of an unneeded `_TB` holds at the group stage, site and
+`sage-tools-api` both (§5.2); if it does not, change both, with the parity test.
+
+**Tests first:** a 2–0 matchup skips its decider; a 1–1 matchup counts it; match points; PD without
+XD; each tie rule; the partial round robin's table. **Docs:** `technical/site-engine.md`.
+
+### 7.8 Phase 6: tiebreaker matches
+
+**Goal.** The `TB` stage (§4.1): Prime's laid-out tiebreaker match greyed and not a match left while
+its slots are placeholders; Choice and Select's added ones ordinary matches; every tiebreaker match
+to 7 for the score dialog's warnings; none counting for any record.
+
+**Build:** the site's played rule (`lib/v1/domain/`), the score dialog's rule
+(`lib/v1/domain/scoring.js`: a `TB` match is to 7, win by 1), and **`sage-tools-api`**'s
+`facilityCompletion.mjs` with the same rule, the parity test passing, a patch version, a changelog
+entry and its own push (pushed **before** the site's branch merges).
+
+**Tests first:** a `TB` match with placeholder slots is not a match left (site and API); with team
+codes it is; a `TB` score 7–5 gives no warning; a `TB` match changes no W, L, PF, PA or match points.
+
+### 7.9 Phase 7: the Hub page and the staff pages
+
+**Goal.** `events/pampanga-interclub-2026/index.html` (the Hub), `attendance.html` (desk links) and
+`scorer.html` (scorer links), from the templates, re-skinned, with the title graphic, the QR image
+and the short link `tinyurl.com/<wbr>SAGExInterclub2026`.
+
+**Build:** `_templates/CLAUDE.md` §2 steps 1–5, 11, 12 and 14 for the three pages; the Hub's theme
+the cream palette of §4 with its house-colours block and its line in `house-colours.test.mjs` (and
+`TEAM_HUBS`); the Daily Rally logo placed in the Hub's footer area (Q17); a missing image left as its
+placeholder and named in the report.
+
+**Check:** the Hub on fixtures at 375, 1024, 1280 and 1440px, both days by the day picker; the desk
+and scorer pages open with a link issued from Control Center on localhost. **Docs:** none beyond the
+spec's status.
+
+### 7.10 Phase 8: the Hub's Standings and Match Finder
+
+**Goal.** §6.4 and §6.6's phone Hub.
+
+**Build** (`lib/v1/views/teams.js`, `lib/v1/apps/hub.js`, compatible):
+
+- Standings: tabs from the day's structure (Day 1 Round 1 · Round 2 · Playoffs; Day 2 Select ·
+  Prime), a dropdown under them whose choices follow the tab (§6.4, §6.6), remembered in
+  `localStorage` (wrapped in try/catch); a single bracket shows its table, where its winner goes and
+  its matchups; a team row opens the team in Match Finder.
+- Match Finder: for a team, and for a player (that player's team), the roster first, then the team
+  summary card (§6.4: next or live matchup, division and stage, status, rank, the stats with match
+  points for Prime, **Progression**), then the matchup cards; the card's standing block and each
+  Progression row link to that tab and bracket in Standings.
+
+**Tests first:** the tabs for each day; the dropdown's choices per tab; the card's status for each
+state (not started, playing, in Round 2, out, champions); Progression's rows. **Check:** on fixtures
+at 375 and 1280px, both directions of the links.
+
+### 7.11 Phase 9: the crowd walls on the Hub
+
+**Goal.** `index.html?wall=live` and `?wall=standings` (§6.2, §6.6).
+
+**Build:** `?wall=live`: 18 courts in two columns, face-off cards with players most prominent,
+division stripe and chip on Day 2, **No match playing** for an idle court. `?wall=standings`: Day 1
+moves Round 1 → Round 2 → Playoffs (the tree of §6.2) by itself; Day 2 is two independent halves,
+Select (groups → tree) and Prime (eliminations → tree); `&view=` (Day 1) and `&select=` `&prime=`
+(Day 2) fix a view. Text sizes from the screen width.
+
+**Tests first:** the automatic stage for each half from a day's data; the fixing settings; the tree's
+slots and lines for a part-played playoff. **Check:** at the §6.1 sizes (1707×960 and 1920×1080).
+
+### 7.12 Phase 10: Control Center for the desk
+
+**Goal.** §6.3 and §6.5 in `tools/control-center.html`.
+
+**Build:** Live Matches in two columns on a wide screen; Standings with the Hub's tabs and dropdown
+and both measures; Mission Control's **Wall screens** tile (the §6.1 links for the selected day) and
+**Bracket progress** card (following the Standings TV's view, per half on Day 2, with the typing
+prompts and **Done**, remembered per browser).
+
+**Check:** at 1920×1080 with all 18 courts in view; the prompts on a fixture with finished brackets.
+
+### 7.13 Phase 11: the Standings TV override
+
+**Goal.** The Standings TV card (§6.5, §6.6) moves the standings wall on any machine.
+
+**Build:** in `sage-tools-api`, a setting per event and day (Day 1 one value: `auto` | `round1` |
+`round2` | `playoffs`; Day 2 one per division) saved in `events.json` and republished with the day
+(as the Live/Hide switch is), a `GET` and `PUT` under `/v3` following `technical/api.md`'s
+conventions, operator token only, its tests, a minor version and its push; on the site, the card and
+the wall reading the setting from the snapshot. The backup links of Phase 9 keep working.
+
+**Tests first:** the API route's validation and auth; the wall's view with the setting on Auto and
+fixed, per half.
+
+### 7.14 Phase 12: club logos
+
+**Goal.** Each team's club logo where a team's mark sits (§5.7), on the board, the walls, the Hub and
+Control Center, from `STANDINGSCSV`'s `club` and the logo files in the event folder mapped in the
+shells' settings (as a dual meet's `clubLogos`). Built once the files are in (Q29); without them
+nothing shows and nothing breaks.
+
+### 7.15 Phase 13: the dry run
+
+Per day, on the real workbook once it passes §4.1, with every screen of §6.1 open on its own device:
+the dry-run checklist (`_templates/dry-run-checklist-template.md`, copied as the runbook says),
+plus a Round 2 seat typed in, a Prime decider at 1–1 and at 2–0, and the standings TV switched by its
+override.
+
+**The risk is the date:** twelve build phases in two days, four of them new engine work. Phases 1 and
+2 come first so the PDFs can be made early whatever happens to the rest. If one slips past
+Tuesday 1 December, it ships only with the owner's go-ahead past the freeze.
 
 ---
 
