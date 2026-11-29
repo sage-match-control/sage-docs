@@ -260,7 +260,7 @@ The pair numbers are the Day 1 workbook's (pair 1 is the two women, pair 2 the t
 mixed); `display.pairs` in `events.json` labels them, so the order on the site is the event's.
 
 **`matchUp`**: one value per matchup, unique within the day, written `<side> v <side>` from the
-two sides' placeholder or team codes: `A1 v A2`, `RR2-BrA v RR2-BrB`, `SF-1 v SF-2`, `SA1 v SA2`,
+two sides' placeholder or team codes: `A1 v A2`, `RR2-A v RR2-B`, `SF-1 v SF-2`, `SA1 v SA2`,
 `PA v PC`, `SF-P1 v SF-P4`. Every row of a matchup carries the same value, and it stays the same
 when the organiser types a team into a slot.
 
@@ -275,7 +275,7 @@ semifinals and medal matches.
 
 | Division | Stage | Placeholder sides | Filled by |
 | --- | --- | --- | --- |
-| Choice | Round 2, **new stage `RR2`** | `RR2-BrA` … `RR2-BrN` | The winner of Round 1 bracket A … N |
+| Choice | Round 2, **new stage `RR2`** | `RR2-A` … `RR2-N` | The winner of Round 1 bracket A … N |
 | Choice | `SF` | `SF-1` … `SF-4` | The winner of Round 2 bracket 1 … 4. SF1 is `SF-1` v `SF-2`, SF2 `SF-3` v `SF-4` |
 | Choice | `Fi`, `Br` | `Fi-1`, `Fi-2`; `Br-1`, `Br-2` | The winner, and the loser, of SF1 and SF2 |
 | Select | `QF` | `QF-1A`, `QF-2D`, … (place, then bracket) | QF1 `QF-1A` v `QF-2D`, QF2 `QF-1B` v `QF-2C`, QF3 `QF-1C` v `QF-2B`, QF4 `QF-1D` v `QF-2A` |
@@ -322,19 +322,22 @@ What is already right:
   three matches, coded `<team>_<pair>`.
 - `SCHEDULE`: being packed from 9:00 AM in 25-minute slots.
 
-What has to change before it can be synced (each a workbook fix, not a site one):
+What has to change before it can be synced (each a workbook fix, not a site one), as read again later on 29 Nov:
 
-1. **Round 2 brackets 2 and 3 have no fourth team.** They are laid out as `RR2-BrD`, `BrE`,
-   `BrF` and `RR2-BrH`, `BrI`, `BrJ`, with an empty opponent where `RR2-BrG` and `RR2-BrK` belong.
-   By the pubmat, bracket 2 is D, E, F, **G** and bracket 3 is H, I, J, **K**.
-2. **Brackets 1 and 4 (three teams each) have three matchups with an empty opponent**
-   (`RR2-BrC v`, `RR2-BrB v`, `RR2-BrA v`, and the same in 4). Each would read as a match left
+1. **`STANDINGSCSV`'s `bracket` header reads `Acket`** (and the `Teams` tab's `Bracket` header the same), as if
+   a find-and-replace had caught it. The site reads each team's bracket from a column named exactly `bracket`, so
+   it is typed back. The Day 2 workbook (§4.4) has the same.
+2. **Brackets 1 and 4 (three teams each) still have three matchups with an empty opponent**
+   (`RR2-C v RR2-`, `RR2-B v RR2-`, `RR2-A v RR2-`, and the same in 4). Each would read as a match left
    forever: they are removed, or made spares (`-`).
 3. **`STANDINGSCSV` lists only brackets A to D** (16 of the 58 teams). Its Round 2 rows repeat
-   (`RR2-BrA` twice, and so on), have no `bracket`, and leave out G and K.
+   (`RR2-A` twice, and so on), have no `bracket`, and leave out G and K.
 4. **`CSV` is broken for now**: every row reads `#N/A` or `Not found`, and `team1Player2` and
    `team2Player2` read `#REF!`, a reference to a cell that no longer exists. It is read again once
    `SCHEDULE` is packed.
+
+Fixed since the first read: Round 2 brackets 2 and 3 now have their fourth team (`RR2-G`, `RR2-K`), and the
+Round 2 placeholders are `RR2-A` … `RR2-N` (they were `RR2-BrA` …), which §4.1 now follows.
 
 Team names read `Ch-A1` and so on, placeholders until the real names come.
 
@@ -358,6 +361,28 @@ What the site calls each thing (`display` in `events.json`; Q21):
 Lineup checks (Q22): each pair's kind only, as warnings in Control Center (`lineupRules`). No
 `display.teamColors`: each team shows its club's logo instead (§5.7).
 
+### 4.4 The Day 2 workbook, read 29 Nov
+
+The Day 2 workbook ("2026-12-06 Pampanga Interclub Tournament 3 - Day 2 of 2") is so far a copy of
+the Day 1 workbook (§4.2): its `Title` and `SCHEDULE` heading say Day 2 and its `SCHEDULE` is cleared,
+but every other tab still holds Day 1's Choice format: the 58 Choice teams (`Ch-A1` …), Round 1
+brackets A to N, the `RR2` round, and Choice's semifinals and medal matches. It also carries the
+`Acket` header (§4.2, item 1) and a spare `Copy of SCHEDULE` tab, which the sync never reads.
+
+So nothing of Day 2 can be checked yet. Before it can be synced it is rebuilt to §4.1's Day 2 shape:
+
+- **`Teams` and `STANDINGSCSV`:** Select's 22 teams `SA1`–`SD6` (brackets `A` to `D`) and Prime's 7
+  teams `PA`–`PG` (bracket `Prime`), each row with its **`division`** (`Select` or `Prime`) and its
+  `club`; the header `bracket`, not `Acket`.
+- **Select's matchups:** each bracket's round robin, three matches a matchup (`_1` WD, `_2` MD, `_3`
+  XD); the quarterfinal slots `QF-1A` … `QF-2D`, then `SF-S1` … `SF-S4`, `Fi-S1`, `Fi-S2`, `Br-S1`,
+  `Br-S2`.
+- **Prime's matchups:** the 14 drawn matchups, each MD and WD (`_2`, `_1`) and an XD decider row
+  coded `_TB` in the same `matchUp`; the semifinal slots `SF-P1` … `SF-P4`, `Fi-P1`, `Fi-P2`, `Br-P1`,
+  `Br-P2`, each matchup with its decider row too; and the laid-out tiebreaker match `TB-P1_` v `TB-P2_`.
+- **`SCHEDULE`:** both divisions packed onto the 18 courts, mixed as the organiser plans (§6.6).
+- **`CSV`:** working (the same `#N/A` and `#REF!` as Day 1 until then).
+
 ---
 
 ## 5. What the engine does not do yet
@@ -369,7 +394,7 @@ change, built test-first as its own phase before the pages (template §1.2).
 
 1. **A second round-robin round (Choice).** Round 2's four brackets are fed by Round 1's winners.
    The engine has no group stage after a group stage. §4.1 gives it codes (the `RR2` stage,
-   placeholders `RR2-BrA` … `RR2-BrN`, the bracket map in `events.json`); the engine still needs
+   placeholders `RR2-A` … `RR2-N`, the bracket map in `events.json`); the engine still needs
    separate Round 2 standings and a way to show Round 1 and Round 2 apart. The largest change.
 2. **Prime's XD decider and tiebreaker match.** Both are rows the workbook lays out in advance
    that may not be played.
@@ -497,6 +522,7 @@ All four use the event's cream palette (§4) and size their text from the screen
   orange; a path still alive is a dark line, a team that is out fades, a slot not yet decided is
   dashed. It moves to Round 2 when Round 1's last matchup is played, and to the Playoffs when Round 2
   ends. `&view=round1|round2|playoffs` fixes one view: the backup if the override (§6.5) is not ready.
+  Day 2's standings wall is two independent halves (§6.6).
 
 ### 6.3 The desk (New)
 
@@ -528,7 +554,7 @@ All four use the event's cream palette (§4) and size their text from the screen
   with the player marked (as today), then **the same team summary card** as a team search (the owner's
   choice: it says more than a card of the player's own pair would), then the player's matches, as
   today.
-- **Standings, round tabs and a bracket dropdown (New):** three tabs, **Round 1 · Round 2 ·
+- **Standings, round tabs and a bracket dropdown (New; Day 2's tabs are its divisions, §6.6):** three tabs, **Round 1 · Round 2 ·
   Playoffs**, opening on the round in play now. Under them a **Bracket** dropdown whose choices follow
   the open tab: on Round 1, **All brackets** then Bracket A to N; on Round 2, **All brackets** then
   Bracket 1 to 4. The Playoffs tab has no dropdown: its bracket tree shows the semifinals, Gold and
@@ -551,18 +577,59 @@ All four use the event's cream palette (§4) and size their text from the screen
 - **Mission Control, Wall screens tile:** the four crowd links and the operator board's link for the
   selected day, to open on each screen's PC.
 - **Mission Control, Standings TV card:** **Auto · Round 1 · Round 2 · Playoffs**, and what the
-  standings wall shows now. A choice is saved by `sage-tools-api` (a new `/v3` route and setting,
+  standings wall shows now (on Day 2, a row per division: §6.6). A choice is saved by `sage-tools-api` (a new `/v3` route and setting,
   with its tests and a version bump) and reaches every open standings wall through the day's
   republish and the live Worker within a second or two, on any machine; **Auto** hands back to the
   automatic switching. The live Worker itself does not change.
 - **Mission Control, Bracket progress card:** a row per bracket of the round the standings wall
   shows (it follows the Standings TV card: Auto, Round 1, Round 2 or Playoffs, so the desk and the
   crowd see the same round). A bracket being played shows a progress bar and "6 of 10 matchups". A
-  finished one shows who won and where it goes next: "Team B2 won · in RR2-BrB ✓" once its next
-  slot holds the team's code; until then, in amber, "Team C2 won · type C2 into RR2-BrC" with
+  finished one shows who won and where it goes next: "Team B2 won · in RR2-B ✓" once its next
+  slot holds the team's code; until then, in amber, "Team C2 won · type C2 into RR2-C" with
   **Done** to tick it off, the reminder for the typed slots (Q28). A tied bracket shows **Tied** and
   the teams level, in amber, for the organiser's tiebreaker match (Q25). On Round 2 the next slots are
   the semifinals' (`SF-1` …); on Playoffs the rows are the semifinals, Gold and Bronze.
+
+### 6.6 Day 2: Select and Prime
+
+Day 2 uses the same screens and links (§6.1) with Day 2's day key. What changes is that two
+divisions share them. Decided with the owner on 29 Nov against the Day 2 mockups.
+
+- **Each division has a colour:** Select slate blue (`#3E5C76`), Prime maroon (`#8E3B46`), on the
+  pubmat's cream like the rest. Every match cell and card on every screen, crowd and desk, carries
+  its division as a coloured stripe down its left edge and a chip ("Select · A", "Prime"); the two
+  colours stay clear of the states' orange (live), olive (final) and yellow-green (leader).
+- **Courts are mixed:** Select and Prime share the 18 courts wherever the Day 2 workbook's `SCHEDULE`
+  puts them (for example, the first slot all Select, Prime from the second), and the screens follow
+  it. Nothing about which courts a division uses is set on the site.
+- **Prime's XD decider:** its row is laid out in the workbook, so its cell shows from the start,
+  dashed, reading "Played only if it is 1–1"; once its matchup goes 1–1 it is an ordinary match
+  (live, then final); once its matchup ends 2–0 it greys out as **Not needed** (§5.2).
+- **The schedule walls and the live matches wall:** as on Day 1 (§6.2), plus the stripe and chip.
+  A Prime card names its decider "XD decider" and shows the matchup score, 1–1 while the decider is
+  on.
+- **The standings wall is two independent halves:** Select on the left, Prime on the right. Each half
+  moves through its own stages by itself: Select from its four groups (a 2×2 grid; the top 2 of each
+  marked) to its playoffs tree (quarterfinals, semifinals, Gold and Bronze); Prime from its
+  eliminations (one table of 7: Matchups, Match points, PF, PA, PD and Played, "3 of 4"; the top 4
+  marked; a one-line key for match points and for PD counting MD and WD only) to its tree
+  (semifinals #1 v #4 and #2 v #3, Gold and Bronze, with columns MD, WD, XD and Won, the XD a dot
+  when not needed). One half can show its playoffs while the other is still in its round robin.
+  The backup link fixes each half on its own: `&select=groups|playoffs&prime=eliminations|playoffs`.
+- **The Standings TV card on Day 2** has a row per half: **Select: Auto · Groups · Playoffs** and
+  **Prime: Auto · Eliminations · Playoffs**, each with what its half shows now. A choice in one row
+  never moves the other half, so the setting `sage-tools-api` saves is one per division. The
+  Bracket progress card follows each half: Select's brackets A to D (their finished rows name the
+  quarterfinal slots to type, "type SA1 into QF-1A and SA3 into QF-2A") or its playoffs, and Prime's
+  eliminations as one row, then its playoffs.
+- **The Hub's Standings tab:** its tabs come from the day. Day 1 has one division in stages, so its
+  tabs are the rounds (§6.4); Day 2 has two divisions, so its tabs are **Select · Prime**, and the
+  dropdown under them picks the stage: Select: All brackets, Bracket A to D, Playoffs; Prime:
+  Eliminations, Playoffs. Control Center's Standings does the same.
+- **The summary card for a Prime team** shows Match points beside Matchups, PF, PA and PD, a roster
+  of its MD and WD pairs with a line for the decider ("any one man and one woman"), Progression
+  rows for the eliminations, the semifinal and the medal match, and its matchup cards list MD, WD
+  and the XD decider.
 
 ---
 
@@ -583,10 +650,10 @@ rule; the harness runs once at the end, before the merge. All of it reaches the 
 | 5 | **Club logos.** A team's club from `STANDINGSCSV`'s `club`, its logo where a team's mark sits, on the Hub, the board and Control Center | site | 1; the logo files (Q29) can come last |
 | 6 | **The event.** The `events.json` entry (both days, `scoring`, `display`, `lineupRules`, `attendance: "desks"`, `scoreEntry: "links"`), the two boards, the Hub, the desk and scorer pages, the logo and QR | site, `event-data` | 1–5 |
 | 7 | **The operator board** (§6.3): `schedule.html?halves=1`, the two halves with one scroll and **Back to now** | site | — |
-| 8 | **The crowd screens** (§6.2): the schedule wall (`?wall=1`), the live matches wall (`?wall=live`, players prominent), the standings wall (`?wall=standings`: Round 1, Round 2, the playoffs tree, automatic switching, `&view=`) | site | 1, 2 |
+| 8 | **The crowd screens** (§6.2, and Day 2 in §6.6: the division stripes and chips, the decider cell, the standings wall in two independent halves): the schedule wall (`?wall=1`), the live matches wall (`?wall=live`, players prominent), the standings wall (`?wall=standings`: Round 1, Round 2, the playoffs tree, automatic switching, `&view=`) | site | 1, 2 |
 | 9 | **The desk in Control Center** (§6.3, §6.5): Live Matches in two columns; Mission Control's Wall screens tile and Bracket progress card | site | 2 |
-| 10 | **Hub and Control Center Standings and Match Finder** (§6.4, §6.5): the round tabs and bracket dropdown on both; the team summary card on team and player searches | site | 1, 2 |
-| 11 | **The Standings TV override** (§6.5): the setting and its `/v3` route, the Mission Control card, the wall listening | `sage-tools-api` (a minor version, its tests and a deploy), site | 8 |
+| 10 | **Hub and Control Center Standings and Match Finder** (§6.4, §6.5, §6.6): the tabs (rounds on Day 1, divisions on Day 2) and the dropdown on both; the team summary card on team and player searches | site | 1, 2 |
+| 11 | **The Standings TV override** (§6.5, §6.6): the setting, one per division on Day 2, and its `/v3` route, the Mission Control card, the wall listening | `sage-tools-api` (a minor version, its tests and a deploy), site | 8 |
 | 12 | **The dry run**, per day, on each workbook once it passes §4.1, with every screen of §6.1 open on its own device | — | Q18 |
 
 Phases 2, 3 and 4 depend only on 1, and 5, 6 and 7 can start beside them. The workbooks (Q18) gate
@@ -624,12 +691,13 @@ the owner's go-ahead past the freeze.
 | Q19 | What can the event run without? | Nothing: every item of §5 is built (§7) |
 | Q21 | The labels | As in §4.3 |
 | Q22 | Team colours and lineup checks | No team colours: club logos instead (Q29). Lineup checks for each pair's kind only, as warnings in Control Center: WD two women, MD two men, XD and Prime's decider one of each. No fixed-pair check (the workbook builds each pair from the roster) and no one-division check (it spans two workbooks; the desk checks it) |
-| Q28 | How a team reaches its Round 2, semifinal or medal slot | As at past team events: the organiser types the winner's code into the slot (`RR2-BrA` becomes `RR2-A3`). Filling it by formula from the standings would be better, and is a workbook improvement for later (§4.1) |
+| Q28 | How a team reaches its Round 2, semifinal or medal slot | As at past team events: the organiser types the winner's code into the slot (`RR2-A` becomes `RR2-A3`). Filling it by formula from the standings would be better, and is a workbook improvement for later (§4.1) |
 | Q18 (part) | Build the site before the workbooks are seen? | Yes: the site first, against the workbook contract (§4.1), which the workbooks follow |
 | Q14 | How the workbooks mark divisions, and code Prime's decider and the tiebreaker matches | Our decision, written as the workbook contract (§4.1): a `division` column, division-lettered codes, `_TB` for Prime's decider, a `TB` stage for tiebreaker matches, an `RR2` stage for Choice's Round 2 (the Day 1 workbook's own codes) |
 | Q15 | The event key and the day keys | `pampanga-interclub-2026`; `pampanga-interclub-day1` and `pampanga-interclub-day2` |
 | Q17 | Which logo heads the Hub and the board | The tournament's title graphic; the Daily Rally badge goes elsewhere on the page |
 | Q20 | Attendance and score entry | Both by links: `"attendance": "desks"` (the desk page, `attendance.html`) and `"scoreEntry": "links"` (the scorer page, `scorer.html`) |
+| — | Day 2 | As in §6.6: division colours (Select slate blue, Prime maroon), courts mixed as the workbook schedules them, the standings wall in two independent halves with an override for each, the Hub's Standings tabs following the day (divisions on Day 2) |
 | — | The screens | As in §6: the screen plan and links, the cream crowd screens with players prominent on the live wall, PF and PA on the standings wall, the playoffs as a tree, automatic switching with an override in Control Center, a Bracket progress card that follows it, the operator board in two halves, Live Matches in two columns, the roster above the new team summary card (on team and player searches, with **Progression**), round tabs and a bracket dropdown for Standings on the Hub and in Control Center |
 | — | Unclear details | Left as open questions (§9), never guessed |
 
@@ -639,5 +707,5 @@ the owner's go-ahead past the freeze.
 
 | # | Question | Why it matters |
 | --- | --- | --- |
-| Q18 | Who builds the two workbooks, and when can the first copy of each be read and checked against §4.1? (Day 1's work-in-progress copy was read 29 Nov, §4.2; Day 2's not yet.) To follow from the owner | The check before the dry run |
+| Q18 | Who builds the two workbooks, and when can the first copy of each be read and checked against §4.1? (Day 1's work-in-progress copy was read 29 Nov, §4.2; Day 2's is still a copy of Day 1, §4.4.) To follow from the owner | The check before the dry run |
 | Q29 | Club logos: the list of clubs, each team's club, and a logo file per club | §5.7, the `club` column (§4.1) |

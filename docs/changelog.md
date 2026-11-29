@@ -37,6 +37,18 @@ has been replaced.
 
 ---
 
+## [2.107.0] — 2026-11-29
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md) gains §6.6, Day 2
+  on the same screens: a colour for each division (Select slate blue, Prime maroon) on every match, courts mixed as
+  the workbook schedules them, Prime's XD decider shown until it is needed or not, the standings wall as two
+  independent halves each with its own override, and the Hub's Standings tabs following the day (divisions on
+  Day 2). §4.4 records the Day 2 workbook's first read (still a copy of Day 1) and what it needs; §4.2 brings the
+  Day 1 workbook's findings up to date, including the `bracket` header both workbooks now spell `Acket`; the
+  Round 2 placeholders are `RR2-A` … `RR2-N`, as the workbook now has them.
+
 ## [2.106.0] — 2026-11-29
 
 ### Changed
