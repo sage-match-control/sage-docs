@@ -37,6 +37,17 @@ has been replaced.
 
 ---
 
+## [2.105.0] — 2026-11-29
+
+### Added
+
+- [Pampanga Pickleball Club Inter-Club Tournament, Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md),
+  in `not-started/`: the event (5–6 December 2026, Pampanga Pickleball Center, 18 courts, one workbook per day), the
+  Choice, Select and Prime divisions' formats, rankings and scoring, the workbook contract the site is built against
+  before the workbooks exist, the Day 1 workbook's first read and the fixes it needs, the labels, what the team
+  engine does not do yet (a second round robin, Prime's counting decider, tiebreaker matches, club logos), the seven
+  build phases, and the two questions still open.
+
 ## [2.104.0] — 2026-11-24
 
 ### Changed
