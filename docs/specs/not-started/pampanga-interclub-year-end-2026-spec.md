@@ -2,10 +2,14 @@
 
 > **Status: not started.** Written 2026-11-29 from the organiser's pubmats and the owner's answers
 > in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
-> workbook contract the site is built against (§4.1), the Day 1 workbook's first read (§4.2), the
-> labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's phases (§7); §9 lists the
-> questions still open. Each phase's edits, checks and fixture follow the
+> workbook contract the site is built against (§4.1), the two workbooks as checked on 30 Nov (§4.2,
+> §4.4), the labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's
+> phases (§7); §9 lists the questions still open. Each phase's edits, checks and fixture follow the
 > [event spec template](../event-spec-template.md).
+>
+> **Point differential, not quotient.** Wherever another event ranks or shows the quotient, this
+> event uses point differential (points for minus points against): on every public page, in every
+> ranking that compares points, and in every mockup. Control Center shows both (§5.4).
 >
 > **Deadline.** The event is on **Saturday 5 and Sunday 6 December 2026**. The site repo takes no
 > merge within 3 days of an event, so **everything reaches the site's `main` by Tuesday
@@ -205,9 +209,9 @@ Bronze) to 11, win by 2, capped at 15; the cap is the referee's.
 | Pubmat | The owner has it: the key visual, the team composition and schedule posters, and each division's mechanics. To be staged untracked in `events/<event-key>/assets/`. **Reference only: never committed** |
 | Logo | The tournament's title graphic (paddle, ball and the stacked title) heads the Hub and the board; the Daily Rally badge goes elsewhere on the page, its spot chosen in the build. Neither image file is in yet: both are needed as files, not crops of the pubmat |
 | QR image | Not yet in. The owner makes it from the short link, as `qr.png` |
-| Day 1 workbook | Not yet made. Follows §4.1 (Q18) |
-| Day 2 workbook | Not yet made. Follows §4.1, and holds Prime's drawn matchups and its tiebreaker matches (Q18) |
-| Teams and rosters | Not yet in: 58 + 22 + 7 = 87 teams, about 508 players |
+| Day 1 workbook | Built, Google Sheet `1EBhCajYPS_UF0FnKv7es38gWLMlSrQiBPmAf6f1VpXc`. Follows §4.1; its state and what is left in §4.2 |
+| Day 2 workbook | Built, Google Sheet `1Mpp6yGQqaKjziVE84SXvrWqhEA_ge5Pdm8q_MFFNYaA`. Follows §4.1; its state and what is left in §4.4 |
+| Teams and rosters | Day 1's 58 teams are in, six players each, under placeholder team names (`Ch-A1` …). Day 2's 29 teams have codes and placeholder names (`SA1` …, `PA` …) but no rosters yet. 58 + 22 + 7 = 87 teams, about 508 players |
 
 **Palette, to be sampled from the pubmat and measured (template §1.5):** cream background (about
 `#F8E5C3`), charcoal, orange, mid grey, olive green, and the yellow-green of the ball. The display
@@ -232,7 +236,11 @@ ignored); `STANDINGSCSV` gains two columns: `division`, which Day 2 needs and Da
 | `Teams` | A header row with `Team Code` and `Player` (`Level` and `Gender` optional), one row per player; published as `teamCode`, `player`, `level`, `gender` |
 
 The site computes every ranking here from the `CSV` rows. It reads `STANDINGSCSV` for each team's
-name, bracket and division, not for its totals.
+name, bracket and division, not for its totals. `STANDINGSCSV` has **one row per team** and no row for
+a placeholder: a playoff or Round 2 side takes its name from the row of the team typed into it
+(`teamNameOf` in `teams.js`). The site finds every column by its header, so the order does not matter
+and an extra column is ignored: both workbooks also carry `pointDiff`, the organiser's own figure
+(Day 2's counts Prime's decider, which the site's never does, §3).
 
 **Team codes.** One per team, unique within the day, with no `-` or `_` in it:
 
@@ -307,39 +315,59 @@ settles a tie, and the organiser shows the result the usual way, by typing who a
 past team event. A row with a team code and an empty opponent is not a spare: it reads as a match
 left until it is played.
 
-### 4.2 The Day 1 workbook, read 29 Nov
+### 4.2 The Day 1 workbook, checked 30 Nov
 
-A work-in-progress copy of the Day 1 workbook ("2026-12-05 Pampanga Interclub Tournament", a copy
-of the Millennium workbook: `MatchUps` with **Show lineup**, `lineupShown` in `CSV`) was read on
-29 Nov. §4.1 follows it where it already had an answer: the pair numbers, the Round 2 and playoff
-placeholders and the `matchUp` form.
+**How both workbooks work.** Each is a copy of the Millennium Invitational's team workbook, changed
+to produce §4.1, so the two share one layout:
 
-What is already right:
+- **`SCHEDULE`** is the grid the operators fill: 8-column court blocks from column D (Court *n*'s
+  first team code in column `5 + 8(n−1)`, its match number beside it, its second code after that, its
+  two scores three and four columns on), data from row 6, two rows a time slot (the codes, then the
+  matchup title). The match number is typed. A spare cell reads `-`.
+- **The readouts** follow `SCHEDULE`: `StackCache` stacks the 18 court blocks in court order (number,
+  both codes, both scores, the slot's time), and the named functions (`GETMATCHNUMBERS`,
+  `GETTEAM1CODEBYMATCH`, `MATCHCOURT`, `MATCHTIME` …) read it, so `CSV` and `MatchLookup` give one row
+  per match number. A number no match carries reads `Not found` with `-` codes: a spare, which the sync
+  and the site skip. `Timeline` counts each pair per slot from `StackCache`, a double booking showing
+  as a 2. (A fresh copy of the Millennium workbook stacks only Courts 1–6 and four blocks beyond
+  Court 18; both of this event's workbooks are changed to stack all 18.)
+- **Who advances is typed** in the `Standings` tab's column N, one cell per slot, from a dropdown (the
+  list in `Variables!S`); column O builds the side (`=B&N`, so `RR2-` and `A` give `RR2-A`, and typing
+  `A3` there gives `RR2-A3`), and `SCHEDULE`'s playoff codes are formulas on column O, so typing a team
+  in moves it into every match of that slot.
+- **Team names** are `Variables!T`, beside each code in `Variables!S`; `STANDINGSCSV`'s `teamName`
+  reads them.
 
-- `Teams`: all **58 teams**, `A1`–`A5`, `B1`–`M4`, `N1`–`N5`, six players each, with the header
-  the sync reads (`Team Code`, `Player`, `LEVEL`, `Gender`).
-- `MatchUps`: Round 1 is complete, **92 matchups** (10 each in A and N, 6 in B to M), each of
-  three matches, coded `<team>_<pair>`.
-- `SCHEDULE`: being packed from 9:00 AM in 25-minute slots.
+**Day 1** ("2026-12-05 Pampanga Interclub Tournament", §4) holds Choice in §4.1's shape:
 
-What has to change before it can be synced (each a workbook fix, not a site one), as read again later on 29 Nov:
+- **`Teams`:** all 58 teams, `A1`–`A5`, `B1`–`M4`, `N1`–`N5`, six players each, with the header the
+  sync reads (`Team Code`, `Player`, `LEVEL`, `Gender`). Team names are placeholders (`Ch-A1` …) until
+  the real ones come.
+- **`SCHEDULE`:** all **114 matchups, 342 matches** on the 18 courts, from 9:00 AM to 7:50 PM in
+  25-minute slots: Round 1's 92 matchups, Round 2's 18, the two semifinals, Bronze and Gold, each of
+  three matches (`_1` WD, `_2` MD, `_3` XD). Every pairing appears once and no pair plays twice in a
+  slot. The match numbers run **1 to 373 with gaps** (1–18, 22–39, …): the numbers between belonged
+  to copies of matches that were removed. The gaps are harmless (those numbers are spares in `CSV`).
+- **`CSV`:** rows for match numbers 1–400; all 342 matches resolve, with their time and court.
+- **`STANDINGSCSV`:** the 58 teams, columns `teamCode`, `teamName`, `totalPoints`,
+  `totalOpponentPoints`, `quotient`, `pointDiff`, `bracket` (`A` … `N`), `division` (`Choice`) and
+  `club` (empty until Q29).
+- **Round 2's placeholders** are `RR2-A` … `RR2-N` (`Standings` N102–N104, N108–N111, N114–N117,
+  N120–N122, typed `A` … `N`), the semifinals' `SF-1` … `SF-4` (N134–N137, typed `1` … `4`), Bronze's
+  `Br-1`, `Br-2` (N182–N183) and Gold's `Fi-1`, `Fi-2` (N186–N187).
 
-1. **`STANDINGSCSV`'s `bracket` header reads `Acket`** (and the `Teams` tab's `Bracket` header the same), as if
-   a find-and-replace had caught it. The site reads each team's bracket from a column named exactly `bracket`, so
-   it is typed back. The Day 2 workbook (§4.4) has the same.
-2. **Brackets 1 and 4 (three teams each) still have three matchups with an empty opponent**
-   (`RR2-C v RR2-`, `RR2-B v RR2-`, `RR2-A v RR2-`, and the same in 4). Each would read as a match left
-   forever: they are removed, or made spares (`-`).
-3. **`STANDINGSCSV` lists only brackets A to D** (16 of the 58 teams). Its Round 2 rows repeat
-   (`RR2-A` twice, and so on), have no `bracket`, and leave out G and K.
-4. **`CSV` is broken for now**: every row reads `#N/A` or `Not found`, and `team1Player2` and
-   `team2Player2` read `#REF!`, a reference to a cell that no longer exists. It is read again once
-   `SCHEDULE` is packed.
+Left to do in the workbook, all the operators':
 
-Fixed since the first read: Round 2 brackets 2 and 3 now have their fourth team (`RR2-G`, `RR2-K`), and the
-Round 2 placeholders are `RR2-A` … `RR2-N` (they were `RR2-BrA` …), which §4.1 now follows.
+1. **It holds a dry run's test data:** every match scored 11–1 to the first team, and every Round 2
+   and playoff slot typed with that run's winners (`RR2-A1`, `SF-H1`, `Fi-A1` …). Before 5 December the
+   scores are cleared and each slot is typed back to its placeholder (the letter or number above).
+2. The real team names, in `Variables!T`.
+3. The club codes, in `STANDINGSCSV`'s `club` (Q29).
+4. Live sync set up (§7.2).
 
-Team names read `Ch-A1` and so on, placeholders until the real names come.
+Left as they are, since nothing reads them: `Standings` still lists three matchups with an empty
+opponent in Round 2's three-team brackets 1 and 4 (`RR2-A v RR2-`); `SCHEDULE` never schedules them,
+so they never reach `CSV`. Some headers outside `STANDINGSCSV` read `Acket`.
 
 ### 4.3 Labels
 
@@ -361,27 +389,44 @@ What the site calls each thing (`display` in `events.json`; Q21):
 Lineup checks (Q22): each pair's kind only, as warnings in Control Center (`lineupRules`). No
 `display.teamColors`: each team shows its club's logo instead (§5.7).
 
-### 4.4 The Day 2 workbook, read 29 Nov
+### 4.4 The Day 2 workbook, checked 30 Nov
 
-The Day 2 workbook ("2026-12-06 Pampanga Interclub Tournament 3 - Day 2 of 2") is so far a copy of
-the Day 1 workbook (§4.2): its `Title` and `SCHEDULE` heading say Day 2 and its `SCHEDULE` is cleared,
-but every other tab still holds Day 1's Choice format: the 58 Choice teams (`Ch-A1` …), Round 1
-brackets A to N, the `RR2` round, and Choice's semifinals and medal matches. It also carries the
-`Acket` header (§4.2, item 1) and a spare `Copy of SCHEDULE` tab, which the sync never reads.
+**Day 2** ("2026-12-06 Pampanga Interclub Tournament 3 - Day 2 of 2", §4) works as §4.2 describes and
+holds Select and Prime in §4.1's shape:
 
-So nothing of Day 2 can be checked yet. Before it can be synced it is rebuilt to §4.1's Day 2 shape:
+- **Teams:** Select's 22, `SA1`–`SA6`, `SB1`–`SB5`, `SC1`–`SC5`, `SD1`–`SD6`, and Prime's 7, `PA`–`PG`,
+  in `Variables!S`, each named by its own code for now (`Variables!T`).
+- **`SCHEDULE`:** all **76 matchups, 228 matches** on the 18 courts, from 9:00 AM to 7:25 PM in
+  25-minute slots, numbered **1 to 228** in order (slot by slot, Court 1 to 18 in each), no gaps.
+  Every matchup has its three rows, every pairing appears once and no pair plays twice in a slot.
+  - Select, 58 matchups and 174 matches (`_1` WD, `_2` MD, `_3` XD): the round robin from 9:00 to
+    12:45 on all 18 courts (matches 1–150), the quarterfinals at 1:35 (Courts 1–6 and 13–18), the
+    semifinals at 2:25 and Bronze and Gold at 3:15 (Courts 1–6).
+  - Prime, 18 matchups and 54 matches: each matchup's WD (`_1`) and MD (`_2`) in one slot and its XD
+    decider (`_TB`, same `matchUp`) in the next. The 14 drawn matchups from 1:10 to 4:55 PM on Courts
+    1–9; the semifinals at 5:45 (deciders 6:10), Bronze and Gold at 7:00 (deciders 7:25).
+- **The placeholders** are §4.1's, typed in `Standings` column N: Select's quarterfinal slots
+  `QF-1A`, `QF-2D`, `QF-1B`, `QF-2C` (N103–N106) and `QF-1C`, `QF-2B`, `QF-1D`, `QF-2A` (N109–N112),
+  its semifinal slots `SF-S1` … `SF-S4` (N117–N120), Bronze `Br-S1`, `Br-S2` (N125–N126) and Gold
+  `Fi-S1`, `Fi-S2` (N129–N130); Prime's `SF-P1`, `SF-P4`, `SF-P2`, `SF-P3`, `Br-P1`, `Br-P2`,
+  `Fi-P1`, `Fi-P2` (typed `P1` … `P4`) further down the same column.
+- **`CSV`:** rows for match numbers 1–300; all 228 matches resolve, with their time and court.
+- **`STANDINGSCSV`:** the 29 teams, columns `teamCode`, `teamName`, `totalPoints`,
+  `totalOpponentPoints`, `quotient`, `bracket` (`A` … `D` for Select, `Prime`), `division` (`Select`
+  or `Prime`), `club` (empty until Q29) and `pointDiff`.
 
-- **`Teams` and `STANDINGSCSV`:** Select's 22 teams `SA1`–`SD6` (brackets `A` to `D`) and Prime's 7
-  teams `PA`–`PG` (bracket `Prime`), each row with its **`division`** (`Select` or `Prime`) and its
-  `club`; the header `bracket`, not `Acket`.
-- **Select's matchups:** each bracket's round robin, three matches a matchup (`_1` WD, `_2` MD, `_3`
-  XD); the quarterfinal slots `QF-1A` … `QF-2D`, then `SF-S1` … `SF-S4`, `Fi-S1`, `Fi-S2`, `Br-S1`,
-  `Br-S2`.
-- **Prime's matchups:** the 14 drawn matchups, each MD and WD (`_2`, `_1`) and an XD decider row
-  coded `_TB` in the same `matchUp`; the semifinal slots `SF-P1` … `SF-P4`, `Fi-P1`, `Fi-P2`, `Br-P1`,
-  `Br-P2`, each matchup with its decider row too; and the laid-out tiebreaker match `TB-P1_` v `TB-P2_`.
-- **`SCHEDULE`:** both divisions packed onto the 18 courts, mixed as the organiser plans (§6.6).
-- **`CSV`:** working (the same `#N/A` and `#REF!` as Day 1 until then).
+Left to do in the workbook, all the organiser's or the operators':
+
+1. **The rosters.** `Teams` still lists Day 1's Choice players, and `MatchUps` has no Day 2 player
+   names, so `CSV`'s player columns read the pair codes (`SB1_1`). Select's teams have six players
+   each, Prime's four.
+2. **Prime's tiebreaker match** (§3, §5.2) is not laid out yet: one matchup, `TB-P1_` v `TB-P2_`, in a
+   slot and on a court the organiser chooses, so that the site can grey it out until it is needed.
+3. The real team names, in `Variables!T`.
+4. The club codes, in `STANDINGSCSV`'s `club` (Q29).
+5. Live sync set up (§7.2).
+
+Some headers outside `STANDINGSCSV` read `Acket`; nothing reads them.
 
 ---
 
@@ -491,8 +536,8 @@ the two tools. Four pages, seven links, twelve open tabs.
 | 24" monitor, right 1/3, top | 100% | The clock | `/tools/clock?title=Pampanga%20Inter-Club%20Tournament` |
 | 24" monitor, right 1/3, below | 100% | What the crowd sees | A small Chrome window, one tab for each of the four crowd links |
 
-`?day=`, `?courts=`, `?staff=1` and the clock's `?title=` exist. `wall=`, `halves=` and `view=`
-(§6.2) are **New**. `staff=1` shows the not-checked-in marks only in a browser with Control Center
+`?day=`, `?courts=`, `?staff=1` and the clock's `?title=` exist. `wall=`, `halves=`, `view=` and
+`slot=` (§6.2) are **New**. `staff=1` shows the not-checked-in marks only in a browser with Control Center
 open and signed in, so the 32" is best an extra display of the laptop. The Hub opens on today's day
 by itself.
 
@@ -501,11 +546,21 @@ by itself.
 All four use the event's cream palette (§4) and size their text from the screen, so the scaling in
 §6.1 need only be roughly right.
 
-- **Schedule wall** (`schedule.html?wall=1`): the board with larger type, the current time slot and
-  the next three only, following the time. Each cell: the pair (WD, MD, XD), the bracket, both teams
-  with a club logo and their players underneath, and the live score; live in orange, finished in
-  olive with **Final**. The 29" sets its text about 18% larger, so the two ultrawides read the same
-  size on the glass.
+- **Schedule wall** (`schedule.html?wall=1`): the board with larger type, the **slot in play** and
+  the next three only. Each cell: the pair (WD, MD, XD), the bracket, both teams with a club logo and
+  their players underneath, and the live score; live in orange, finished in olive with **Final**. The
+  29" sets its text about 18% larger, so the two ultrawides read the same size on the glass. Nobody
+  scrolls it:
+  - **It follows the play, not the clock.** The slot in play is the earliest time slot that still
+    holds a match being played or not yet started. A spare row (`-`), a Prime decider that is not
+    needed and a tiebreaker match that is not needed (both greyed, §5.2) never hold it back; once
+    every match is finished it is the last slot. So the wall moves on when a slot's last match ends,
+    however early or late the day runs.
+  - **Control Center can move it** (the Schedule wall card, §6.5): one slot earlier or later, held,
+    or back to following the play. Both ultrawides read the same setting, so they always show the
+    same slots.
+  - `&slot=1335` (the slot's start time, 24-hour) fixes the first slot shown, whatever the card
+    says: the backup if the card is not ready.
 - **Live matches wall** (`index.html?wall=live`): all 18 courts in two columns, courts 1–9 and
   10–18, always in court order. Each court is a face-off card: court number, pair and bracket on the
   left; the two teams facing each other, each with its logo and team name, and the score between
@@ -530,9 +585,10 @@ All four use the event's cream palette (§4) and size their text from the screen
   screen, each half its own grid of the same time slots, so a row in the top half always matches the
   row below. Each cell: match number, pair, the two team codes, the score, and a red dot when a
   player is not checked in (the staff view). Colour by state: done, in play, not started; the
-  current slot is outlined in both halves. The halves share one scroll position: scrolling either
-  moves both. It follows the time by itself; after the operator scrolls away, a **Back to now**
-  button shows, and it returns by itself after a minute.
+  slot in play (§6.2) is outlined in both halves. The halves share one scroll position: scrolling
+  either moves both. It keeps the slot in play in view by itself, by the same rule as the schedule
+  wall but on its own: the Schedule wall card never moves it. After the operator scrolls away, a
+  **Back to now** button shows, and it returns by itself after a minute.
 - **Live Matches in two columns**: Control Center's Live Matches tab lays its court rows out in two
   columns, courts 1–9 and 10–18, on a wide screen (one on a narrow one), so all 18 fit 1920×1080
   without scrolling. Nothing else about the tab changes: the court cell still opens Court Control.
@@ -581,6 +637,21 @@ All four use the event's cream palette (§4) and size their text from the screen
   with its tests and a version bump) and reaches every open standings wall through the day's
   republish and the live Worker within a second or two, on any machine; **Auto** hands back to the
   automatic switching. The live Worker itself does not change.
+- **Mission Control, Schedule wall card:** moves the two schedule walls (§6.2) from the desk, so
+  nobody walks to their PCs. It shows what they show now, "10:40 AM – 11:55 AM · Auto, following
+  play" or "10:40 AM – 11:55 AM · Held", and four buttons: **◀** and **▶** move the window one slot
+  earlier or later and hold it there; **Hold** keeps the slots shown now; **Auto** hands back to
+  following the play. The setting is the day's (`"auto"` or the held slot's start time), saved and
+  delivered as the Standings TV card's is, by the same route (§7.13), so both walls move within a
+  second or two, on any machine. It never moves the operator board.
+- **On a phone** (the canvas's "Control Center on a phone" row): Control Center keeps its phone layout,
+  the two-row bar and one column of cards. The day button shows the day's label up to its first
+  " · " (`shortDay` in `views/hub-bar.js`), so §7.3's labels read **Dec 5** and **Dec 6**. In Mission
+  Control the new cards sit after **Scorer links** and before **Pages and tools**, in this order:
+  Schedule wall, Standings TV, Bracket progress (a bracket's status line under its bar); **Wall
+  screens** is an item in Pages and tools. Live Matches stays one column. In Standings the last
+  column is **PD · Q**: the point differential, with the quotient in small grey type under it, so
+  the table fits 390px; the tabs and the Bracket dropdown sit above the bracket cards.
 - **Mission Control, Bracket progress card:** a row per bracket of the round the standings wall
   shows (it follows the Standings TV card: Auto, Round 1, Round 2 or Playoffs, so the desk and the
   crowd see the same round). A bracket being played shows a progress bar and "6 of 10 matchups". A
@@ -685,10 +756,19 @@ those files is not decided, and is asked, not guessed.
   rule for a spec's build). Every push and merge is the owner's yes in chat. Nothing reaches the
   site's `main` after **Tuesday 1 December** without the owner's explicit go-ahead.
 - **Fixtures:** each phase checks its pages on fixtures shaped exactly like §4.1, written by a Node
-  script into `_fixtures/pampanga-interclub-2026/` (`day1-pre`, `day1-mid`, `day2-mid`, and the
-  states a phase names), loaded on localhost with `?fixture=<state>`. The fixture and its
-  `_fixtures/config.json` line are **never committed**: the harness reads that file. Each phase's
-  unit tests carry their own small inline data instead.
+  script kept **outside the repo** into `_fixtures/pampanga-interclub-2026/<state>.json` (`day1-pre`,
+  `day1-mid`, `day2-pre`, `day2-mid`, and the states a phase names), with the event added to
+  `_fixtures/config.json` as Phase 1 adds it to `events.json`; loaded on localhost with
+  `?fixture=<state>`. A state is one day's snapshot, shaped like
+  `_fixtures/pickledrive-anniversary-2026/pre.json`: `day`, `label`, `isLive`, `generatedAt` and one
+  facility `{ name, matchesCsv, standingsCsv, rosterCsv, syncedAt }`, each CSV the text of that tab
+  with §4.1's headers (`rosterCsv` is `teamCode,player,level,gender`). Its rows follow the real
+  workbooks (§4.2, §4.4): Day 1's 114 matchups and Day 2's 76 with their codes, match numbers,
+  slots and courts, and invented player and team names. The fixture and its
+  `_fixtures/config.json` line are **never committed**: the harness reads that file, and an extra
+  event changes its screenshots. Before a commit, `git checkout -- _fixtures/config.json` and
+  `rm -rf _fixtures/pampanga-interclub-2026`, and `git status` shows nothing under `_fixtures/`. Each
+  phase's unit tests carry their own small inline data instead.
 - **Every phase ends in a report**: what changed, the test counts before and after, what was checked
   in a browser and at which widths, and what was not done.
 
@@ -706,9 +786,9 @@ those files is not decided, and is asked, not guessed.
 | 8 | The Hub's Standings tabs, the team summary card, the links | 7 |
 | 9 | The crowd walls on the Hub: live matches and standings | 4, 5, 7 |
 | 10 | Control Center for the desk | 3–5, 9 |
-| 11 | The Standings TV override | 9, 10 |
+| 11 | The wall overrides: the Standings TV and the Schedule wall cards | 2, 9, 10 |
 | 12 | Club logos | 1, 7; the files (Q29) |
-| 13 | The dry run, per day | all; the workbooks (Q18) |
+| 13 | The dry run, per day | all; the workbooks (§4.2, §4.4) |
 
 Phases 3, 4, 5 and 6 can be built in that order or 4, 5 and 6 side by side once 3 is in. Phase 12
 waits only for the logo files.
@@ -717,10 +797,10 @@ waits only for the logo files.
 
 Not the implementer's: these are the operators' and the workbook builder's.
 
-- **Both workbooks:** `STANDINGSCSV` F1 back to `bracket` (and `Teams` B3 to `Bracket`); `CSV`
-  working; every §4.2 and §4.4 fix. Phase 1's PDFs print whatever the workbook holds, so they are
-  printed after these.
-- **The Day 2 workbook** rebuilt to §4.4 before Phase 1's Day 2 board can be checked on real data.
+- **Both workbooks** already follow §4.1 and resolve every match (§4.2, §4.4). What is left in them
+  is listed at the end of §4.2 and §4.4: Day 2's rosters and Prime's tiebreaker match, the real team
+  names, the club codes, and Day 1's dry-run scores and slots cleared before 5 December. Phase 1's PDFs
+  print whatever the workbook holds, so they are printed once the names and rosters are in.
 - **The images:** the tournament title graphic and the Daily Rally logo (Q17), `qr.png` from the short
   link (Q16), the club logos (Q29).
 - **Live sync**, once Phase 1 is pushed: share each workbook with the service account, then
@@ -743,9 +823,17 @@ shows and prints both days correctly, so the operators can export each day's sch
    `pampanga-interclub-day2` (`"2026-12-06"`, `"Dec 6 · Select and Prime"`), each `"isLive": "auto"`
    with one facility `{ "name": "Pampanga Pickleball Center", "sheetId": … }` (Day 1
    `1EBhCajYPS_UF0FnKv7es38gWLMlSrQiBPmAf6f1VpXc`, Day 2 `1Mpp6yGQqaKjziVE84SXvrWqhEA_ge5Pdm8q_MFFNYaA`);
-   `display.pairs` `{ "1": WD, "2": MD, "3": XD }` (full and short names); `display.seedLabels` for
-   every placeholder of §4.1 with §4.3's labels ("Winner of A", "Winner of Bracket 1", "1st of A",
-   "Seed 1", "Winner of SF1", "Loser of SF1"); `"round2": { "1": ["A","B","C"], "2":
+   `display.pairs` `{ "1": { "full": "Women's Doubles", "short": "WD" }, "2": { "full": "Men's
+   Doubles", "short": "MD" }, "3": { "full": "Mixed Doubles", "short": "XD" } }` (the shape of the
+   Millennium entry's); `display.seedLabels`, keyed by the placeholder side as Ladies' Dink's is, one
+   key for every placeholder of §4.1 with §4.3's labels: `RR2-A` … `RR2-N` "Winner of A" … "Winner of
+   N"; `SF-1` … `SF-4` "Winner of Bracket 1" … "Winner of Bracket 4"; `QF-1A` "1st of A", `QF-2D` "2nd
+   of D", `QF-1B` "1st of B", `QF-2C` "2nd of C", `QF-1C` "1st of C", `QF-2B` "2nd of B", `QF-1D` "1st
+   of D", `QF-2A` "2nd of A"; `SF-S1` … `SF-S4` "Winner of QF1" … "Winner of QF4"; `SF-P1` … `SF-P4`
+   "Seed 1" … "Seed 4"; and for each division's medal slots (`Fi-1`, `Fi-2`, `Fi-S1`, `Fi-S2`,
+   `Fi-P1`, `Fi-P2`) "Winner of SF1", "Winner of SF2", and (`Br-1`, `Br-2`, `Br-S1`, `Br-S2`, `Br-P1`,
+   `Br-P2`) "Loser of SF1", "Loser of SF2". The tiebreaker slots (`TB-P1` …) get none: their cells are
+   greyed until the teams are typed (Phase 6); `"round2": { "1": ["A","B","C"], "2":
    ["D","E","F","G"], "3": ["H","I","J","K"], "4": ["L","M","N"] }` (new, read from Phase 1 by the
    board and from Phase 4 by the standings); `"divisions": { "Select": "#3E5C76", "Prime": "#8E3B46" }`
    (new). `event-data/config/README.md` documents the three new keys in the same commit.
@@ -785,17 +873,32 @@ features page and `technical/site-engine.md` (the new categories, `round2`, `div
 **Build** (`lib/v1/apps/schedule-board.js` and `lib/v1/css/schedule-board.css`, compatible; without
 the new settings the board is unchanged):
 
+- **The slot in play** (§6.2), a pure function in a new `lib/v1/domain/slot-window.js`: given the
+  day's matches, the earliest time slot holding a match not yet played, counting only the matches
+  Mission Control's progress counts as left (as `computeFacilityProgress` in `progress.js` does: no
+  spare, no BYE, no unneeded series game, and no decider `unneededDeciders` in `deciders.js` names),
+  so the tiebreaker rule Phase 6 adds there reaches it too; the last slot once every match is played.
+  Never the clock.
 - `?halves=1`: courts split into two halves stacked on one screen (the first half of the court list
   over the second), each its own grid of the same time slots, sharing one scroll position; each cell
   match number, pair chip, the two team codes, the score, the division stripe (Phase 1) and, with
-  `?staff=1`, the not-checked-in dot; the current slot outlined in both halves; follows the time;
-  after a manual scroll a **Back to now** button, and a return to now after 60 s of no scrolling.
-- `?wall=1`: larger type sized from the screen width, the current slot and the next three only,
-  following the time; each cell pair, division, both teams with players underneath, score; live
-  orange, final olive. Composes with `?courts=`. Never printed differently from the normal board.
+  `?staff=1`, the not-checked-in dot; the slot in play outlined in both halves and kept in view;
+  after a manual scroll a **Back to now** button, and a return to the slot in play after 60 s of no
+  scrolling.
+- `?wall=1`: larger type sized from the screen width, the slot in play and the next three only,
+  moving on by itself as the slot in play moves; each cell pair, division, both teams with players
+  underneath, score; live orange, final olive. Composes with `?courts=`. `&slot=HHMM` (24-hour start
+  time, `1335` for 1:35 PM) fixes the first slot shown; a time that is no slot of the day is ignored.
+  The wall reads one more setting, the day's `walls.schedule` in the snapshot, which Phase 11 adds:
+  absent or `"auto"`, it follows the play; a slot's start time, it shows that slot first; `&slot=`
+  wins over it. Never printed differently from the normal board.
 
-**Tests first:** the halves' court split (18 → 1–9 / 10–18; an odd count), the slot window
-(current and next three), the "back to now" timer as a pure function of the last scroll time.
+**Tests first:** the slot in play (a slot part played; every slot before it finished early or late;
+a slot whose only unplayed rows are spares or an unneeded decider is passed over; nothing played;
+everything played), the window (the slot in play and the next three; fewer near the end; `&slot=`;
+`walls.schedule` held, `"auto"` and absent; `&slot=` over `walls.schedule`), the halves' court split
+(18 → 1–9 / 10–18; an odd count), the "back to now" timer as a pure function of the last scroll
+time.
 
 **Check:** the §6.1 links on fixtures at 1920×1080 (halves) and 3840×1080 and 2560×1080 (wall, 100%
 scaling): nothing scrolls sideways, the two halves scroll together. **Docs:** the board's features
@@ -919,22 +1022,40 @@ slots and lines for a part-played playoff. **Check:** at the §6.1 sizes (1707×
 **Build:** Live Matches in two columns on a wide screen; Standings with the Hub's tabs and dropdown
 and both measures; Mission Control's **Wall screens** tile (the §6.1 links for the selected day) and
 **Bracket progress** card (following the Standings TV's view, per half on Day 2, with the typing
-prompts and **Done**, remembered per browser).
+prompts and **Done**, remembered per browser). On a phone, §6.5's "On a phone": the cards' order and
+the **PD · Q** column.
 
-**Check:** at 1920×1080 with all 18 courts in view; the prompts on a fixture with finished brackets.
+**Check:** at 1920×1080 with all 18 courts in view; the prompts on a fixture with finished brackets;
+at 390px, Mission Control's card order and Standings' table without sideways scrolling.
 
-### 7.13 Phase 11: the Standings TV override
+### 7.13 Phase 11: the wall overrides
 
-**Goal.** The Standings TV card (§6.5, §6.6) moves the standings wall on any machine.
+**Goal.** From Control Center, on any machine: the Standings TV card (§6.5, §6.6) moves the
+standings wall, and the Schedule wall card (§6.5) moves the two schedule walls.
 
-**Build:** in `sage-tools-api`, a setting per event and day (Day 1 one value: `auto` | `round1` |
-`round2` | `playoffs`; Day 2 one per division) saved in `events.json` and republished with the day
-(as the Live/Hide switch is), a `GET` and `PUT` under `/v3` following `technical/api.md`'s
-conventions, operator token only, its tests, a minor version and its push; on the site, the card and
-the wall reading the setting from the snapshot. The backup links of Phase 9 keep working.
+**Build:**
 
-**Tests first:** the API route's validation and auth; the wall's view with the setting on Auto and
-fixed, per half.
+- **`sage-tools-api`:** the day's wall settings, one object `walls` on the day in `events.json`,
+  written and republished with the day as the Live/Hide switch's `isLive` is (`DayVisibilityService`
+  is the pattern), so the snapshot carries `walls` beside `isLive`. Its keys, each optional and
+  `"auto"` when absent: `standings` (Day 1: `auto` | `round1` | `round2` | `playoffs`),
+  `standingsSelect` (`auto` | `groups` | `playoffs`) and `standingsPrime` (`auto` | `eliminations` |
+  `playoffs`) on Day 2, and `schedule` (`auto` or a slot's start time `HHMM`, `0900` … `2359`). One
+  `GET` and one `PUT` `/v3/days/{day}/walls` following `technical/api.md`'s conventions: the `PUT`
+  body names only the keys it changes and the rest are kept; an unknown key or value is a `400`;
+  operator token only. Its tests, a route manifest line, a minor version, the README changelog and
+  its push.
+- **The site:** the standings wall reads `walls.standings` (Day 1) or `walls.standingsSelect` and
+  `walls.standingsPrime` (Day 2); the schedule wall already reads `walls.schedule` (Phase 2). In
+  Mission Control, the **Standings TV** card and the **Schedule wall** card (§6.5): each shows what
+  its wall shows now, worked out from the same snapshot and the same functions as the wall, and its
+  buttons `PUT` the setting. **◀** and **▶** start from the slot shown now, the slot in play when on
+  Auto, and hold the one before or after it; neither goes past the day's first or last slot.
+- The backup links (`&view=`, `&select=`, `&prime=`, `&slot=`) keep winning over the settings.
+
+**Tests first:** the API route's validation (each key's values, a partial `PUT` keeping the other
+keys, `HHMM`'s range) and auth; the walls' view with each setting on Auto and fixed, per half; the
+Schedule wall card's ◀ and ▶ from Auto and from a held slot, and at the first and last slots.
 
 ### 7.14 Phase 12: club logos
 
@@ -945,10 +1066,12 @@ nothing shows and nothing breaks.
 
 ### 7.15 Phase 13: the dry run
 
-Per day, on the real workbook once it passes §4.1, with every screen of §6.1 open on its own device:
-the dry-run checklist (`_templates/dry-run-checklist-template.md`, copied as the runbook says),
-plus a Round 2 seat typed in, a Prime decider at 1–1 and at 2–0, and the standings TV switched by its
-override.
+Per day, on the real workbook (§4.2, §4.4) with live sync set up, with every screen of §6.1 open on
+its own device: the dry-run checklist (`_templates/dry-run-checklist-template.md`, copied as the
+runbook says), plus a Round 2 seat typed in, a Prime decider at 1–1 and at 2–0, the standings TV switched by its
+override, and the schedule walls moved on by the play and by the Schedule wall card. Every score entered and every slot typed in a dry run is put back
+afterwards: the scores cleared and each slot typed back to its placeholder (§4.2, §4.4). The Day 1
+workbook already holds an earlier run's data (§4.2, item 1).
 
 **The risk is the date:** twelve build phases in two days, four of them new engine work. Phases 1 and
 2 come first so the PDFs can be made early whatever happens to the rest. If one slips past
@@ -956,7 +1079,7 @@ Tuesday 1 December, it ships only with the owner's go-ahead past the freeze.
 
 ---
 
-## 8. Answered, 2026-11-29
+## 8. Answered, 2026-11-29 and 30
 
 | # | Question | Answer |
 | --- | --- | --- |
@@ -991,6 +1114,11 @@ Tuesday 1 December, it ships only with the owner's go-ahead past the freeze.
 | — | Day 2 | As in §6.6: division colours (Select slate blue, Prime maroon), courts mixed as the workbook schedules them, the standings wall in two independent halves with an override for each, the Hub's Standings tabs following the day (divisions on Day 2) |
 | — | The screens | As in §6: the screen plan and links, the cream crowd screens with players prominent on the live wall, PF and PA on the standings wall, the playoffs as a tree, automatic switching with an override in Control Center, a Bracket progress card that follows it, the operator board in two halves, Live Matches in two columns, the roster above the new team summary card (on team and player searches, with **Progression**), round tabs and a bracket dropdown for Standings on the Hub and in Control Center |
 | — | Unclear details | Left as open questions (§9), never guessed |
+| Q18 | Who builds the two workbooks, and when can they be checked against §4.1? | Both are built, and were checked and brought to §4.1 on 30 Nov (§4.2, §4.4) |
+| — | Hyphenated team codes (`S-A1`, `P-A`)? | No: a hyphen marks a stage (`QF-`, `SF-`), so a team code has none: `SA1`, `PA` (§4.1). Both workbooks use them |
+| — | Day 2's Select playoff slots: change the workbook or the spec? | The workbook, to §4.1's names (`QF-1A`, `SF-S1`, `Br-S1`, `Fi-S1`) |
+| — | Can Control Center move the schedule walls, so nobody scrolls them? | Yes. They follow the play (the slot in play, not the clock), and Mission Control's Schedule wall card moves both: ◀, ▶, Hold and Auto (§6.2, §6.5; Phases 2 and 11) |
+| — | Quotient or point differential? | Point differential, everywhere the event ranks or shows points (the note at the top; §5.4) |
 
 ---
 
@@ -998,5 +1126,4 @@ Tuesday 1 December, it ships only with the owner's go-ahead past the freeze.
 
 | # | Question | Why it matters |
 | --- | --- | --- |
-| Q18 | Who builds the two workbooks, and when can the first copy of each be read and checked against §4.1? (Day 1's work-in-progress copy was read 29 Nov, §4.2; Day 2's is still a copy of Day 1, §4.4.) To follow from the owner | The check before the dry run |
 | Q29 | Club logos: the list of clubs, each team's club, and a logo file per club | §5.7, the `club` column (§4.1) |

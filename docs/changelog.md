@@ -37,6 +37,25 @@ has been replaced.
 
 ---
 
+## [2.109.0] — 2026-11-30
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md): §4.2 and §4.4
+  describe the two workbooks as they are, both now built to the workbook contract: how they work (the `SCHEDULE`
+  grid, the readouts that stack all 18 courts, the slots typed in `Standings`), each day's matchups, match numbers,
+  slots and placeholders, `STANDINGSCSV`'s columns, and what is left in each (Day 2's rosters and Prime's tiebreaker
+  match, the team names, the club codes, Day 1's dry-run data). §4 gives both workbooks' sheet IDs. A note at the
+  top: the event uses point differential wherever another uses the quotient. §4.1 says `STANDINGSCSV` has one row
+  per team and an extra column is ignored. Phase 1 lists every `display.pairs` and `display.seedLabels` entry; the
+  briefing describes a fixture's shape and how it is removed before a commit; the people's tasks and the dry run
+  follow the workbooks' state. Q18 is answered, with the team codes (no hyphen), Day 2's Select slot names and the
+  point measure. The schedule walls follow the play, the earliest slot with a match not yet played, instead of
+  the clock, and Mission Control's new Schedule wall card moves both (◀, ▶, Hold, Auto) through Phase 11, now the
+  wall overrides: one `walls` setting per day in `events.json`, carried in the snapshot, set by
+  `PUT /v3/days/{day}/walls`; `&slot=` is the backup link. §6.5 describes Control Center on a phone: the new
+  Mission Control cards after Scorer links, Wall screens in Pages and tools, and Standings' PD · Q column.
+
 ## [2.108.0] — 2026-11-29
 
 ### Changed
