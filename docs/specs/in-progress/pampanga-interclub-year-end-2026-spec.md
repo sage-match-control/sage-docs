@@ -715,6 +715,17 @@ divisions share them. Decided with the owner on 29 Nov against the Day 2 mockups
   tabs are the rounds (§6.4); Day 2 has two divisions, so its tabs are **Select · Prime**, and the
   dropdown under them picks the stage: Select: All brackets, Bracket A to D, Playoffs; Prime:
   Eliminations, Playoffs. Control Center's Standings does the same.
+- **The Hub's division row** (decided with the owner on 30 Nov – 1 Dec against mockups): on the Hub
+  those two tabs are a row at the bottom of the bar instead, **Select | Prime**, square, as wide as
+  the screen, a line above it and one between the halves, the open one filled orange with dark text,
+  the other white on a faint tint. It shows on Match Finder, Standings and Teams, and all three
+  follow it (Match Finder's counts, team list and matchups; the Teams tab's rosters), sharing the
+  one choice; a search still covers both divisions and opens the team's. Live Matches has no row: each
+  of its rows starts with a division chip in the division's colour, and the Hub's matchup cards carry
+  no chip. Wherever the public sees it (the Hub, its walls and the schedule boards, every one of
+  which names the division beside the team) a team's name drops its own division ("Bangers Team 1
+  (Prime)" reads "Bangers Team 1"); the staff's tools (Control Center, the scorer page, the attendance
+  desk) keep the workbook's name.
 - **The summary card for a Prime team** shows Match points beside Matchups, PF, PA and PD, a roster
   of its MD and WD pairs with a line for the decider ("any one man and one woman"), Progression
   rows for the eliminations, the semifinal and the medal match, and its matchup cards list MD, WD

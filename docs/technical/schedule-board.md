@@ -236,7 +236,10 @@ cell's tint and the legend still key the bracket. The board sets `--div` and `--
 and adds `.div`, whose chip row wraps rather than run off a narrow cell. Such a match that isn't needed
 (a Prime XD decider once its matchup is 2–0) reads **Not needed** in words in place of its score
 (`.fo-not-needed`), greyed, on screen and in print. A division the map lacks, and every event without
-the map, shows none of this. The rest of this section describes category-coloured events.
+the map, shows none of this. On a day of two divisions `buildScheduleData` also drops each team's own
+division in brackets from its name (`domain/team-division-view.js`'s `stripDivision`, keyed by the day's
+`division` column), so `team1`/`team2` read *Bangers Team 1*, not *Bangers Team 1 (Prime)*; Control Center
+reads these rows only for their slots. The rest of this section describes category-coloured events.
 
 Read directly off the color-coded SCHEDULE tab of the source spreadsheet so
 the wall display and the workbook's own printed schedule agree. These are

@@ -37,6 +37,24 @@ has been replaced.
 
 ---
 
+## [2.124.0] — 2026-12-01
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): on a day of two divisions
+  (the Pampanga Inter-Club's Day 2) the bar ends with a **Select | Prime** row, and Match Finder, Standings and
+  Teams show the division it picks; the search still covers both and opens the team's division; suggestions name a
+  team's division ("Select · Bracket A", "Prime"); Live Matches' rows carry a division chip; and a team's name drops
+  its own division ("Bangers Team 1 (Prime)" reads "Bangers Team 1") on the Hub and its walls.
+- [Schedule board](features/schedule-board.md): on a day of two divisions a team's name drops its own division too,
+  every match carrying its division's chip ([technical](technical/schedule-board.md)). Control Center, the scorer
+  page and the attendance desk keep the workbook's names.
+- [Site engine](technical/site-engine.md): `domain/team-division-view.js`; `createTeams`' `divisionBar`,
+  `divisionChips` and `onViewChange`; `createHubBar`'s `divisionsEl`. A word bracket reads "Prime", not "Bracket
+  Prime", in Match Finder and the Teams tab, Control Center's too.
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): §6.6, the Hub's
+  division row.
+
 ## [2.123.3] — 2026-11-30
 
 ### Changed

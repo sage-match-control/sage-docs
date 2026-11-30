@@ -371,9 +371,29 @@ went through.
 **Quotient**, its matchup cards give each side's **PD** under its name where other events give
 its **Q**, and its rankings compare point differential wherever they would compare the quotient.
 
+**One division at a time (the Pampanga Inter-Club's Day 2).** On a day with two divisions the bar
+ends with a row of two buttons as wide as the screen, **Select** and **Prime**, the open one in
+orange. It shows on Match Finder, Standings and Teams, and every one of them shows that division
+alone: Match Finder's counts (Matches, Matchups, Teams), its teams by bracket and its list of every
+matchup; the Standings (the row is their division tabs); and the Teams tab's rosters, where
+**Expand all** opens just those. The choice is shared by the three and kept in the browser with the
+Standings'. On a computer the row runs along the foot of the banner, and along the bottom of the bar
+once the banner is folded. Live Matches has no row: it shows both divisions, and each row starts with
+its division's chip in the division's colour (**SELECT** · Quarterfinal, **PRIME** · Semifinal).
+
+The search still finds every team and player of both divisions. Each team suggestion names where it
+plays (**Select · Bracket A**, **Prime**), and picking a team, or a player, opens their division.
+Picking the other division in the row closes a search for a team of this one and shows the other's
+first screen. A team's name drops the division the workbook writes after it to tell two clubs' teams
+apart, since the row, the place and the chip say it: *Bangers Team 1 (Prime)* reads **Bangers Team 1**
+everywhere on the Hub and its walls, and on the schedule boards, where every match carries its
+division's chip. The staff's tools (Control Center, the scorer page and the attendance desk) and the
+workbook keep the full name. Typing a name two teams share (*Bangers Team 1*)
+opens the one in the division on screen.
+
 **Standings in tabs (the Pampanga Inter-Club).** A day with a second round robin shows its
 Standings as three tabs, **Round 1 · Round 2 · Playoffs**; a day with two divisions shows a tab
-per division, **Select · Prime**. Under the tabs a dropdown narrows what the tab shows: on Round 1,
+per division, **Select · Prime** (on the Hub, the division row above). Under the tabs a dropdown narrows what the tab shows: on Round 1,
 **All brackets** or one of Bracket A to N; on Round 2, **All brackets** or Bracket 1 to 4; on Select,
 **All brackets**, Bracket A to D or **Playoffs**; on Prime, **Eliminations** or **Playoffs**. Round 1's
 Playoffs tab has no dropdown: it shows the semifinals, Gold and Bronze together. One bracket shows its

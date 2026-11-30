@@ -159,7 +159,9 @@ needed** until the organiser types both teams into it, and doesn't hold back the
 slot in play. An event with divisions sharing a day (Select and
 Prime) gives each division a colour: every card carries it as a stripe down its
 left edge and a chip with the division's name and bracket (**Select · A**,
-**Prime**), on screen and on the printed sheets. A Prime matchup's third match is
+**Prime**), on screen and on the printed sheets. Since the chip names the division,
+a team's name drops the division the workbook writes after it (*Bangers Team 1
+(Prime)* reads **Bangers Team 1**), as on the Tournament Hub. A Prime matchup's third match is
 its **XD decider**, played only at 1–1; once the matchup ends 2–0 its card reads
 **Not needed** and is greyed.
 

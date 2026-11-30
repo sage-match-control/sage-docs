@@ -16,7 +16,7 @@ lib/v1/
   domain/          the rules, pure functions with no DOM and no clock
     csv  byes  series  deciders  matches  pair-schedule  standings  standings-status  codes  bracket  brackets  golive  progress
     teams  lineup-rules  awards  event-pages  attendance  attendance-marks  schedule-grid  scoresheet-names  courts  model
-    board-day  initial-day  slot-window  team-divisions  team-ranking  team-rounds  tiebreakers
+    board-day  initial-day  slot-window  team-divisions  team-division-view  team-ranking  team-rounds  tiebreakers
   data/            the outside world
     registry  snapshot  live-channel  attendance-signal  attendance-status  operator-session  api  tokens
   views/           functions that return HTML strings, plus small components
@@ -357,6 +357,26 @@ an event whose `teamRanking` is `"inter-club"`, so every other team event's Hub 
 While the view is the one the day opened on, it follows the play as the stage moves; once the reader picks, it
 stays.
 
+**One division at a time** (the Pampanga Inter-Club's Day 2, [spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md)
+§6.6). `domain/team-division-view.js` (new, so safe to import against a cached older module) has the pure parts:
+`dayDivisions(model)` (the day's divisions when it has two or more, else `[]`), `stripDivision(name, division)`,
+`withDivisionNames(model)` (rewrites each standings row's `teamName` in place without its own division in brackets,
+so `rowByCode` and every view see the shorter name; the Hub calls it on its own models, the Hub's and the walls',
+never Control Center), `teamDivision`, `divisionPlace(division, group)` ("Select · Bracket A", "Prime"),
+`divisionColor` (`model.event.divisionColors`) and `matchupsOfDivision`. `createTeams` takes `divisionBar` (with
+`standingsTabs`), `divisionChips` and `onViewChange()`. With `divisionBar` the division is the Standings' tab: the
+Standings draw no `.ts-tabs` on a day of divisions (`hooks.divisionBar`), `introHTML`, `allMatchupsHTML` and
+`rostersHTML` take `division` and show that division alone (`rosterCodesShown` is what Expand all opens), a
+search moves the division to the entry's (`setDivision`), and a name two teams share resolves to the one in the open
+division. `buildTeamIndex`'s team entries carry `division`; `entryPlaceText(entry, hooks)` names a team's place in a
+suggestion and a result head (`bracketName`'s, so a word bracket reads "Prime", never "Bracket Prime"). The
+component returns `currentDivision()`, `setDivision(d)` and `entryDivision(entry)`. With `divisionChips`,
+`liveRowHTML` puts `span.live-div` (its `--div-color` the division's) before `.live-round`, dropping a stage that only
+repeats the division. `apps/hub.js` passes all three for an `"inter-club"` event, appends `div.division-row` to the
+banner (`button.division-tab[data-division]`, drawn by `renderDivisionRow` on Match Finder, Standings and Teams
+while the day has two divisions, and only where the stylesheet sets `--division-row: 1`), and gives it to the bar as
+`divisionsEl`; `changeDivision` resets a search whose entry is in the other division.
+
 **The Hub's crowd walls** (Pampanga Inter-Club, [spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.2,
 §6.6, §7.11). `apps/hub.js` reads `?wall=` once the event is known: for a team event, `live` or `standings` hands
 the page to `mountWall` (in the same module), which adds `body.hub-wall` (every other child of the body hidden),
@@ -548,9 +568,15 @@ beside it). On a computer the Hub's is one slim row (54 px) and Control Center's
 the row of the day picker, the tabs and the sync line). `views/hub-bar.js` exports `HUB_BAR_HEIGHT` (54, the
 slim row, until the bar is measured), `TITLE_MIN_PX` (13), `FOLDED_KEY` (`'sage.hub.bannerFolded'`),
 `titleFit`, `barHeight`, `shortDay`, `dayPillLabel` and
-`createHubBar({ heroEl, tabsWrapEl, dayPickerEl, dayPickerWrapEl, syncStatusEl, panelFor, text, logoSrc, pickers, storageKey, menuLabel, computerRows })`,
-which returns `{ update() }`; the last six are optional. The banner keeps the page's one set of tabs,
+`createHubBar({ heroEl, tabsWrapEl, dayPickerEl, dayPickerWrapEl, syncStatusEl, panelFor, text, logoSrc, pickers, storageKey, menuLabel, computerRows, divisionsEl })`,
+which returns `{ update() }`; the last seven are optional. The banner keeps the page's one set of tabs,
 pickers and sync line; the bar reads them and clicks them, it never holds its own state.
+
+- **The division row.** With `divisionsEl` (the banner's `.division-row`), while that row shows and the stylesheet
+  sets `--hub-bar-divs: 1` on the bar, the bar ends with `.hub-bar-divs` (`divisionsRowHTML`, a
+  `button.hub-bar-div[data-division]` per division, the open one `.active`), which presses the banner's buttons,
+  and takes `hub-bar-has-divs`. The row is the bar's last flex item, as wide as the bar; on a phone the darker band
+  grows to 90 px (and the title graphic's paper strip ends above it), on a computer the slim row wraps onto it.
 
 - **The title graphic.** Without `text()`, a banner whose title is an image (`h1.title-art img`) gives the bar
   `hub-bar-has-art`, an `img.hub-bar-art` (that image, `height="62"`, hidden) and a `.hub-bar-art-meta` (hidden)
