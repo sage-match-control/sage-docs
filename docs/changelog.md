@@ -37,6 +37,13 @@ has been replaced.
 
 ---
 
+## [2.128.0] — 2026-12-01
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): an inter-club event's Standings key names the open division's
+  columns only: Select's has no Pts, Prime's has Pts and no M ([technical](technical/site-engine.md)).
+
 ## [2.127.0] — 2026-12-01
 
 ### Changed

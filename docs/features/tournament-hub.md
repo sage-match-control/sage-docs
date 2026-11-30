@@ -549,8 +549,8 @@ the card.
 Every table shows Matchups and Matches (won–lost; Prime's Match points, and Played, *3 of 4*),
 PF, PA and PD, with each bracket's leaders marked: the winner on Day 1, Select's top 2, Prime's
 top 4. Each number has its own column, a rule sets PF, PA and PD apart from the won–lost columns, PD is bold on a light
-band, and a key above the tables says what each column counts (Prime's adds what Match pts mean and that its PF, PA
-and PD count MD and WD only). The type is as large as fits the screen with nothing cut off: every team name on one
+band, and a key above the tables says what each column of the division shown counts (Prime's names Pts in place of M,
+and says its PF, PA and PD count MD and WD only). The type is as large as fits the screen with nothing cut off: every team name on one
 line in a table (at most two in the tree), every number inside its column, and nothing below the bottom of the
 screen; it is fitted again whenever the standings change and when the window is resized. In the tree each semifinal and medal box is a small table, a row per team and a
 column per match with **Won** last; a match on court is orange, a decider not needed is a dot, a

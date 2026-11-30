@@ -270,7 +270,8 @@ tables.
 `views/teams.js`'s `groupTableHTML` draws an inter-club event's bracket as **# · Team · MU · M · PF
 · PA** and the measure (`MU` and `M` as won–lost), a team still level on every rule sharing the
 higher rank with a `.tie-pill` **Tied**, and `teamStandingsHTML` adds one `.gt-key` line above
-the tables naming the short labels. `pointMeasure: "differential"` also changes the other two
+the tables naming the short labels of the tables shown (`teamStandingsTabsHTML` on a division's tab names that
+division's: Prime's has **Pts** and no **M**, Select's no **Pts**). `pointMeasure: "differential"` also changes the other two
 tables: their **Quotient** column reads **PD** on a public page, and `teamRankBracket`'s
 `{ measure }` option ranks the points rule's second step, and the `"games"` rule's quotient steps,
 by PF − PA. `createTeams`'s `bothMeasures` option (Control Center passes it) shows PD and the
