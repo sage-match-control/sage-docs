@@ -37,6 +37,13 @@ has been replaced.
 
 ---
 
+## [2.118.2] — 2026-11-30
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): the Hub's title is
+  the title graphic, and the Daily Rally badge is in; only `qr.png` is still to come.
+
 ## [2.118.1] — 2026-11-30
 
 ### Fixed

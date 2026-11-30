@@ -6,8 +6,9 @@
 > (§7.3, §7.4). Phases 3 to 6 (divisions, the inter-club ranking, `pointMeasure`, Choice's Round 2, Prime,
 > tiebreaker matches; §7.5–§7.8) are built and pushed to the same branch, Phase 6 with `sage-tools-api`
 > 3.9.1 on its own branch `pampanga-interclub-2026`. Phase 7 (the Hub, the desk page and the scorer page,
-> §7.9) is built and committed on the branch, not pushed; the title graphic, the Daily Rally badge and
-> `qr.png` are not in yet, so the pages point at `assets/title.png`, `assets/daily-rally.png` and
+> §7.9) is built and committed on the branch, not pushed. The Hub's title is the title graphic
+> (`assets/title.webp`, cropped from the pubmat until the organiser sends the file) and its logo tile and footer
+> carry the Daily Rally badge (`assets/daily-rally.webp`); `qr.png` is not in yet, so the QR panel points at
 > `assets/qr.png`. Phase 8 (the Hub's Standings tabs and Match Finder's team summary card, §7.10) is
 > built and committed on the branch, not pushed, and so is Phase 9 (the crowd walls on the Hub,
 > `?wall=live` and `?wall=standings`, §7.11). Phases 10 to 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
