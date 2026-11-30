@@ -11,7 +11,7 @@
 > carry the Daily Rally badge (`assets/daily-rally.webp`); `qr.png` is not in yet, so the QR panel points at
 > `assets/qr.png`. Phase 8 (the Hub's Standings tabs and Match Finder's team summary card, §7.10) is
 > built and committed on the branch, not pushed, and so is Phase 9 (the crowd walls on the Hub,
-> `?wall=live` and `?wall=standings`, §7.11), and Phase 10 (Control Center for the desk, §7.12). Phases 11 to 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
+> `?wall=live` and `?wall=standings`, §7.11), Phase 10 (Control Center for the desk, §7.12) and Phase 11 (the wall overrides, §7.13; `sage-tools-api` 3.10.0 on its branch). Phases 12 and 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
 > owner's answers in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
 > workbook contract the site is built against (§4.1), the two workbooks as checked on 30 Nov (§4.2,
 > §4.4), the labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's

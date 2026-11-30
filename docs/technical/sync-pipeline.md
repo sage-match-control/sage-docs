@@ -560,6 +560,18 @@ facility names unique within a day. Full shape and rules:
   returns the full resolved view for debugging: SHA, source, age, every
   registered event/day, and the live push state (`live: { enabled, baseUrl, switch, active }`).
 
+## The wall settings
+
+Control Center's Standings TV and Schedule wall cards ([spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.5, §7.13) hold the crowd walls through
+one `walls` object on the day in `config/events.json`: `standings` (`auto`, `round1`, `round2`, `playoffs`), `standingsSelect` (`auto`, `groups`, `playoffs`), `standingsPrime` (`auto`, `eliminations`, `playoffs`) and `schedule` (`auto`, or a slot's start time `HHMM` from `0900` to `2359`). `DayWallsService` works as
+`DayVisibilityService` does, below: it writes the keys the body names (the rest are kept, `registryEdits.setDayWalls`),
+then republishes the day's snapshot with the whole object, every key filled in, as `walls` beside `isLive`, through
+the live Worker when live push is on. Every sync then stamps the same object in again from the registry
+(`SyncConfigSnapshot.getDay` and `mergeSnapshot`), so a sync never drops it; a day with no `walls` setting has no
+`walls` key in its snapshot. The pure rules (the keys, the values, the `HHMM` range) are
+`src/sync/domain/walls.mjs`, which the controller (a `400` for a bad body) and `validate` (a bad `walls` in
+`events.json`) both use. The live Worker is unchanged.
+
 ## The go-live override (`PUT /v3/days/{day}/visibility`)
 
 Separate from a data sync: this endpoint (operator-token-only, no shared

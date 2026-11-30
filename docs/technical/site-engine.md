@@ -392,6 +392,19 @@ the column above 520px and the stacked one at 520px and below. `tools/control-ce
 **Bracket progress** card (`#mcWalls`) for such an event, its Done ticks in `localStorage` under
 `sage.bracketDone.<event>.<day>`.
 
+**The wall overrides** (Pampanga Inter-Club, [spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.5, §7.13). A day's snapshot carries the wall
+settings as `walls` ([Sync pipeline § The wall settings](sync-pipeline.md#the-wall-settings)).
+`team-wall.js`'s `wallStandingsPlan(model, params, walls)` reads `walls.standings` on a day of rounds and
+`walls.standings<Division>` (`wallKeyOf`: `standingsSelect`, `standingsPrime`) for each half, `walls` defaulting to
+the snapshot's: the link's view wins, then the setting, then the automatic stage, and `fixed` is true for either of
+the first two. `standingsTvRows(model, walls)` is the Standings TV card: a row per setting, `{ key, division, views,
+setting, view }`. `slot-window.js`'s `scheduleWallState(rows, wallsSchedule)` is what the schedule walls show (the
+first and last slot, `held`), and `stepSlot(rows, wallsSchedule, ±1)` and `holdSlot` the start time the card's ◀,
+▶ and Hold set: from the slot shown now (the slot in play on Auto), within the day's first and last slot. Control
+Center builds the board's rows with `buildScheduleData`, draws the **Schedule wall** and **Standings TV** cards in
+`.mc-walls-side` beside Bracket progress, `PUT`s `/v3/days/{day}/walls`, and shows the setting it sent until a
+snapshot carries it (at most two minutes); Bracket progress follows the same plan.
+
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages
 do (`platform.js` `fixtureName()`; inert on the live site).

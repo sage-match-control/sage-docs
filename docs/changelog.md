@@ -37,6 +37,24 @@ has been replaced.
 
 ---
 
+## [2.120.0] — 2026-11-30
+
+### Added
+
+- [API](technical/api.md) and [Sync pipeline](technical/sync-pipeline.md): `GET` and `PUT /v3/days/{day}/walls`,
+  a day's wall settings in `events.json`, republished with the day's snapshot as `walls` beside `isLive`
+  (`sage-tools-api` 3.10.0). [Event data config](technical/event-data-config.md): the `walls` key.
+- [Control Center](features/control-center.md): Mission Control's **Schedule wall** card (◀, ▶, Hold, Auto) and
+  **Standings TV** card (Auto or a view, a row per half on Day 2); Bracket progress follows the setting.
+- [Tournament Hub](features/tournament-hub.md) and [Schedule board](features/schedule-board.md): the walls follow
+  those cards; a link's fixed view or slot still wins.
+- [Site engine](technical/site-engine.md): `wallStandingsPlan`'s `walls`, `standingsTvRows`, `wallKeyOf`,
+  `scheduleWallState`, `stepSlot`, `holdSlot` (Pampanga Inter-Club Phase 11).
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 11 built.
+
 ## [2.119.0] — 2026-11-30
 
 ### Added

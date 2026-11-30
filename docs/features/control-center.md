@@ -61,8 +61,9 @@ The operator-only control panel — the one part of Control Center that needs
 signing in, and the tab it opens on. It is a set of cards. On a phone they stack in one column, in
 the order below. On a desktop screen, **Facility sync status** sits on the left, with **Public site
 status** and **Scorer links** stacked beside it on the right, and the sign-in card, **Pages and tools**
-and **Troubleshooting** span the full width. At the Pampanga Inter-Club, **Bracket progress** comes after
-**Scorer links**, across the full width on a desktop screen (see [the desk's wall cards](#the-desks-wall-cards)). A card's explanation sits behind the **i** beside its title
+and **Troubleshooting** span the full width. At the Pampanga Inter-Club, **Schedule wall**, **Standings TV** and **Bracket progress** come after
+**Scorer links**, in that order; on a desktop screen the first two are stacked beside Bracket progress (see
+[the desk's wall cards](#the-desks-wall-cards)). A card's explanation sits behind the **i** beside its title
 (**Public site status**, **Scorer links**, and in Troubleshooting **Sync method** and the CSV fallback): hover over
 it, or reach it with the keyboard, on a computer; tap it on a phone, and tap anywhere else to close it.
 
@@ -234,9 +235,22 @@ also runs the crowd screens from the desk ([spec](../specs/in-progress/pampanga-
   live matches wall and the standings wall (both TVs; the Hub opens them on today's day by itself) and the
   operator board in two halves with the not-checked-in marks. Open each on its screen's PC. Pressing the tile
   again closes the list.
+- **Schedule wall** moves the two schedule walls together, so nobody walks to their PCs. It shows the slots they
+  show now and how: **10:40 AM – 11:55 AM · Auto, following play** or **· Held**. **◀** and **▶** hold the walls one
+  slot earlier or later than the slots shown now (on Auto, than the slot in play), never past the day's first or last
+  slot; **Hold** keeps the slots shown now; **Auto** hands back to following the play. It never moves the operator
+  board, and a wall opened with `&slot=` keeps that slot.
+- **Standings TV** sets what the standings wall shows: **Auto**, **Round 1**, **Round 2** or **Playoffs**, with what it
+  shows now (*Showing Round 1* and what Auto does next, or *held there*). On Day 2 it has a row per half, **Select:
+  Auto · Groups · Playoffs** and **Prime: Auto · Eliminations · Playoffs**; a choice in one never moves the other. A
+  wall opened with `&view=`, `&select=` or `&prime=` keeps that view.
+
+  Both cards' buttons show once you are signed in. A change is saved for the day (`PUT /v3/days/{day}/walls`) and
+  reaches every open wall within a second or two through live updates, on any machine, or within about a minute
+  through GitHub; the card shows it at once.
 - **Bracket progress** follows the standings TV: a row per bracket of the round the TV shows now
   (**Bracket progress · Round 1**, then Round 2, then the playoffs, with the line *Follows the Standings TV: Auto,
-  showing Round 1* under the title). A bracket being played shows a bar and how many of its matchups are
+  showing Round 1*, or *set to Round 2* when the Standings TV card holds it, under the title). A bracket being played shows a bar and how many of its matchups are
   settled (**6 of 10**). A finished bracket names who won it and where they go next: **Team B2 won · in RR2-B ✓**
   once the workbook's slot holds the team's code, and until then, in amber, **Team C2 won · type C2 into RR2-C**,
   the reminder to type the winner into the workbook's Standings tab. **Done** ticks a reminder off in this browser

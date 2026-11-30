@@ -225,6 +225,9 @@ bundled fallback seed) rather than partially applying a broken commit:
   empty).
 - `isLive`, if present, must be `true`, `false`, or the literal string
   `"auto"`.
+- `walls`, if present, must be an object whose keys are `standings` (`auto`, `round1`, `round2`, `playoffs`), `standingsSelect` (`auto`, `groups`, `playoffs`), `standingsPrime` (`auto`, `eliminations`, `playoffs`) and `schedule` (`auto`, or a slot's start time `HHMM` from `0900` to `2359`). It is written by Control Center's Standings TV
+  and Schedule wall cards (`PUT /v3/days/{day}/walls`) and carried in the day's snapshot; see
+  [Sync pipeline § The wall settings](sync-pipeline.md#the-wall-settings).
 - `attendance`, if present, must be `"console"` or `"desks"`, and `scoreEntry`,
   if present, must be `"console"` or `"links"`.
 - `livePush`, if present, must be `true` or `false`. `false` makes every

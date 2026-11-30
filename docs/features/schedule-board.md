@@ -89,8 +89,12 @@ schedule.html?day=pampanga-interclub-day1&courts=1-12&wall=1
 schedule.html?day=pampanga-interclub-day1&courts=13-18&wall=1
 ```
 
+Mission Control's **Schedule wall** card moves both walls from the desk: one slot earlier or later, held there, or
+back to following the play (see [Control Center § The desk's wall cards](control-center.md#the-desks-wall-cards)).
+Both walls read the same setting, so they always show the same slots; it never moves the operator board.
+
 `&slot=1335` (a slot's start time, 24-hour) fixes the first slot the wall shows,
-whatever else says: the backup if the wall needs holding by hand. A time that is
+whatever else says, the card included: the backup if the card can't be used. A time that is
 no slot of the day is ignored.
 
 Printing from either mode gives the normal board's sheets.

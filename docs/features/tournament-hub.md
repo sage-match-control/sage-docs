@@ -509,6 +509,11 @@ colour down its left edge and a chip, **Select · A** or **Prime**.
   `&select=groups` or `&select=playoffs`, and `&prime=eliminations` or `&prime=playoffs`, fix a
   half.
 
+Mission Control's **Standings TV** card can hold the wall on a view from the desk, or each half on Day 2, and hand
+it back to **Auto**; the wall moves within a second or two (see
+[Control Center § The desk's wall cards](control-center.md#the-desks-wall-cards)). A view fixed in the link wins over
+the card.
+
 Every table shows Matchups and Matches (won–lost; Prime's Match points, and Played, *3 of 4*),
 PF, PA and PD, with each bracket's leaders marked: the winner on Day 1, Select's top 2, Prime's
 top 4. Prime's half carries a line saying what Match pts mean and that its PF, PA and PD count MD

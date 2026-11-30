@@ -56,6 +56,8 @@ day-scoped tokens (see [Auth](auth.md)).
 | `POST /v3/days/{day}/facilities/{facility}/syncs` | sync one facility (what Apps Script calls on an edit) | secret or operator | `200` sync report | `POST /sync/:day?facility=` |
 | `GET /v3/days/{day}/visibility` | read the day's go-live setting | operator | `200 { day, label, isLive }` | — |
 | `PUT /v3/days/{day}/visibility` | set it, and republish | operator | `200 { day, label, isLive, republished, live?, archive? }` | `POST /sync/:day/live` |
+| `GET /v3/days/{day}/walls` | read the day's wall settings, every key filled in | operator | `200 { day, label, walls }` | — |
+| `PUT /v3/days/{day}/walls` | change the keys the body names, keep the rest, and republish | operator | `200 { day, label, walls, republished, live?, archive? }` | — |
 | `GET /v3/settings/live-push` | read the live-push switch | operator | `200 { enabled, available }` | — |
 | `PUT /v3/settings/live-push` | set it | operator | `200 { enabled, changed, available }` | `POST /sync/live-push` |
 | `GET /v3/diagnostics/sync` | sync config and live-push diagnostics | secret or operator | `200` | `GET /sync/config` |
@@ -73,10 +75,10 @@ day-scoped tokens (see [Auth](auth.md)).
 | `PUT /v3/days/{day}/facilities/{facility}/prize-draws/{drawId}/spins/{spin}` | record one spin's winners to `DRAWS` | operator | `200 { day, facility, drawId, spin, rows, created, drawnAt }` | — |
 | `PUT /v3/days/{day}/facilities/{facility}/courts/{court}/match` | put a match on a court, replace it, or clear the court | operator | `200 { day, facility, court, cell, matchNumber, previous, unchanged, sync }` | — |
 
-That is twenty routes on seventeen paths. Thirteen are the twin of a frozen route
-(`POST /v3/scoresheets` of two). Seven have none: the `GET`s of visibility, live-push
+That is twenty-two routes on eighteen paths. Thirteen are the twin of a frozen route
+(`POST /v3/scoresheets` of two). Nine have none: the `GET`s of visibility, live-push
 and score-entry, which give each `PUT` its `GET`, the people list, because nothing
-before it read through the API, the court match, which no frozen surface ever offered, and the two prize-draw routes (new in 3.9.0). Details a twin does not show:
+before it read through the API, the court match, which no frozen surface ever offered, the two prize-draw routes (new in 3.9.0) and the two wall routes (new in 3.10.0). Details a twin does not show:
 
 - **Sync input moves into a body.** `?facility=` becomes a path segment, and
   `?method=` and the `X-Edit-At` header become `{ "method"?: "sheets" | "csv",
@@ -107,6 +109,11 @@ before it read through the API, the court match, which no frozen surface ever of
   ([push](event-attendance.md#push)).
 - **The score-entry body** is `{ "scoreEntry": "console" | "links" }` where `/v1`
   takes `{ "mode": … }`.
+
+**The wall settings** (`/v3/days/{day}/walls`) are a day's `walls` object in `events.json`: `standings` (`auto`, `round1`, `round2`, `playoffs`), `standingsSelect` (`auto`, `groups`, `playoffs`), `standingsPrime` (`auto`, `eliminations`, `playoffs`) and `schedule` (`auto`, or a slot's start time `HHMM` from `0900` to `2359`), each
+`"auto"` when absent. A `PUT` body names only the keys it changes; an unknown key or a value its key does not take
+is a `400`. The write is followed by a republish of the day's snapshot, which carries `walls` beside `isLive`, as
+the visibility `PUT` does. See [Sync pipeline § The wall settings](sync-pipeline.md#the-wall-settings).
 
 ### Where `/v3` differs from the `/v1` routes it replaces
 
@@ -255,7 +262,7 @@ page.
 | --- | --- |
 | nothing | `GET /ping`, `GET /openapi.json`, `POST /v3/sessions` (and `/auth/login`), `POST /v3/scoresheets` (and `/scoresheets/...`) |
 | secret **or** operator | the two sync `POST`s, `GET /v3/diagnostics/sync` |
-| operator only | visibility, live-push and score-entry (`GET` and `PUT`), desk links, reconciliations, scorer links, the prize-draw list and spin `PUT` |
+| operator only | visibility, walls, live-push and score-entry (`GET` and `PUT`), desk links, reconciliations, scorer links, the prize-draw list and spin `PUT` |
 | operator or desk | the people list (`GET`) and the attendance `PUT` |
 | operator or scorer | the score `PUT` |
 
