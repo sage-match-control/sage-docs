@@ -332,7 +332,7 @@ clears; its points and wins don't appear in the table.
 **Inter-club events.** An event ranked by the inter-club rules (the Pampanga Inter-Club)
 decides a matchup on matches won, and its Bracket tables read **#**, **Team**, **MU**
 (matchups won–lost), **M** (matches won–lost), **PF**, **PA** and **PD** (point
-differential, PF − PA), with a line under the tables naming each short label. A bracket is
+differential, PF − PA), with a line above the tables naming each short label. A bracket is
 ranked by matchups won. Two teams level go by their head-to-head matchup; three or more by
 matches won across the whole bracket, then point differential, with two left level going to
 their head-to-head matchup. Three still level once the bracket is played share the higher
@@ -549,7 +549,7 @@ the card.
 Every table shows Matchups and Matches (won–lost; Prime's Match points, and Played, *3 of 4*),
 PF, PA and PD, with each bracket's leaders marked: the winner on Day 1, Select's top 2, Prime's
 top 4. Each number has its own column, a rule sets PF, PA and PD apart from the won–lost columns, PD is bold on a light
-band, and a key under the tables says what each column counts (Prime's adds what Match pts mean and that its PF, PA
+band, and a key above the tables says what each column counts (Prime's adds what Match pts mean and that its PF, PA
 and PD count MD and WD only). The type is as large as fits the screen with nothing cut off: every team name on one
 line in a table (at most two in the tree), every number inside its column, and nothing below the bottom of the
 screen; it is fitted again whenever the standings change and when the window is resized. In the tree each semifinal and medal box is a small table, a row per team and a

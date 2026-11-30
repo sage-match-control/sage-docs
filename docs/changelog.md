@@ -37,6 +37,13 @@ has been replaced.
 
 ---
 
+## [2.127.0] — 2026-12-01
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): an inter-club event's Standings key (what MU, M, PD and Pts mean)
+  sits above the bracket tables, not below them ([technical](technical/site-engine.md)).
+
 ## [2.126.0] — 2026-12-01
 
 ### Added
