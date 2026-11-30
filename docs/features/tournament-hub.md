@@ -332,6 +332,14 @@ their head-to-head matchup. Three still level once the bracket is played share t
 rank and read **Tied**: the organiser's tiebreaker match settles it, and the team typed into
 the next round shows who went through.
 
+**A second round robin.** When an event's bracket winners go on to a second round robin
+(the Pampanga Inter-Club's Choice Round 2), Standings keeps the two rounds apart: a
+**Round 1** section of its brackets, then a **Round 2** section of its own tables, **Bracket 1**
+to **Bracket 4**, counted from Round 2's matchups only. A seat whose team isn't typed into the
+workbook yet reads its placeholder, *Winner of A · TBD*; the team that has gone on to its
+semifinal reads **Advances**. Round 2's matchups are listed under **Round 2 · Bracket 1** and so
+on, and its matchup cards and Live Matches rows say **Round 2 · Bracket 1**.
+
 **Point differential.** An event can show point differential instead of the quotient
 (`pointMeasure` in its settings). Its Bracket tables then read **PD** where other events read
 **Quotient**, and its rankings compare point differential wherever they would compare the

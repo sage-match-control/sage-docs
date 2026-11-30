@@ -37,6 +37,19 @@ has been replaced.
 
 ---
 
+## [2.114.0] — 2026-11-30
+
+### Added
+
+- [Site engine](technical/site-engine.md): `domain/team-rounds.js` and `model.team.round2`, a second round
+  robin's brackets, seats and semifinal slots; Round 1 and Round 2 apart in Standings (Pampanga Inter-Club
+  Phase 4).
+- [Tournament Hub](features/tournament-hub.md): a second round robin's Standings.
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 4 built.
+
 ## [2.113.0] — 2026-11-30
 
 ### Added

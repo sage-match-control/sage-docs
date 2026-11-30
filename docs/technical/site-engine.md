@@ -16,7 +16,7 @@ lib/v1/
   domain/          the rules, pure functions with no DOM and no clock
     csv  byes  series  deciders  matches  pair-schedule  standings  standings-status  codes  bracket  brackets  golive  progress
     teams  lineup-rules  awards  event-pages  attendance  attendance-marks  schedule-grid  scoresheet-names  courts  model
-    board-day  initial-day  slot-window  team-divisions  team-ranking
+    board-day  initial-day  slot-window  team-divisions  team-ranking  team-rounds
   data/            the outside world
     registry  snapshot  live-channel  attendance-signal  attendance-status  operator-session  api  tokens
   views/           functions that return HTML strings, plus small components
@@ -266,6 +266,21 @@ tables: their **Quotient** column reads **PD** on a public page, and `teamRankBr
 by PF − PA. `createTeams`'s `bothMeasures` option (Control Center passes it) shows PD and the
 quotient side by side wherever the event's measure is the differential; an event on the quotient shows
 the quotient alone either way, as before.
+
+**A second round robin** (Choice's Round 2, the stage `RR2`). `buildTeamData`'s `round2` option (the
+event's `round2`, which `buildDayModel` passes) gives a matchup in the stage `RR2` its Round 2 bracket
+number as its `group`: the bracket listing the Round 1 letter of its slot, read from the matchup's
+`matchUp` (`RR2-A v RR2-B` keeps the placeholders after a team is typed in), else from the typed team's
+Round 1 bracket. `domain/team-rounds.js` builds `model.team.round2` (`round2Brackets`): one entry per
+Round 2 bracket with matchups, in number order, each with `from` (its Round 1 letters), `rows` (a seat per
+side, in letter order: `teamCode` the side, `slot` its placeholder, `team` the typed team's code or
+`null`), its `matchups` and `next`, the semifinal slot its winner goes to (`SF-<n>`) with the side now in
+it (`slotSide`, found by the `matchUp` that names the slot). `[]` without `round2` or Round 2 matchups.
+Round 1's tables count group-stage matchups only, so Round 2 never touches them. `teamStandingsHTML` then
+titles the first section **Round 1**, adds a **Round 2** section of inter-club tables (an untyped seat reads
+its `seedLabels` placeholder, *Winner of B · TBD*; the team now in the semifinal slot reads **Advances**),
+and lists Round 2's matchups under **Round 2 · Bracket n** (toggle key `R2-<n>`). A matchup card and a Live
+Matches row name the stage **Round 2 · Bracket n** (`matchupStageText`).
 
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages
