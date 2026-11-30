@@ -123,6 +123,13 @@ default).
   public pages show beside PF and PA and which a ranking compares; Control Center
   shows both. The Pampanga Inter-Club sets `"differential"`. `sage-tools-api`
   never reads it.
+- `teamRanking` (team events only, optional): `"inter-club"` ranks each bracket
+  by the Pampanga Inter-Club's rules: matchups won; two teams level by their
+  head-to-head matchup; three or more by matches won and then the point measure
+  over the whole bracket, two left level going to head-to-head and three still
+  level reading **Tied**. Such an event decides a matchup on matches won, as
+  `teamScoring: "games"` does, unless it sets `teamScoring`. Anything else is
+  ignored with a console warning on the page. `sage-tools-api` never reads it.
 - `round2` (team events only, optional): a second round robin fed by the first
   round's bracket winners, `{ "<Round 2 bracket>": ["<Round 1 bracket>", ...] }`
   (`"1": ["A", "B", "C"]`). A match whose side is a Round 2 slot (`RR2-A`, or

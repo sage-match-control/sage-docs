@@ -37,6 +37,23 @@ has been replaced.
 
 ---
 
+## [2.113.0] — 2026-11-30
+
+### Added
+
+- [Site engine](technical/site-engine.md): `domain/team-divisions.js` (a team's and a placeholder's
+  division from `STANDINGSCSV`'s `division`), `domain/team-ranking.js` (bracket records from matchups,
+  match points, the inter-club ranking, the point measure), `EventConfig.pointMeasure` and
+  `teamRanking`, the inter-club bracket table (MU, M, PF, PA, PD) and its key, PD in place of the quotient
+  for an event on the differential, and Control Center's both measures (Pampanga Inter-Club Phase 3).
+- [Tournament Hub](features/tournament-hub.md) and [Control Center](features/control-center.md): an
+  inter-club event's tables and ranking; point differential.
+- [Event data config](technical/event-data-config.md): `teamRanking`.
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 3 built.
+
 ## [2.112.0] — 2026-11-30
 
 ### Changed

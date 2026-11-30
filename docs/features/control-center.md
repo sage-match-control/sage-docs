@@ -488,7 +488,9 @@ matchup is won on total points across its four matches, or, for an event whose
 showing W, L, PF, PA and Quotient, ranked by the event's tiebreakers (a tie only a
 playoff can settle reads **Tied**), and each matchup card each side's PF, PA and
 quotient — see
-[Tournament Hub § Team events](tournament-hub.md#team-events). Live Matches
+[Tournament Hub § Team events](tournament-hub.md#team-events). At an event that shows point
+differential (the Pampanga Inter-Club), each Bracket table shows both **PD** and the quotient
+(**Q**), so the operator can answer either question; the public page shows PD alone. Live Matches
 names both teams on each court and shows the running matchup score, and Match
 Finder searches by team or player.
 

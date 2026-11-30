@@ -16,7 +16,7 @@ lib/v1/
   domain/          the rules, pure functions with no DOM and no clock
     csv  byes  series  deciders  matches  pair-schedule  standings  standings-status  codes  bracket  brackets  golive  progress
     teams  lineup-rules  awards  event-pages  attendance  attendance-marks  schedule-grid  scoresheet-names  courts  model
-    board-day  initial-day  slot-window
+    board-day  initial-day  slot-window  team-divisions  team-ranking
   data/            the outside world
     registry  snapshot  live-channel  attendance-signal  attendance-status  operator-session  api  tokens
   views/           functions that return HTML strings, plus small components
@@ -233,6 +233,39 @@ whose initial the slot starts with (`SF-S1`: Select); else `null`. The label add
 bracket (`Select · A`) unless it is the division's own name (`Prime`). A `_TB` match whose division is
 `Prime` is that division's XD decider, so its pair label is **XD decider** rather than **TB**; whether
 it is needed is the usual `deciders.js` rule.
+
+**Divisions, the inter-club ranking and the point measure** (Pampanga Inter-Club, [spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §2,
+§5.3, §5.4). `EventConfig` carries two more settings: `pointMeasure` (`"differential"` or
+`"quotient"`, from `events.json`'s `pointMeasure`; `"quotient"` without it) and `teamRanking`
+(`"inter-club"` or `null`). An inter-club event decides a matchup on matches won, so its `teamScoring`
+is `"games"` unless `events.json` sets one. `rowsToStandings` reads `STANDINGSCSV`'s `division`
+column into each row's `division` (`''` without it). `domain/team-divisions.js` holds the division
+rules: `divisionsOf(standings)` (each team's division, each bracket's, the day's) and
+`divisionOfSide(side, rowByCode, divisions)`: the side's team's division; on a day with one
+division, that one; for a placeholder, the division of a bracket its slot names (`QF-1A`) or the one
+whose initial its slot starts with (`SF-S1`); else `null`, and always `null` on a day without the
+column. `buildTeamData` puts it on each matchup as `division` and returns the day's `divisions`.
+
+`domain/team-ranking.js` ranks a bracket from its matchups (`bracketMatchups(matchups, group)`, the
+group-stage ones of one bracket). `teamBracketRecords(matchups)` gives each side its matchups won and
+lost, matches won and lost, PF, PA, match points (`matchPointsOf`: 3/2/1/0), matchups played and
+matchups listed, counting no unneeded decider. `rankInterClub(rows, matchups, { measure })` is
+Choice and Select's rule: matchups won; two level, their head-to-head matchup; three or more, matches
+won then the measure over the whole bracket, two left level going to head-to-head and three or more
+still level kept in sheet order. Once the bracket's matchups are all final the ranked array carries
+`ties`, `[{ codes, playoff: 'tiebreaker' }]`. `measureOf`, `measureText` (`+11`, `−7`, `0`, or
+three decimals; `—` before a point), `measureLabel` (`PD` / `Q`) and `measureName` serve the
+tables.
+
+`views/teams.js`'s `groupTableHTML` draws an inter-club event's bracket as **# · Team · MU · M · PF
+· PA** and the measure (`MU` and `M` as won–lost), a team still level on every rule sharing the
+higher rank with a `.tie-pill` **Tied**, and `teamStandingsHTML` adds one `.gt-key` line under
+the tables naming the short labels. `pointMeasure: "differential"` also changes the other two
+tables: their **Quotient** column reads **PD** on a public page, and `teamRankBracket`'s
+`{ measure }` option ranks the points rule's second step, and the `"games"` rule's quotient steps,
+by PF − PA. `createTeams`'s `bothMeasures` option (Control Center passes it) shows PD and the
+quotient side by side wherever the event's measure is the differential; an event on the quotient shows
+the quotient alone either way, as before.
 
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages

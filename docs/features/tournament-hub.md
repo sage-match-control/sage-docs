@@ -322,6 +322,21 @@ two teams that split their matchup 1–1 then read **Tied · playoff game** at o
 When the playoff is entered as a tiebreaker row, its result settles the tie and the pill
 clears; its points and wins don't appear in the table.
 
+**Inter-club events.** An event ranked by the inter-club rules (the Pampanga Inter-Club)
+decides a matchup on matches won, and its Bracket tables read **#**, **Team**, **MU**
+(matchups won–lost), **M** (matches won–lost), **PF**, **PA** and **PD** (point
+differential, PF − PA), with a line under the tables naming each short label. A bracket is
+ranked by matchups won. Two teams level go by their head-to-head matchup; three or more by
+matches won across the whole bracket, then point differential, with two left level going to
+their head-to-head matchup. Three still level once the bracket is played share the higher
+rank and read **Tied**: the organiser's tiebreaker match settles it, and the team typed into
+the next round shows who went through.
+
+**Point differential.** An event can show point differential instead of the quotient
+(`pointMeasure` in its settings). Its Bracket tables then read **PD** where other events read
+**Quotient**, and its rankings compare point differential wherever they would compare the
+quotient.
+
 An event's brackets may be lettered. The workbook's `bracket` column then reads
 `A`, `B`… and the Hub titles each table **Bracket A**, **Bracket B**… in letter
 order, with Match Finder grouping the teams the same way.
