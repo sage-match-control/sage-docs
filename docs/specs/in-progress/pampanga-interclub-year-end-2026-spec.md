@@ -4,8 +4,11 @@
 > in the site (`403cc38`, `500d0b1`), `event-data` (`089c49f6`) and `sage-docs`, not merged: the event's
 > registration, the print-ready schedule board for both days, the operator board and the crowd wall
 > (§7.3, §7.4). Phases 3 to 6 (divisions, the inter-club ranking, `pointMeasure`, Choice's Round 2, Prime,
-> tiebreaker matches; §7.5–§7.8) are built and committed on the same branch, not pushed, Phase 6 with
-> `sage-tools-api` 3.9.1 on its own branch `pampanga-interclub-2026`. Phases 7 to 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
+> tiebreaker matches; §7.5–§7.8) are built and pushed to the same branch, Phase 6 with `sage-tools-api`
+> 3.9.1 on its own branch `pampanga-interclub-2026`. Phase 7 (the Hub, the desk page and the scorer page,
+> §7.9) is built and committed on the branch, not pushed; the title graphic, the Daily Rally badge and
+> `qr.png` are not in yet, so the pages point at `assets/title.png`, `assets/daily-rally.png` and
+> `assets/qr.png`. Phases 8 to 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
 > owner's answers in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
 > workbook contract the site is built against (§4.1), the two workbooks as checked on 30 Nov (§4.2,
 > §4.4), the labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's

@@ -37,6 +37,13 @@ has been replaced.
 
 ---
 
+## [2.116.1] — 2026-11-30
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 7 built (the
+  Hub, the desk page and the scorer page); Phases 3 to 6 pushed to the branch.
+
 ## [2.116.0] — 2026-11-30
 
 ### Added
