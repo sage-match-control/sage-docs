@@ -37,6 +37,17 @@ has been replaced.
 
 ---
 
+## [2.111.0] — 2026-11-30
+
+### Added
+
+- [Schedule board](features/schedule-board.md) and its [technical page](technical/schedule-board.md): two modes
+  set in the link. `?halves=1`, the operator board: the courts in two halves on one screen, scrolling together,
+  the slot in play outlined and kept in view, **Back to now**, and a not-checked-in dot in the staff view.
+  `?wall=1`, the crowd wall: the slot in play and the next three in type sized from the screen, live and
+  **Final** colours, `&slot=` to hold it. Both follow the play, never the clock (`domain/slot-window.js`).
+- [Site engine](technical/site-engine.md): `slot-window` in the list of domain modules.
+
 ## [2.110.0] — 2026-11-30
 
 ### Added

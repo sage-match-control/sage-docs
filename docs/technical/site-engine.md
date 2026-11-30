@@ -16,7 +16,7 @@ lib/v1/
   domain/          the rules, pure functions with no DOM and no clock
     csv  byes  series  deciders  matches  pair-schedule  standings  standings-status  codes  bracket  brackets  golive  progress
     teams  lineup-rules  awards  event-pages  attendance  attendance-marks  schedule-grid  scoresheet-names  courts  model
-    board-day  initial-day
+    board-day  initial-day  slot-window
   data/            the outside world
     registry  snapshot  live-channel  attendance-signal  attendance-status  operator-session  api  tokens
   views/           functions that return HTML strings, plus small components

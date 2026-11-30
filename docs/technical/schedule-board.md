@@ -71,6 +71,44 @@ the filter (it keys what's visible). The **match count** doesn't: it covers
 the whole board on every screen, so the same label doesn't mean different
 things on two split screens. Only the scope text changes.
 
+## The operator board and the crowd wall — `?halves=1`, `?wall=1`
+
+Two modes of the same page, read once at mount; without either the board is
+unchanged. `?wall=1` wins if a link asks for both. Both turn on the **slot in
+play**, `slotInPlay(rows)` in `lib/v1/domain/slot-window.js`: the index of the
+earliest of `buildScheduleData`'s rows holding a match left, as Mission Control's
+progress counts one (`isLeft`: not played, not `notNeeded`, not a BYE; spare rows
+are never board rows), else the last row; `-1` for a day with none. It never
+reads the clock.
+
+**`?halves=1`** wraps `#grid` and a second grid, `#grid2`, in two scrolling
+`.half` panes inside `.grid-wrap.halves` and splits the shown courts with
+`splitCourts` (the first half of the list, the extra court on top, over the
+rest). Both grids take the larger half's column count and one fixed row height
+(`--half-row`), so their rows line up. A cell is `halfCellHTML`: match number,
+pair (or category), the two sides' codes, the score, a division's `--div` stripe,
+and in the staff view `.hc-notin` when a player isn't in (a team event's too). The
+slot in play's time cell and cells take `.slot-now`. A scroll of either pane sets
+the other's `scrollTop`; a scroll the board didn't make (`scrollingByBoard`)
+records the time and shows `#backToNow`. `backToNowState(last, now)` gives
+`following`, `away` or `return` (after `BACK_TO_NOW_MS`, 60 s): every re-render
+and a timer put the slot in play's row under the column heads unless the
+operator scrolled away within the minute.
+
+**`?wall=1`** adds `body.board-wall`, which hides the filters, the **PDF** button and
+the chevron and keeps the grid from scrolling. `slotWindow(rows, { slotParam,
+wallsSchedule })` gives the rows shown: four from the link's `&slot=` (`HHMM`,
+matched with `slotKey`), else from the snapshot's `walls.schedule` (a held start
+time; `"auto"` or absent follows the play), else from the slot in play; a time that
+is no slot is skipped. The board sets `--wall-fs` on the grid from the screen, the
+larger of two fits between 16 and 40px: side by side (a column 22 type-sizes wide,
+the slots 26 high) or, with narrow columns, `.wall-stacked`, the two teams one over
+the other with each score beside its team (12 wide, 44 high). A done cell takes
+the page's `--wall-final` (optional; `--green-dark` without it) and a **Final** pill
+(`.cell-final`); a live cell the theme's `--green`. Every wall and halves rule sits
+in `@media screen`, and `buildPrintPages` never passes either mode, so a printed
+sheet is the normal board's.
+
 ## Day picker — `?day=`
 
 A page whose markup has `<div class="dayfilter" id="dayfilter" hidden></div>`

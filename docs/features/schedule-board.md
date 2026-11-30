@@ -52,6 +52,49 @@ needs every pixel. It hides the venue and court filters and the **PDF** button
 and keeps the colour legend, since a viewer needs that to read the board. The
 choice is carried in the address too (`?compact=1`).
 
+## The operator board and the crowd wall
+
+Two more ways to show the board, each set in the link, for a venue with more
+courts than one ordinary screen holds (the Pampanga Inter-Club's 18). Both
+follow the **slot in play**: the earliest time slot that still has a match being
+played or not yet started. A spare row, a match that won't be played (an XD
+decider at 2–0) or a tiebreaker match that isn't needed never holds it back, and
+once every match is done it is the day's last slot. It moves when a slot's last
+match ends, however early or late the day runs; it never goes by the clock.
+
+**The operator board** (`?halves=1`, for the desk's screen) shows the courts in
+two halves on one screen, the first half over the second (courts 1–9 over
+10–18), each with the same time slots, so a row in the top half always matches
+the row below. Each card is small: its match number, the pair, the two team
+codes and the score, coloured by whether it is done, on court or still to come,
+with a division's stripe. Scrolling either half moves both. The slot in play is
+outlined in both halves and kept in view by itself. Scroll away and a **Back to
+now** button appears; a minute after the last scroll the board goes back on its
+own. With `&staff=1` (and Control Center signed in in the same browser), a red dot
+marks a card with a player not checked in.
+
+```
+schedule.html?day=pampanga-interclub-day1&halves=1&staff=1
+```
+
+**The crowd wall** (`?wall=1`, for the big screens) shows the slot in play and
+the next three only, in type sized from the screen, so nobody scrolls it. It
+moves on by itself as the play does. A match on court shows in the event's live
+colour; a finished one turns the event's finishing colour (olive at the Inter-Club)
+and reads **Final**. It combines with `?courts=`, so each screen shows its own
+courts:
+
+```
+schedule.html?day=pampanga-interclub-day1&courts=1-12&wall=1
+schedule.html?day=pampanga-interclub-day1&courts=13-18&wall=1
+```
+
+`&slot=1335` (a slot's start time, 24-hour) fixes the first slot the wall shows,
+whatever else says: the backup if the wall needs holding by hand. A time that is
+no slot of the day is ignored.
+
+Printing from either mode gives the normal board's sheets.
+
 ## Staff view
 
 For an event with [attendance](event-attendance.md), the board has a **staff view** that shows who has not
