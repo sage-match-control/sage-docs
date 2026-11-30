@@ -37,6 +37,14 @@ has been replaced.
 
 ---
 
+## [2.123.2] — 2026-11-30
+
+### Fixed
+
+- [Schedule board](technical/schedule-board.md#print-pdf-export): printed sheets cut the day by height, not by a fixed
+  15 time slots. A team matchup's card is a line taller than a pair's, so Pampanga Day 2's sheets of 12 matchup rows
+  ran past the page and printed their last row on a sheet of its own (12 pages for "page 1 of 10").
+
 ## [2.123.0] — 2026-11-30
 
 ### Changed

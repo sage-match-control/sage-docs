@@ -264,7 +264,16 @@ grid-rendering function the live board already uses.
 Both axes (courts, time slots) can overflow a sheet independently, so
 pagination chunks both and takes the cross product — courts as the outer
 loop, so one court group's whole day lands on consecutive sheets, chunked
-**balanced** (9 courts at 4/page → 3+3+3, never 4+4+1). `print-color-adjust:
+**balanced** (9 courts at 4/page → 3+3+3, never 4+4+1). Time slots are cut
+by **height**, not count: a card prints 20px for an open court, 41.6px for a
+pair (or a matchup whose lineup is not set) and 52.8px for a team matchup
+with its lineup (`PRINT_CARD_PX`), a row is as tall as its tallest card
+among the courts printed, and each sheet takes up to `PRINT_ROWS_PX` (636px)
+of rows: what a landscape A4 or Letter page leaves under the header and
+column heads. The day is cut into as few sheets as that allows, as evenly as
+that count allows, and every court group shares the same time windows. Those
+card heights are measured from the print stylesheet, so a change to the
+print sizes in `css/schedule-board.css` means re-measuring them. `print-color-adjust:
 exact` is required or the category tints — the whole point of the board —
 print blank; the "completed" dimming is forced back to full opacity on
 paper, since ink is cheap and a dimmed printed row just reads muddy.
@@ -272,8 +281,8 @@ paper, since ink is cheap and a dimmed printed row just reads muddy.
 Each sheet's header starts with the logo in its own colours,
 `/assets/logo-landscape.png` (`.print-logo`, 30px), then the event title
 behind a thin rule; the right side names the venue, courts and time window,
-and the page count. The header is 46px tall, which `PRINT_SLOTS_PER_PAGE`
-allows for, so 15 slots still clear a sheet. A print snapshot does
+and the page count. The header is 46px tall, or 66px on Letter when a long
+title wraps, and `PRINT_ROWS_PX` allows for either. A print snapshot does
 not wait for images, so the board loads the logo once at mount, and the
 **PDF** button waits for it (3 s at most) before opening the dialog. A
 Ctrl+P print cannot wait and uses the copy loaded at mount. The `<img>` also
