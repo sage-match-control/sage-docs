@@ -475,6 +475,48 @@ A wall display for a screen at the venue, not a phone. It is unlisted: nothing
 here links to it, and an operator launches it from Control Center. See
 [Schedule board](schedule-board.md).
 
+## At the venue: the crowd walls (team events)
+
+A team event's Hub turns into a full-screen wall for a TV when its link asks for one. Nothing
+links to them; they are opened on each screen's PC. Each opens on today's day by itself (a
+wall left on overnight moves to the next day), follows the live updates like the Hub, and is
+never scrolled: its type is sized from the screen, so a 43" TV at 200% or 225% scaling reads
+the same.
+
+```
+index.html?wall=live
+index.html?wall=standings
+```
+
+**Live matches** (`?wall=live`) shows every court the day uses in two columns, courts 1–9 and
+10–18, always in court order. Each court is a face-off card: the court number, the pair (WD, MD,
+XD, or a Prime team's **XD decider**) and the bracket on the left; the two teams with their
+players under them, the players in large bold type, and the score between them (**vs** until the
+match is in, then the score in olive with **Final**); the matchup score on the right. An idle
+court reads **No match playing**. On a day with divisions each card carries its division's
+colour down its left edge and a chip, **Select · A** or **Prime**.
+
+**Standings** (`?wall=standings`) moves through the day by itself:
+
+- **Day 1** shows **Round 1** (all fourteen brackets, four to a row, the last row's two
+  centred), then **Round 2** once Round 1's last matchup is played (its four brackets two by
+  two, each team with *Winner of A* under it), then **Playoffs** once Round 2 ends: a tree from
+  the four Round 2 winners through the semifinals to Gold, with Bronze below it. `&view=round1`,
+  `&view=round2` or `&view=playoffs` fixes one view.
+- **Day 2** is two halves, each moving on its own: **Select** from its four groups (two by two)
+  to its tree (quarterfinals, semifinals, Gold and Bronze), and **Prime** from its eliminations
+  (one table of seven) to its tree (semifinals #1 v #4 and #2 v #3, Gold and Bronze).
+  `&select=groups` or `&select=playoffs`, and `&prime=eliminations` or `&prime=playoffs`, fix a
+  half.
+
+Every table shows Matchups and Matches (won–lost; Prime's Match points, and Played, *3 of 4*),
+PF, PA and PD, with each bracket's leaders marked: the winner on Day 1, Select's top 2, Prime's
+top 4. Prime's half carries a line saying what Match pts mean and that its PF, PA and PD count MD
+and WD only. In the tree each semifinal and medal box is a small table, a row per team and a
+column per match with **Won** last; a match on court is orange, a decider not needed is a dot, a
+team that lost fades, a box whose teams aren't decided yet is dashed, and the line from a
+decided box is dark.
+
 ## What you *won't* see here
 
 Tournament Hub is read-only and always shows the current state of play —

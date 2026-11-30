@@ -345,6 +345,25 @@ an event whose `teamRanking` is `"inter-club"`, so every other team event's Hub 
 While the view is the one the day opened on, it follows the play as the stage moves; once the reader picks, it
 stays.
 
+**The Hub's crowd walls** (Pampanga Inter-Club, [spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.2,
+§6.6, §7.11). `apps/hub.js` reads `?wall=` once the event is known: for a team event, `live` or `standings` hands
+the page to `mountWall` (in the same module), which adds `body.hub-wall` (every other child of the body hidden),
+draws into a new `#hubWall`, loads today's day (`initialDayIndex` without the saved day, so a wall left on moves to
+the next day) and redraws on every push and poll; a failed poll keeps the last good wall. The shell links
+`css/hub-wall.css`, whose type is in em off `min(0.95vw, 1.75vh)`; it reads `--wall-final` and `--wall-leader`
+(optional, with fallbacks) and the per-card `--div`.
+`domain/team-wall.js`: `wallStandingsPlan(model, params)` is `{ kind: 'rounds', view, fixed }` (`dayStage`, or
+`&view=` when it names `round1`, `round2` or `playoffs`) or `{ kind: 'divisions', halves }`, each half its
+division's `divisionStage` or the value of the division's own lower-case parameter (`&select=`, `&prime=`).
+`wallCourts(model)` is courts 1 to the day's highest, split by `slot-window.js`'s `splitCourts`, each with
+`courts.js`'s `matchOnCourt`. `playoffTree(model, division, { seeds })` is the tree: the first stage's slots as
+seeds (Day 1), a column per stage before the medals in tree order, then Gold and Bronze; each box (`treeBox`) has
+its columns (pair order, the decider last; Prime MD before WD) and two sides with a cell per match (`live`,
+`notNeeded`), `won`, `out` and `wins`, and is `open` while a side isn't typed. `team-stages.js`'s `rankBracket`
+ranks a wall table as the Hub's tables rank. `views/hub-wall.js` draws them: `wallLiveHTML` (`.hw-court` face-off
+cards), `wallStandingsHTML` (`.hw-table` tables, `.hw-halves`, the `.hw-tree` of `.hw-tcol` columns whose items go
+in `.hw-tpair` pairs joined by CSS lines) and `wallHeadHTML`.
+
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages
 do (`platform.js` `fixtureName()`; inert on the live site).

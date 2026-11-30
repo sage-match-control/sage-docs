@@ -9,7 +9,8 @@
 > §7.9) is built and committed on the branch, not pushed; the title graphic, the Daily Rally badge and
 > `qr.png` are not in yet, so the pages point at `assets/title.png`, `assets/daily-rally.png` and
 > `assets/qr.png`. Phase 8 (the Hub's Standings tabs and Match Finder's team summary card, §7.10) is
-> built and committed on the branch, not pushed. Phases 9 to 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
+> built and committed on the branch, not pushed, and so is Phase 9 (the crowd walls on the Hub,
+> `?wall=live` and `?wall=standings`, §7.11). Phases 10 to 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
 > owner's answers in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
 > workbook contract the site is built against (§4.1), the two workbooks as checked on 30 Nov (§4.2,
 > §4.4), the labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's

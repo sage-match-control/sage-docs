@@ -37,6 +37,20 @@ has been replaced.
 
 ---
 
+## [2.118.0] — 2026-11-30
+
+### Added
+
+- [Tournament Hub](features/tournament-hub.md): the crowd walls, `?wall=live` (every court in two columns,
+  face-off cards) and `?wall=standings` (Day 1 Round 1 → Round 2 → Playoffs tree by itself, Day 2 a half per
+  division, each on its own), and the links that fix a view.
+- [Site engine](technical/site-engine.md): `mountWall` in `apps/hub.js`, `domain/team-wall.js`,
+  `views/hub-wall.js`, `css/hub-wall.css` (Pampanga Inter-Club Phase 9).
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 9 built.
+
 ## [2.117.0] — 2026-11-30
 
 ### Added
