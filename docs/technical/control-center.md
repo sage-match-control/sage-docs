@@ -252,7 +252,11 @@ Team events only. The day model parses each facility's `rosterCsv`
 `renderRosters()` (`createTeams` in `lib/v1/views/teams.js`) draws one collapsible card per team, grouped by
 bracket from the standings, players sorted by level. The finder's index adds
 roster players to Match Finder, and the team and player results carry a
-roster card. The rules (`lib/v1/domain/teams.js`) and the cards are the engine's, the
+roster card. In a result the card's names are buttons: a player result's team name carries
+`data-finder-team="<code>"` (`rosterCardHTML`'s `teamLink`) and every player's name but the searched one
+`data-finder-player="<name>"` (`playerLinks`; a team result's pairs from `pairRosterHTML(model, base, { links })`
+too). `createTeams`'s click handler on the results runs that team's or player's search, as a team chip on the
+first screen does. The rules (`lib/v1/domain/teams.js`) and the cards are the engine's, the
 same as the team Hub's Teams tab. PickleDrive's hand-built pages
 (`events/archives/pickledrive-anniversary-2026/index.html`), which they were first
 ported from, keep their own frozen copy.

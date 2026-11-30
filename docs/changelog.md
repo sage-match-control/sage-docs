@@ -37,6 +37,14 @@ has been replaced.
 
 ---
 
+## [2.129.0] — 2026-12-01
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): in a team event's Match Finder result, the team's name on a
+  player's roster opens that team, and a teammate's name opens that player, in Control Center too
+  ([technical](technical/control-center.md)).
+
 ## [2.128.0] — 2026-12-01
 
 ### Changed

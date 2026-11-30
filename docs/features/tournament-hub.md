@@ -489,7 +489,9 @@ and it updates when the workbook's `Teams` tab changes. Match
 Finder uses the roster as well: a team result starts with that team's roster,
 and a player can be found by name before any lineup is in, showing the team
 they play for and their teammates. A player's result shows their level and
-gender beside their name.
+gender beside their name. In a result, the team's name on a player's roster
+opens that team's result, and a teammate's name (on the roster, or in a team's
+pairs) opens that player's, as if it had been searched.
 
 **Lineup not set.** A team captain enters each matchup's players in the
 workbook before it is played. Until then its match rows read *Lineup not set*
