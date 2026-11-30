@@ -21,7 +21,7 @@ lib/v1/
     registry  snapshot  live-channel  attendance-signal  attendance-status  operator-session  api  tokens
   views/           functions that return HTML strings, plus small components
     html  scroll  reveal  hub-bar  ticket  finder  club-bar  live-matches  standings  podium  bracket  bracket-full  teams  team-mark
-    score-dialog  court-dialog  attendance-view
+    score-dialog  court-dialog  attendance-view  hub-wall  wall-fit  morph
   apps/            one per kind of page, wiring data, model and views to the page's markup
     hub  schedule-board  scorer  attendance-desk
   css/             ticket  finder  live-matches  standings  teams  score-dialog  court-dialog  attendance
@@ -374,8 +374,33 @@ seeds (Day 1), a column per stage before the medals in tree order, then Gold and
 its columns (pair order, the decider last; Prime MD before WD) and two sides with a cell per match (`live`,
 `notNeeded`), `won`, `out` and `wins`, and is `open` while a side isn't typed. `team-stages.js`'s `rankBracket`
 ranks a wall table as the Hub's tables rank. `views/hub-wall.js` draws them: `wallLiveHTML` (`.hw-court` face-off
-cards), `wallStandingsHTML` (`.hw-table` tables, `.hw-halves`, the `.hw-tree` of `.hw-tcol` columns whose items go
-in `.hw-tpair` pairs joined by CSS lines) and `wallHeadHTML`.
+cards, the court a `.hw-court-no` tile with a `<small>Court</small>` label), `wallStandingsHTML` (`.hw-table` tables,
+`.hw-halves`, the `.hw-tree` of `.hw-tcol` columns whose items go in `.hw-tpair` pairs joined by CSS lines) and
+`wallHeadHTML`. A wall table's columns are a `<colgroup>` (`c-rk`, `c-tm`, `c-wl`, `c-pt`, `c-ms`, `c-pl`) so
+their widths are in the table's own type, not a header cell's smaller one; a team's name is a `.tm-in` block on one
+line; a tree box's columns are a `<colgroup>` too (`c-nm`, `c-g`, `c-won`). Round 1's grid and a Day 2 half's
+brackets are `.hw-grid-auto` (`--hw-cols`, 4 until fitted), and under a view's tables `.hw-key` says what each
+column counts. The Gold and Bronze boxes (`.hw-gold`, `.hw-bronze`) take `--wall-gold` and `--wall-bronze`
+(optional, with fallbacks).
+`mountWall` redraws through `views/morph.js`, and for the standings wall only when the body's markup changed (a
+change to the head's *updated* time alone patches the head); after a redraw, on resize and when fonts finish loading
+it calls `views/wall-fit.js`'s `fitWall(box, content, { base })`, which sets the largest font size in px, between
+0.5 and 1.8 times the wall's own, at which `wallFits` holds: the content within the body, each `.hw-tpair` within
+its slot, no cell, `.tm-in` or seed name wider than its box (measured as its text's width, since an ellipsis can hide
+the overflow from `scrollWidth`; a name with an ellipsis needs 2 px to spare) and no tree name over two lines. A
+`.hw-grid-auto` tries `columnCandidates(n)` columns and keeps the count that allows the largest type; Day 2's
+halves are fitted one at a time. `largestFitting` and `columnCandidates` are pure and unit-tested.
+
+**Redrawing in place.** `views/morph.js`'s `morph(el, html)` makes `el`'s children match `html`, keeping every node
+that is still wanted (matched by position, tag and id) and writing only the text, attributes and nodes that differ;
+it returns whether it wrote anything. A focused `<input>` or `<textarea>` keeps what is being typed and a
+`<select>` takes the option the markup marks selected. Without a document (the unit tests' stand-in elements) it
+sets `innerHTML`. The views that redraw on every push and poll use it: `live-matches.js` (board, count, facility
+cards), `teams.js` (Standings, rosters, Match Finder results), `finder.js` (results), the Hub's walls, the schedule
+board's grids and Control Center's lineup check, bracket progress, Standings TV and sync status. A panel redrawn this
+way keeps its listeners on its own element (delegation), never on its content. The Hub and Control Center show
+*Loading live schedule…* only while a day loads for the first time; a refresh leaves the sync line until the new
+one is known.
 
 **Control Center for the desk** (Pampanga Inter-Club, [spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.3, §6.5,
 §7.12). `domain/bracket-progress.js`: `bracketProgress(model, plan)` takes the standings wall's
@@ -388,9 +413,9 @@ typed), `type` (a move still to make) or `in` (every `move`, team into slot, mad
 `team-stages.js`'s `slotsNamed`). A finished group bracket's moves come from `bracketAdvance`; a playoff
 matchup's winner goes to the next stage's slot of the same order (`QF3` → the third `SF` slot, `SF1` → the
 first `Fi` slot), its loser to the first `Br` slot. `doneKey` names the row and its moves, so a tick is kept
-only for that result. `wallScreenLinks(base, dayKey, courts, { pinDay })` is the §6.1 links: the schedule wall for
-the first two thirds of the courts and for the rest, `index.html?wall=live` and `?wall=standings`, and the
-operator board (`&halves=1&staff=1`). With `pinDay` (Control Center passes it when the selected day's date is not
+only for that result. `wallScreenLinks(base, dayKey, courts, { pinDay })` is the §6.1 links: one schedule wall link
+(`schedule.html?day=…&wall=1`, each screen picking its courts on the board; `courts` is no longer read),
+`index.html?wall=live` and `?wall=standings`, and the operator board (`&halves=1&staff=1`). With `pinDay` (Control Center passes it when the selected day's date is not
 today) the two Hub walls carry `day=` as well.
 `views/live-matches.js` takes `options.columns`: `2` draws each facility's courts in two tables in a
 `.live-cols` grid (the first half of its courts, the extra one for an odd count, beside the rest; the second
@@ -527,6 +552,16 @@ slim row, until the bar is measured), `TITLE_MIN_PX` (13), `FOLDED_KEY` (`'sage.
 which returns `{ update() }`; the last six are optional. The banner keeps the page's one set of tabs,
 pickers and sync line; the bar reads them and clicks them, it never holds its own state.
 
+- **The title graphic.** Without `text()`, a banner whose title is an image (`h1.title-art img`) gives the bar
+  `hub-bar-has-art`, an `img.hub-bar-art` (that image, `height="62"`, hidden) and a `.hub-bar-art-meta` (hidden)
+  before `.hub-bar-text`. Where the stylesheet sets `--hub-bar-art: 1` on the bar, the bar takes `hub-bar-art-on`
+  and unhides both; a cached older stylesheet doesn't, and the bar keeps its text. `artMetaHTML(meta)` is the small
+  line as a `<span>` per part split at ` · ` (the date, the venue), the dot kept in a hidden `<i>`. With
+  `hub-bar-art-on` the CSS hides `.hub-bar-logo` and `.hub-bar-text`; on a phone a `::before` paints the first
+  row in `--hub-bar-art-bg` (optional; `--paper` without it) with a 3 px `--green` rule, the graphic 76 px high
+  and the two lines right-aligned in `--ink`; on a computer the slim row is 75 px of that paper with the rule
+  under it, the graphic 62 px, the lines on the left, and the day picker, tabs (the open one `--navy`) and chevron
+  drawn dark.
 - **Markup.** Made once and appended to `document.body`: `.hub-bar` (hidden), `.hub-menu-scrim` and
   `nav.hub-menu#hubMenu` (`aria-label` from `menuLabel`, default *Tournament Hub*). The bar carries a logo
   (`.hub-bar-logo`: `logoSrc`, else the first `.hero-logos` image's `src`; left out when there is none), two

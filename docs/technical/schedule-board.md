@@ -86,8 +86,12 @@ reads the clock.
 `splitCourts` (the first half of the list, the extra court on top, over the
 rest). Both grids take the larger half's column count and one fixed row height
 (`--half-row`), so their rows line up. A cell is `halfCellHTML`: match number,
-pair (or category), the two sides' codes, the score, a division's `--div` stripe,
-and in the staff view `.hc-notin` when a player isn't in (a team event's too). The
+pair (or category), the two sides' codes, the score, under each code its two players
+(`.hc-names`, a `.hc-side` each, `.hc-pl` per player; `Lineup TBD` while a player cell
+is empty, holds the side's code or holds a code), a division's `--div` stripe,
+and in the staff view `.hc-notin` when a player isn't in (a team event's too) and
+`.att-not-in` on that player. The rows are 84 px (`--half-row`); the column-head row
+takes its own height (`grid-template-rows:auto`). The
 slot in play's time cell and cells take `.slot-now`. A scroll of either pane sets
 the other's `scrollTop`; a scroll the board didn't make (`scrollingByBoard`)
 records the time and shows `#backToNow`. `backToNowState(last, now)` gives
@@ -95,8 +99,11 @@ records the time and shows `#backToNow`. `backToNowState(last, now)` gives
 and a timer put the slot in play's row under the column heads unless the
 operator scrolled away within the minute.
 
-**`?wall=1`** adds `body.board-wall`, which hides the filters, the **PDF** button and
-the chevron and keeps the grid from scrolling. `slotWindow(rows, { slotParam,
+**`?wall=1`** adds `body.board-wall`, which hides the day and venue filters and the
+**PDF** button and keeps the grid from scrolling. The court filter and the chevron stay:
+every schedule screen opens one link and picks its courts (written to `?courts=` by
+`syncUrl`), and the chevron's `?compact=1` hides the filter with the rest of the header,
+after which the wall is redrawn to size its type for the larger room. `slotWindow(rows, { slotParam,
 wallsSchedule })` gives the rows shown: four from the link's `&slot=` (`HHMM`,
 matched with `slotKey`), else from the snapshot's `walls.schedule` (a held start
 time; `"auto"` or absent follows the play), else from the slot in play; a time that
@@ -108,6 +115,11 @@ the page's `--wall-final` (optional; `--green-dark` without it) and a **Final** 
 (`.cell-final`); a live cell the theme's `--green`. Every wall and halves rule sits
 in `@media screen`, and `buildPrintPages` never passes either mode, so a printed
 sheet is the normal board's.
+
+Every redraw of a grid (the normal board, the wall, each half) goes through
+`views/morph.js`'s `morph(el, html)`: the grid's nodes are kept and only the text,
+attributes and nodes that differ are written, so a refresh never blinks a cell or
+moves the page.
 
 ## Day picker — `?day=`
 

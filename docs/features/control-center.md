@@ -230,13 +230,14 @@ A link issued with neither field works the same way, with no label.
 At the Pampanga Inter-Club (an event whose standings are ranked by the inter-club rules), Mission Control
 also runs the crowd screens from the desk ([spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.5, §6.6).
 
-- **Wall screens**, a tile in **Pages and tools**, opens the links for the selected day under the tiles, one per
-  screen: the schedule wall for courts 1–12 (the 49" ultrawide) and for courts 13–18 (the 29" beside it), the
+- **Wall screens**, a tile in **Pages and tools**, opens the links for the selected day under the tiles: the
+  schedule wall (one link for every schedule screen; on each, pick its courts in the board's **Courts** filter, courts
+  1–12 on the 49" ultrawide and 13–18 on the 29" beside it, then fold the header away with its chevron), the
   live matches wall and the standings wall (both TVs; for today's day the Hub opens them on today by itself, and
   for any other day their links carry `&day=`, so a dry run shows that day) and the
   operator board in two halves with the not-checked-in marks. Open each on its screen's PC. Pressing the tile
   again closes the list.
-- **Schedule wall** moves the two schedule walls together, so nobody walks to their PCs. It shows the slots they
+- **Schedule wall** moves every schedule wall together, so nobody walks to their PCs. It shows the slots they
   show now and how: **10:40 AM – 11:55 AM · Auto, following play** or **· Held**. **◀** and **▶** hold the walls one
   slot earlier or later than the slots shown now (on Auto, than the slot in play), never past the day's first or last
   slot; **Hold** keeps the slots shown now; **Auto** hands back to following the play. It never moves the operator

@@ -39,14 +39,19 @@ Enter or tapping **Find matches** closes the suggestions and the keyboard and
 scrolls the page so your pair's matches start just under the pinned search box,
 instead of leaving them further down the page. When the hub reopens on a saved search,
 it scrolls to the results the same way as long as Match Finder is the tab it opens
-on. Typing, clearing the box and the page refreshing with new scores never scroll.
+on. Typing, clearing the box and the page refreshing with new scores never scroll. A refresh changes only what
+changed (a new score, a court's next match): everything else on the page stays as it is, so nothing blinks and the
+page keeps its place.
 On a computer the results are already on screen, so nothing scrolls, though
 **Find matches** still closes the suggestions.
 
 **The bar.** A slim bar in the event's dark colour can stand in for the banner (logos,
 tagline, date and venue, title, tabs and sync line), pinned to the top of the screen so
 switching tab never means scrolling back up. On its left are the event's logo, its date and
-venue, and its title. What it does depends on the screen:
+venue, and its title. An event whose banner title is a graphic (the Pampanga Inter-Club's) shows that graphic in the
+bar instead of the logo and the title, on a strip of the page's cream with an orange rule under it and the date over
+the venue beside it; on a computer the whole slim bar is that strip, its tabs drawn dark. What it does depends on the
+screen:
 
 - **On a phone** the banner never shows: the bar is the top of the page, always, in two
   rows. The first holds the logo, the date and venue (on two lines where they need them) and
@@ -495,7 +500,8 @@ or a backup link (`index.html?day=pampanga-interclub-day2&wall=live`). A wall op
 on that day.
 
 **Live matches** (`?wall=live`) shows every court the day uses in two columns, courts 1–9 and
-10–18, always in court order. Each court is a face-off card: the court number, the pair (WD, MD,
+10–18, always in court order. Each court is a face-off card: the court number on a dark tile with **Court** above
+it (orange while a match is on court, faded on an idle court), the pair (WD, MD,
 XD, or a Prime team's **XD decider**) and the bracket on the left; the two teams with their
 players under them, the players in large bold type, and the score between them (**vs** until the
 match is in, then the score in olive with **Final**); the matchup score on the right. An idle
@@ -504,13 +510,13 @@ colour down its left edge and a chip, **Select · A** or **Prime**.
 
 **Standings** (`?wall=standings`) moves through the day by itself:
 
-- **Day 1** shows **Round 1** (all fourteen brackets, four to a row, the last row's two
-  centred), then **Round 2** once Round 1's last matchup is played (its four brackets two by
+- **Day 1** shows **Round 1** (all fourteen brackets, as many to a row as lets the type be largest, three on
+  a 16:9 screen, the last row centred), then **Round 2** once Round 1's last matchup is played (its four brackets two by
   two, each team with *Winner of A* under it), then **Playoffs** once Round 2 ends: a tree from
   the four Round 2 winners through the semifinals to Gold, with Bronze below it. `&view=round1`,
   `&view=round2` or `&view=playoffs` fixes one view.
-- **Day 2** is two halves, each moving on its own: **Select** from its four groups (two by two)
-  to its tree (quarterfinals, semifinals, Gold and Bronze), and **Prime** from its eliminations
+- **Day 2** is two halves, each moving on its own and each with its own type size: **Select** from its four
+  groups (as many across as lets the type be largest) to its tree (quarterfinals, semifinals, Gold and Bronze), and **Prime** from its eliminations
   (one table of seven) to its tree (semifinals #1 v #4 and #2 v #3, Gold and Bronze).
   `&select=groups` or `&select=playoffs`, and `&prime=eliminations` or `&prime=playoffs`, fix a
   half.
@@ -522,11 +528,15 @@ the card.
 
 Every table shows Matchups and Matches (won–lost; Prime's Match points, and Played, *3 of 4*),
 PF, PA and PD, with each bracket's leaders marked: the winner on Day 1, Select's top 2, Prime's
-top 4. Prime's half carries a line saying what Match pts mean and that its PF, PA and PD count MD
-and WD only. In the tree each semifinal and medal box is a small table, a row per team and a
+top 4. Each number has its own column, a rule sets PF, PA and PD apart from the won–lost columns, PD is bold on a light
+band, and a key under the tables says what each column counts (Prime's adds what Match pts mean and that its PF, PA
+and PD count MD and WD only). The type is as large as fits the screen with nothing cut off: every team name on one
+line in a table (at most two in the tree), every number inside its column, and nothing below the bottom of the
+screen; it is fitted again whenever the standings change and when the window is resized. In the tree each semifinal and medal box is a small table, a row per team and a
 column per match with **Won** last; a match on court is orange, a decider not needed is a dot, a
 team that lost fades, a box whose teams aren't decided yet is dashed, and the line from a
-decided box is dark.
+decided box is dark. The **Gold** box is gold and the **Bronze** box bronze: a thicker rim, a band across the top with
+its title and a medal mark, the box washed in its colour and the winner's row deeper still.
 
 ## What you *won't* see here
 

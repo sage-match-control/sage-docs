@@ -37,6 +37,21 @@ has been replaced.
 
 ---
 
+## [2.123.0] — 2026-11-30
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): the bar shows a banner's title graphic on a cream strip (the Pampanga
+  Inter-Club); a refresh changes only what changed. The crowd walls: the live wall's court on a dark **Court** tile;
+  the standings wall's type fitted to the screen with no name cut off or wrapped and every number in its column, a key
+  to the columns, and Gold and Bronze in their medal colours.
+- [Schedule board](features/schedule-board.md): the operator board shows each side's players; the crowd wall is one
+  link, each screen picking its courts in the board's **Courts** filter.
+- [Control Center](features/control-center.md): **Wall screens** lists one schedule wall link.
+- [Site engine](technical/site-engine.md): `views/morph.js`, `views/wall-fit.js`, the bar's title graphic, the wall
+  tables' column groups and `wallScreenLinks`' one schedule link. [Schedule board (technical)](technical/schedule-board.md):
+  the operator board's players, the wall's court filter and redrawing in place.
+
 ## [2.122.1] — 2026-11-30
 
 ### Changed

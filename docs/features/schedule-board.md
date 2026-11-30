@@ -66,12 +66,13 @@ match ends, however early or late the day runs; it never goes by the clock.
 two halves on one screen, the first half over the second (courts 1–9 over
 10–18), each with the same time slots, so a row in the top half always matches
 the row below. Each card is small: its match number, the pair, the two team
-codes and the score, coloured by whether it is done, on court or still to come,
+codes and the score, and under each code that side's two players (**Lineup TBD**
+until the lineup is in), coloured by whether it is done, on court or still to come,
 with a division's stripe. Scrolling either half moves both. The slot in play is
 outlined in both halves and kept in view by itself. Scroll away and a **Back to
 now** button appears; a minute after the last scroll the board goes back on its
 own. With `&staff=1` (and Control Center signed in in the same browser), a red dot
-marks a card with a player not checked in.
+marks a card with a player not checked in, and that player's name is red.
 
 ```
 schedule.html?day=pampanga-interclub-day1&halves=1&staff=1
@@ -81,17 +82,20 @@ schedule.html?day=pampanga-interclub-day1&halves=1&staff=1
 the next three only, in type sized from the screen, so nobody scrolls it. It
 moves on by itself as the play does. A match on court shows in the event's live
 colour; a finished one turns the event's finishing colour (olive at the Inter-Club)
-and reads **Final**. It combines with `?courts=`, so each screen shows its own
-courts:
+and reads **Final**. Every screen opens the same link, and its header keeps the
+**Courts** filter, so each screen picks its own courts there (courts 1–12 on one,
+13–18 on the one beside it). The choice goes into the screen's address as
+`?courts=`, so the screen comes back to it after a refresh or a restart; the
+chevron then folds the header, filter and all, away (`?compact=1`), and the type
+grows into the room it leaves.
 
 ```
-schedule.html?day=pampanga-interclub-day1&courts=1-12&wall=1
-schedule.html?day=pampanga-interclub-day1&courts=13-18&wall=1
+schedule.html?day=pampanga-interclub-day1&wall=1
 ```
 
-Mission Control's **Schedule wall** card moves both walls from the desk: one slot earlier or later, held there, or
+Mission Control's **Schedule wall** card moves every schedule wall from the desk: one slot earlier or later, held there, or
 back to following the play (see [Control Center § The desk's wall cards](control-center.md#the-desks-wall-cards)).
-Both walls read the same setting, so they always show the same slots; it never moves the operator board.
+Every schedule wall reads the same setting, so they always show the same slots; it never moves the operator board.
 
 `&slot=1335` (a slot's start time, 24-hour) fixes the first slot the wall shows,
 whatever else says, the card included: the backup if the card can't be used. A time that is
