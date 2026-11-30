@@ -364,6 +364,31 @@ went through.
 **Quotient**, and its rankings compare point differential wherever they would compare the
 quotient.
 
+**Standings in tabs (the Pampanga Inter-Club).** A day with a second round robin shows its
+Standings as three tabs, **Round 1 · Round 2 · Playoffs**; a day with two divisions shows a tab
+per division, **Select · Prime**. Under the tabs a dropdown narrows what the tab shows: on Round 1,
+**All brackets** or one of Bracket A to N; on Round 2, **All brackets** or Bracket 1 to 4; on Select,
+**All brackets**, Bracket A to D or **Playoffs**; on Prime, **Eliminations** or **Playoffs**. Round 1's
+Playoffs tab has no dropdown: it shows the semifinals, Gold and Bronze together. One bracket shows its
+table, a box saying where its teams go (*The winner goes to Round 2 · Bracket 1*, *The top 2 go to the
+Quarterfinals*) with the team now in each of those places, and its matchups. The Standings open on the
+round being played now (Round 2 once every Round 1 matchup is played, the Playoffs once Round 2 ends;
+on Day 2 each division's own stage), and remember the tab and the choice in the browser for as long as
+the play stays at that stage. A team's row opens that team in Match Finder.
+
+**The team's summary card (the Pampanga Inter-Club).** In Match Finder a team's search shows its name,
+its pairs (WD, MD and XD as its matches list them; a Prime team's WD and MD, and a line for its XD
+decider), then a summary card, then its matchup cards. A player's search shows the player and their
+team's roster as before, then the same card for their team, then their matches. The card opens with the
+matchup being played now and its courts, or the next one with its time and courts, the opponent and,
+once begun, the matchup score. Under it: the team's division and its round and bracket, a status
+(**Playing now**, **In Round 2**, **In the Semifinals**, **Champions**, **Did not advance** and so on),
+its rank ("#1 of 4 in Round 2 · Bracket 2") with Matchups, Matches (Match points for a Prime team), PF,
+PA and PD, and **Progression**, a row per stage reached: each round with where the team finished, each
+playoff matchup with its opponent and result or time. The rank block opens Standings on that round's
+tab with that bracket chosen and the team's row marked; each Progression row opens its own tab and
+bracket. Before the day goes live the card is the next-matchup block alone.
+
 An event's brackets may be lettered. The workbook's `bracket` column then reads
 `A`, `B`… and the Hub titles each table **Bracket A**, **Bracket B**… in letter
 order, with Match Finder grouping the teams the same way.

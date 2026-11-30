@@ -314,6 +314,37 @@ puts a team in `advancing`. A tiebreaker match is no group-stage or Round 2 matc
 record. The API's completion stamp applies the same rule from the facility's `standingsCsv`
 ([Sync pipeline § Facility completion](sync-pipeline.md#facility-completion)).
 
+**The Hub's Standings tabs and team summary card** (Pampanga Inter-Club, [spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.4,
+§6.6, §7.10). `domain/team-stages.js` reads a day's shape from its data: `standingsStructure(model)` is
+`{ kind: 'rounds' }` for a day with Round 2 matchups (tabs `round1`, `round2`, `playoffs`; dropdown **Bracket**),
+`{ kind: 'divisions' }` for a day with two divisions or more (a tab per division; dropdown **Show**: `all`, each
+bracket and `playoffs`, or `eliminations` and `playoffs` for a division of one bracket), and `null` for every
+other team day. `dayStage(model)` is `round1` until every Round 1 matchup is settled (final, level, or with no
+match needed), then `round2` until Round 2's are, then `playoffs`; `divisionStage(model, division)` is `groups`
+(or `eliminations`) until the division's group stage is settled, then `playoffs`; both are the group stage while
+the day is not live. `autoStandingsView` turns them into a `{ tab, choice }`, and `resolveStandingsView(structure,
+saved, model)` keeps a saved choice while `autoSignature` (the stage it was saved at) still holds.
+`bracketAdvance(model, round, bracket, division)` finds the slots a bracket feeds from the day's `matchUp`s
+(§4.1's contract: `RR2-<letter>`, `SF-<n>`, `QF-<place><letter>`, a one-bracket division's first playoff stage),
+with each slot's `seedLabels` label and the team typed in. `teamPath(model, base)` is one team's day: its
+division, its latest group standing (rank, record, done, tied, where it goes), its Progression rows (each with
+the `tab` and `choice` it links to), its status and the matchup on court now or next.
+
+`views/teams.js`'s `teamStandingsTabsHTML(model, view, state, hooks)` draws the tabs (`.ts-tabs`, buttons with
+`data-standings-tab`), the dropdown (`select[data-standings-select]`) and the view: every table of a round, one
+bracket with `.ts-advance` and its matchups, or a stage's playoff cards (Quarterfinals, Semifinals, Gold,
+Bronze) with the podium. With `hooks.openRows` an inter-club table's row whose team is known is
+`tr.rr-open[data-team]` (a Round 2 seat opens its typed team), and `hooks.markTeam` marks a team's row
+(`tr.ts-marked`). `views/team-summary.js`'s `teamSummaryHTML(model, base)` is the card, in the pair summary's
+classes (`.pair-summary.team-summary`, `.ps-*`); its standing block (`button.ts-standing`) and Progression rows
+(`button.ts-round`) carry `data-standings-tab`, `data-standings-choice` and `data-standings-mark`.
+`pairRosterHTML` lists the team's pairs from its matches (`teamPairs`; a Prime team's decider is no fixed pair).
+`createTeams` turns these on with `standingsTabs`, `storageKey` (the browser key, per day), `summaryCard`,
+`onTeamSelect(code)` and `onOpenStandings()`, each off unless given; the Hub (`apps/hub.js`) passes them only for
+an event whose `teamRanking` is `"inter-club"`, so every other team event's Hub and Control Center are unchanged.
+While the view is the one the day opened on, it follows the play as the stage moves; once the reader picks, it
+stays.
+
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages
 do (`platform.js` `fixtureName()`; inert on the live site).

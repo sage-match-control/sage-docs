@@ -37,6 +37,22 @@ has been replaced.
 
 ---
 
+## [2.117.0] — 2026-11-30
+
+### Added
+
+- [Tournament Hub](features/tournament-hub.md): the Pampanga Inter-Club's Standings in tabs (Round 1 · Round 2 ·
+  Playoffs, or Select · Prime) with a dropdown, one bracket with where its teams go and its matchups, rows that
+  open the team; Match Finder's team summary card with its pairs, status, rank and Progression, and links back
+  into Standings.
+- [Site engine](technical/site-engine.md): `domain/team-stages.js` (a day's shape, the stage in play, where a
+  bracket feeds, a team's path), `views/team-summary.js`, `teamStandingsTabsHTML` and the new `createTeams`
+  options (Pampanga Inter-Club Phase 8).
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 8 built.
+
 ## [2.116.1] — 2026-11-30
 
 ### Changed
