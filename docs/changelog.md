@@ -37,6 +37,15 @@ has been replaced.
 
 ---
 
+## [2.122.1] — 2026-11-30
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): status brought
+  up to date. Phases 1 to 12 are merged to `main` in every repo, `sage-tools-api` 3.10.0 first; the team names and
+  rosters are in both workbooks (§4, §4.2, §4.4), and what is left is `qr.png`, Day 2's lineups and Prime's
+  tiebreaker match, Day 1's dry-run data, live sync and Phase 13.
+
 ## [2.122.0] — 2026-11-30
 
 ### Added

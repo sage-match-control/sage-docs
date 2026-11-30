@@ -1,21 +1,18 @@
 # Spec — Pampanga Pickleball Club Inter-Club Tournament Year-End 2026
 
-> **Status: in progress.** Phases 1 and 2 are built and pushed to the branch `pampanga-interclub-2026`
-> in the site (`403cc38`, `500d0b1`), `event-data` (`089c49f6`) and `sage-docs`, not merged: the event's
-> registration, the print-ready schedule board for both days, the operator board and the crowd wall
-> (§7.3, §7.4). Phases 3 to 6 (divisions, the inter-club ranking, `pointMeasure`, Choice's Round 2, Prime,
-> tiebreaker matches; §7.5–§7.8) are built and pushed to the same branch, Phase 6 with `sage-tools-api`
-> 3.9.1 on its own branch `pampanga-interclub-2026`. Phase 7 (the Hub, the desk page and the scorer page,
-> §7.9) is built and pushed to the same branch. The Hub's title is the title graphic
-> (`assets/title.webp`, cropped from the pubmat until the organiser sends the file) and its logo tile and footer
-> carry the Daily Rally badge (`assets/daily-rally.webp`); `qr.png` is not in yet, so the QR panel points at
-> `assets/qr.png`. Phase 8 (the Hub's Standings tabs and Match Finder's team summary card, §7.10), Phase 9
-> (the crowd walls on the Hub, `?wall=live` and `?wall=standings`, §7.11), Phase 10 (Control Center for the
-> desk, §7.12) and Phase 11 (the wall overrides, §7.13; `sage-tools-api` 3.10.0 on its branch) are built and
-> pushed to the same branch. Nothing is merged: the site, `event-data`, `sage-docs` and `sage-tools-api`
-> (3.9.1 and 3.10.0) all wait on their `pampanga-interclub-2026` branches. The Hub's walls take `&day=`, so
-> each day's walls can be rehearsed before its date (§6.1). Phase 12 (club logos, §7.14) is built on the
-> same branch: a logo per team code, `display.teamLogos` in `events.json` (Q29). Phase 13 waits for the merge. Written 2026-11-29 from the organiser's pubmats and the
+> **Status: in progress.** Phases 1 to 12 (§7.3–§7.14) are built and were merged to `main` on
+> 30 November, before the site's freeze, from the `pampanga-interclub-2026` branch of each repo:
+> `sage-tools-api` first (3.10.0, deployed: the tiebreaker rule in the completion stamp and
+> `GET`/`PUT /v3/days/{day}/walls`), then `event-data` (the event's registration, `teamRanking`,
+> `display.teamLogos`), `sage-docs` and the site. That covers the event's registration, the print-ready schedule board for both days,
+> the operator board and the crowd wall, divisions, the inter-club ranking, `pointMeasure`, Choice's
+> Round 2, Prime, tiebreaker matches, the Hub with its Standings tabs, team summary card and crowd walls
+> (`?wall=live`, `?wall=standings`, `&day=` to rehearse a day before its date), the desk and scorer
+> pages, Control Center for the desk, the wall overrides and a logo per team code. The Hub's title is
+> the title graphic (`assets/title.webp`, cropped from the pubmat until the organiser sends the file)
+> and its logo tile and footer carry the Daily Rally badge (`assets/daily-rally.webp`); `qr.png` is not
+> in yet, so the QR panel's image is missing until it is. **Left:** `qr.png`, the workbook items at the end of §4.2
+> and §4.4, live sync (§7.2) and Phase 13, the dry run (§7.15). Written 2026-11-29 from the organiser's pubmats and the
 > owner's answers in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
 > workbook contract the site is built against (§4.1), the two workbooks as checked on 30 Nov (§4.2,
 > §4.4), the labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's
@@ -226,7 +223,7 @@ Bronze) to 11, win by 2, capped at 15; the cap is the referee's.
 | QR image | Not yet in. The owner makes it from the short link, as `qr.png` |
 | Day 1 workbook | Built, Google Sheet `1EBhCajYPS_UF0FnKv7es38gWLMlSrQiBPmAf6f1VpXc`. Follows §4.1; its state and what is left in §4.2 |
 | Day 2 workbook | Built, Google Sheet `1Mpp6yGQqaKjziVE84SXvrWqhEA_ge5Pdm8q_MFFNYaA`. Follows §4.1; its state and what is left in §4.4 |
-| Teams and rosters | Day 1's 58 teams are in, six players each, under placeholder team names (`Ch-A1` …). Day 2's 29 teams have codes and placeholder names (`SA1` …, `PA` …) but no rosters yet. 58 + 22 + 7 = 87 teams, about 508 players |
+| Teams and rosters | In both workbooks, under the real team names: Day 1's 58 teams, six players each; Day 2's 22 Select teams, six players each, and 7 Prime teams, four each. 58 + 22 + 7 = 87 teams, about 508 players |
 
 **Palette, to be sampled from the pubmat and measured (template §1.5):** cream background (about
 `#F8E5C3`), charcoal, orange, mid grey, olive green, and the yellow-green of the ball. The display
@@ -357,8 +354,7 @@ to produce §4.1, so the two share one layout:
 **Day 1** ("2026-12-05 Pampanga Interclub Tournament", §4) holds Choice in §4.1's shape:
 
 - **`Teams`:** all 58 teams, `A1`–`A5`, `B1`–`M4`, `N1`–`N5`, six players each, with the header the
-  sync reads (`Team Code`, `Player`, `LEVEL`, `Gender`). Team names are placeholders (`Ch-A1` …) until
-  the real ones come.
+  sync reads (`Team Code`, `Player`, `LEVEL`, `Gender`). The real team names are in `Variables!T`.
 - **`SCHEDULE`:** all **114 matchups, 342 matches** on the 18 courts, from 9:00 AM to 7:50 PM in
   25-minute slots: Round 1's 92 matchups, Round 2's 18, the two semifinals, Bronze and Gold, each of
   three matches (`_1` WD, `_2` MD, `_3` XD). Every pairing appears once and no pair plays twice in a
@@ -377,8 +373,7 @@ Left to do in the workbook, all the operators':
 1. **It holds a dry run's test data:** every match scored 11–1 to the first team, and every Round 2
    and playoff slot typed with that run's winners (`RR2-A1`, `SF-H1`, `Fi-A1` …). Before 5 December the
    scores are cleared and each slot is typed back to its placeholder (the letter or number above).
-2. The real team names, in `Variables!T`.
-3. Live sync set up (§7.2).
+2. Live sync set up (§7.2).
 
 Left as they are, since nothing reads them: `Standings` still lists three matchups with an empty
 opponent in Round 2's three-team brackets 1 and 4 (`RR2-A v RR2-`); `SCHEDULE` never schedules them,
@@ -410,7 +405,7 @@ Lineup checks (Q22): each pair's kind only, as warnings in Control Center (`line
 holds Select and Prime in §4.1's shape:
 
 - **Teams:** Select's 22, `SA1`–`SA6`, `SB1`–`SB5`, `SC1`–`SC5`, `SD1`–`SD6`, and Prime's 7, `PA`–`PG`,
-  in `Variables!S`, each named by its own code for now (`Variables!T`).
+  in `Variables!S`, with their real names in `Variables!T` and their rosters in `Teams`.
 - **`SCHEDULE`:** all **76 matchups, 228 matches** on the 18 courts, from 9:00 AM to 7:25 PM in
   25-minute slots, numbered **1 to 228** in order (slot by slot, Court 1 to 18 in each), no gaps.
   Every matchup has its three rows, every pairing appears once and no pair plays twice in a slot.
@@ -432,13 +427,12 @@ holds Select and Prime in §4.1's shape:
 
 Left to do in the workbook, all the organiser's or the operators':
 
-1. **The rosters.** `Teams` still lists Day 1's Choice players, and `MatchUps` has no Day 2 player
-   names, so `CSV`'s player columns read the pair codes (`SB1_1`). Select's teams have six players
-   each, Prime's four.
+1. **The lineups.** `Teams` holds Day 2's rosters (Select's teams six players each, Prime's four)
+   and `Variables!T` the real team names, but `MatchUps` has no lineup typed for any matchup, so
+   `CSV`'s player columns read the pair codes (`SB1_1`) until each matchup's pairs are typed in.
 2. **Prime's tiebreaker match** (§3, §5.2) is not laid out yet: one matchup, `TB-P1_` v `TB-P2_`, in a
    slot and on a court the organiser chooses, so that the site can grey it out until it is needed.
-3. The real team names, in `Variables!T`.
-4. Live sync set up (§7.2).
+3. Live sync set up (§7.2).
 
 Some headers outside `STANDINGSCSV` read `Acket`; nothing reads them.
 
@@ -816,12 +810,12 @@ waits only for the logo files.
 Not the implementer's: these are the operators' and the workbook builder's.
 
 - **Both workbooks** already follow §4.1 and resolve every match (§4.2, §4.4). What is left in them
-  is listed at the end of §4.2 and §4.4: Day 2's rosters and Prime's tiebreaker match, the real team
-  names, and Day 1's dry-run scores and slots cleared before 5 December. Phase 1's PDFs
-  print whatever the workbook holds, so they are printed once the names and rosters are in.
+  is listed at the end of §4.2 and §4.4: Day 2's lineups and Prime's tiebreaker match, and Day 1's
+  dry-run scores and slots cleared before 5 December. The team names and rosters are in. Phase 1's PDFs
+  print whatever the workbook holds, so they are printed once Day 1's test data is cleared.
 - **The images:** the tournament title graphic and the Daily Rally logo (Q17), `qr.png` from the short
   link (Q16). The club logos are in (Q29, Phase 12).
-- **Live sync**, once the branch is merged (the `events.json` entry is on it): share each workbook with the service account, then
+- **Live sync** (the `events.json` entry is on `main`): share each workbook with the service account, then
   **SAGE → Set up live sync** with the day key and the facility name `Pampanga Pickleball Center`
   (`_templates/CLAUDE.md` §2, steps 8 and 13).
 
