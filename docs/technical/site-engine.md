@@ -366,6 +366,32 @@ ranks a wall table as the Hub's tables rank. `views/hub-wall.js` draws them: `wa
 cards), `wallStandingsHTML` (`.hw-table` tables, `.hw-halves`, the `.hw-tree` of `.hw-tcol` columns whose items go
 in `.hw-tpair` pairs joined by CSS lines) and `wallHeadHTML`.
 
+**Control Center for the desk** (Pampanga Inter-Club, [spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.3, §6.5,
+§7.12). `domain/bracket-progress.js`: `bracketProgress(model, plan)` takes the standings wall's
+`wallStandingsPlan` and returns a section per view (one on a day of rounds, one per half on a day of divisions),
+each with `bracketProgressRows(model, view, division)`: a row per group-stage bracket (`round1`, `round2`,
+`groups`; `eliminations` one row) or per playoff matchup (`playoffs`: QF1…, SF1…, Gold, Bronze), each
+`{ label, done, total, unit, state, text, moves, tied, doneKey, tickedText }`. `state` is `not-started`,
+`playing`, `tie` (a tie from `rankBracket` reaching the places that advance, until every slot it feeds is
+typed), `type` (a move still to make) or `in` (every `move`, team into slot, made; a slot is read with
+`team-stages.js`'s `slotsNamed`). A finished group bracket's moves come from `bracketAdvance`; a playoff
+matchup's winner goes to the next stage's slot of the same order (`QF3` → the third `SF` slot, `SF1` → the
+first `Fi` slot), its loser to the first `Br` slot. `doneKey` names the row and its moves, so a tick is kept
+only for that result. `wallScreenLinks(base, dayKey, courts)` is the §6.1 links: the schedule wall for the first
+two thirds of the courts and for the rest, `index.html?wall=live` and `?wall=standings`, and the operator
+board (`&halves=1&staff=1`).
+`views/live-matches.js` takes `options.columns`: `2` draws each facility's courts in two tables in a
+`.live-cols` grid (the first half of its courts, the extra one for an odd count, beside the rest; the second
+table's scroll key is `<facility> · 2`), side by side from 1200px and stacked below (`css/live-matches.css`).
+`views/teams.js`'s inter-club table, with both measures (`hooks.bothMeasures`), puts the quotient both in its
+own `.gt-q-col` column and in a `.gt-q-sub` under PD (and "· Q" after the PD heading); `css/teams.css` shows
+the column above 520px and the stacked one at 520px and below. `tools/control-center.html` passes
+`standingsTabs: true` (a day of neither shape has no tabs, so every other event is unchanged), `columns: 2` and
+`#liveResults.live-two` (up to 1880px wide, centred, from 1200px) for an event whose `teamRanking` is
+`"inter-club"`, and draws the **Wall screens** tile (`#wallScreensTile`, `#wallScreensPanel`) and the
+**Bracket progress** card (`#mcWalls`) for such an event, its Done ticks in `localStorage` under
+`sage.bracketDone.<event>.<day>`.
+
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages
 do (`platform.js` `fixtureName()`; inert on the live site).

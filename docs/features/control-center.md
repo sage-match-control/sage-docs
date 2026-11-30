@@ -61,7 +61,8 @@ The operator-only control panel — the one part of Control Center that needs
 signing in, and the tab it opens on. It is a set of cards. On a phone they stack in one column, in
 the order below. On a desktop screen, **Facility sync status** sits on the left, with **Public site
 status** and **Scorer links** stacked beside it on the right, and the sign-in card, **Pages and tools**
-and **Troubleshooting** span the full width. A card's explanation sits behind the **i** beside its title
+and **Troubleshooting** span the full width. At the Pampanga Inter-Club, **Bracket progress** comes after
+**Scorer links**, across the full width on a desktop screen (see [the desk's wall cards](#the-desks-wall-cards)). A card's explanation sits behind the **i** beside its title
 (**Public site status**, **Scorer links**, and in Troubleshooting **Sync method** and the CSV fallback): hover over
 it, or reach it with the keyboard, on a computer; tap it on a phone, and tap anywhere else to close it.
 
@@ -223,6 +224,31 @@ The label says who the link was **issued to**, not who typed. Anyone holding a
 forwarded link writes under its label, so give each person or desk their own link.
 A link issued with neither field works the same way, with no label.
 
+### The desk's wall cards
+
+At the Pampanga Inter-Club (an event whose standings are ranked by the inter-club rules), Mission Control
+also runs the crowd screens from the desk ([spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.5, §6.6).
+
+- **Wall screens**, a tile in **Pages and tools**, opens the links for the selected day under the tiles, one per
+  screen: the schedule wall for courts 1–12 (the 49" ultrawide) and for courts 13–18 (the 29" beside it), the
+  live matches wall and the standings wall (both TVs; the Hub opens them on today's day by itself) and the
+  operator board in two halves with the not-checked-in marks. Open each on its screen's PC. Pressing the tile
+  again closes the list.
+- **Bracket progress** follows the standings TV: a row per bracket of the round the TV shows now
+  (**Bracket progress · Round 1**, then Round 2, then the playoffs, with the line *Follows the Standings TV: Auto,
+  showing Round 1* under the title). A bracket being played shows a bar and how many of its matchups are
+  settled (**6 of 10**). A finished bracket names who won it and where they go next: **Team B2 won · in RR2-B ✓**
+  once the workbook's slot holds the team's code, and until then, in amber, **Team C2 won · type C2 into RR2-C**,
+  the reminder to type the winner into the workbook's Standings tab. **Done** ticks a reminder off in this browser
+  (it then reads *C2 into RR2-C, ticked off*; press it again to bring the reminder back); a different result asks
+  again. A slot holding another team says so (*it holds C3*). A bracket left level where it decides who goes
+  through reads **Tied** in amber, with the teams level, for the organiser's tiebreaker match; once the organiser
+  types who goes through, the row reads ✓. On Round 2 the next slots are the semifinals'; on the playoffs the rows
+  are each quarterfinal and semifinal (its winner to the next stage, a semifinal's loser to Bronze), Gold and
+  Bronze, counting matches. On Day 2 the card has a part per half of the TV, each on its own: Select's brackets A
+  to D (their top two to the quarterfinal slots: *type SA1 into QF-1A and SA3 into QF-2A*) or its playoffs, and
+  Prime's eliminations as one row (its top four to the semifinal slots), then its playoffs.
+
 ## Awards
 
 The podium tab: once a category's Final and Bronze matches are scored, this
@@ -363,6 +389,11 @@ on that venue's list who have not withdrawn and are not in yet; it is left out w
 until that venue's list has loaded. A team event's court rows have no name marks, but its venue cards
 still carry the **Still to check in** line.
 
+At the Pampanga Inter-Club, the board lays its 18 courts out in two columns on a wide screen, courts 1–9 beside
+courts 10–18, using the screen's full width, so all of them fit a 1920×1080 screen at once; on a narrow
+screen the two columns stack, 1–9 above 10–18. Nothing else about the board changes: each court cell still
+opens [Set match](#set-match).
+
 ### Set match
 
 For a signed-in operator at an event whose `scoreEntry` is set (the same setting as
@@ -490,7 +521,13 @@ playoff can settle reads **Tied**), and each matchup card each side's PF, PA and
 quotient — see
 [Tournament Hub § Team events](tournament-hub.md#team-events). At an event that shows point
 differential (the Pampanga Inter-Club), each Bracket table shows both **PD** and the quotient
-(**Q**), so the operator can answer either question; the public page shows PD alone. Live Matches
+(**Q**), so the operator can answer either question; the public page shows PD alone. On a phone the
+last column reads **PD · Q**: the point differential, with the quotient in small grey type under it, so the
+table fits the screen without scrolling sideways. Its Standings have the Hub's tabs, **Round 1 · Round 2 ·
+Playoffs** on Day 1 and **Select · Prime** on Day 2, with the dropdown under them (**Bracket**: All brackets
+or one bracket; on Day 2 **Show**, with the division's playoffs and Prime's eliminations), opening on the round
+in play; the choice is remembered in this browser, per day. See
+[Tournament Hub § Team events](tournament-hub.md#team-events). Live Matches
 names both teams on each court and shows the running matchup score, and Match
 Finder searches by team or player.
 

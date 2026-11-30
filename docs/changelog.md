@@ -37,6 +37,23 @@ has been replaced.
 
 ---
 
+## [2.119.0] — 2026-11-30
+
+### Added
+
+- [Control Center](features/control-center.md): at the Pampanga Inter-Club, Live Matches in two columns (courts
+  1–9 beside 10–18) on a wide screen; Standings with the Hub's round or division tabs and dropdown, and on a phone
+  the last column **PD · Q**; Mission Control's **Wall screens** tile (the day's crowd and operator-board links)
+  and **Bracket progress** card (a row per bracket of the round the standings TV shows, who won, the slot to type
+  them into, **Done**, **Tied**).
+- [Site engine](technical/site-engine.md): `domain/bracket-progress.js`, `renderLiveMatches`' `columns`
+  option, the stacked quotient (`.gt-q-sub`, `.gt-q-col`) and `team-stages.js`'s `slotsNamed` export
+  (Pampanga Inter-Club Phase 10).
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 10 built.
+
 ## [2.118.2] — 2026-11-30
 
 ### Changed
