@@ -351,7 +351,8 @@ Bronze) with the podium. With `hooks.openRows` an inter-club table's row whose t
 (`tr.ts-marked`). `views/team-summary.js`'s `teamSummaryHTML(model, base)` is the card, in the pair summary's
 classes (`.pair-summary.team-summary`, `.ps-*`); its standing block (`button.ts-standing`) and Progression rows
 (`button.ts-round`) carry `data-standings-tab`, `data-standings-choice` and `data-standings-mark`.
-`pairRosterHTML` lists the team's pairs from its matches (`teamPairs`; a Prime team's decider is no fixed pair).
+`pairRosterHTML` lists the team's pairs from its matches (`teamPairs`; a Prime team's decider is no fixed pair, so
+it has no line there; its matches still index its players, so a decider's players find it).
 `createTeams` turns these on with `standingsTabs`, `storageKey` (the browser key, per day), `summaryCard`,
 `onTeamSelect(code)` and `onOpenStandings()`, each off unless given; the Hub (`apps/hub.js`) passes them only for
 an event whose `teamRanking` is `"inter-club"`, so every other team event's Hub and Control Center are unchanged.

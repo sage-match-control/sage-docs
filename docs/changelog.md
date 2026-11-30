@@ -37,6 +37,13 @@ has been replaced.
 
 ---
 
+## [2.130.0] — 2026-12-01
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): a Prime team's pairs in Match Finder are its WD and MD alone, with no
+  XD decider line; a decider's players still find it by name ([technical](technical/site-engine.md)).
+
 ## [2.129.0] — 2026-12-01
 
 ### Changed

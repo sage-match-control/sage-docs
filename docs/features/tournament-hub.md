@@ -404,8 +404,8 @@ on Day 2 each division's own stage), and remember the tab and the choice in the 
 the play stays at that stage. A team's row opens that team in Match Finder.
 
 **The team's summary card (the Pampanga Inter-Club).** In Match Finder a team's search shows its name,
-its pairs (WD, MD and XD as its matches list them; a Prime team's WD and MD, and a line for its XD
-decider), then a summary card, then its matchup cards. A player's search shows the player and their
+its pairs (WD, MD and XD as its matches list them; a Prime team's WD and MD alone, since its XD
+decider is picked again in each matchup), then a summary card, then its matchup cards. A player's search shows the player and their
 team's roster as before, then the same card for their team, then their matches. The card opens with the
 matchup being played now and its courts, or the next one with its time and courts, the opponent and,
 once begun, the matchup score. Under it: the team's division and its round and bracket, a status
