@@ -213,7 +213,7 @@ and words A–Z. A lettered bracket reads **Bracket A** wherever a numbered one 
 schedule board's category for it is `GA` (`GPrime` for the word).
 
 A team event with a second round robin or with divisions
-([Pampanga Inter-Club](../specs/not-started/pampanga-interclub-year-end-2026-spec.md) §4.1) carries
+([Pampanga Inter-Club](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §4.1) carries
 two more settings on `EventConfig`, read by `eventConfigFrom`:
 
 - `round2`, from `events.json`'s `round2`: Round 2 bracket number → the Round 1 bracket letters whose

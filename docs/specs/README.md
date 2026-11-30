@@ -335,6 +335,13 @@ build status.
   four are built and on the site's `main`; the QR image, the player names, live-sync setup and
   the dry run are left.
 
+- **[Pampanga Pickleball Club Inter-Club Tournament Year-End 2026](in-progress/pampanga-interclub-year-end-2026-spec.md)**
+  — Daily Rally's two-day team event on 5–6 December 2026: its three divisions' formats and
+  rules, the workbook contract the site is built against, the engine changes they need, the
+  screens and thirteen build phases, all on one branch, `pampanga-interclub-2026`, in each repo.
+  Phases 1 and 2 (the event's registration, the print-ready schedule board, the operator board
+  and the crowd wall) are built and pushed to that branch, not merged; Phases 3 to 13 are left.
+
 ---
 
 ## Not started
@@ -365,10 +372,6 @@ build status.
   of named rules in `events.json`, so a new organiser's tiebreakers are config rather than an
   engine change. Today's three rankers become presets that every existing event keeps. No build
   date: it waits for an organiser who needs it.
-- **[Pampanga Pickleball Club Inter-Club Tournament Year-End 2026](not-started/pampanga-interclub-year-end-2026-spec.md)**
-  — Daily Rally's two-day team event on 5–6 December 2026: its three divisions' formats and
-  rules, the workbook contract the site is built against, the engine changes they need and seven
-  build phases, all due on the site by 1 December.
 
 ---
 

@@ -1,7 +1,10 @@
 # Spec — Pampanga Pickleball Club Inter-Club Tournament Year-End 2026
 
-> **Status: not started.** Written 2026-11-29 from the organiser's pubmats and the owner's answers
-> in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
+> **Status: in progress.** Phases 1 and 2 are built and pushed to the branch `pampanga-interclub-2026`
+> in the site (`403cc38`, `500d0b1`), `event-data` (`089c49f6`) and `sage-docs`, not merged: the event's
+> registration, the print-ready schedule board for both days, the operator board and the crowd wall
+> (§7.3, §7.4). Phases 3 to 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
+> owner's answers in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
 > workbook contract the site is built against (§4.1), the two workbooks as checked on 30 Nov (§4.2,
 > §4.4), the labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's
 > phases (§7); §9 lists the questions still open. Each phase's edits, checks and fixture follow the
@@ -483,7 +486,7 @@ change, built test-first as its own phase before the pages (template §1.2).
      every past event is unchanged; this event sets `"differential"`. It decides which of the two the
      public pages (the Hub, the board and the wall screens) show, and which the ranking uses where it
      compares points. It is the first step towards the not-started
-     [Ranking rules](ranking-rules-spec.md) spec, which waits for an organiser like this one:
+     [Ranking rules](../not-started/ranking-rules-spec.md) spec, which waits for an organiser like this one:
      standings ordered by a list of named rules in `events.json` instead of another ranker in the
      engine.
    - The public Standings table keeps **PF and PA** and shows the event's measure beside them: for
@@ -506,7 +509,7 @@ change, built test-first as its own phase before the pages (template §1.2).
    (Q29).
 
 None of this waits for the workbooks: it is built against a fixture in §4.1's shape. There is no
-team workbook generator yet ([Team Tournament Master](team-tournament-master-spec.md) is not
+team workbook generator yet ([Team Tournament Master](../not-started/team-tournament-master-spec.md) is not
 started), so each workbook is copied from a past event's and changed to produce §4.1: a division
 column, the Round 2 and `TB` stages, and Prime's decider rows.
 
@@ -750,10 +753,12 @@ those files is not decided, and is asked, not guessed.
 - **Docs:** a phase that changes what a page does updates its `sage-docs` pages (the features page
   and `technical/site-engine.md` or the API page) with a MINOR docs version (changelog entry and
   `mkdocs.yml`'s `copyright` line).
-- **Branches and pushes:** Phases 1 and 2 (the board) are each pushed to the site's `main` as soon as
-  they pass, because the PDFs are needed early. Phases 3 to 11 share one branch,
-  `pampanga-interclub-2026`, and `npm run verify` runs once at the end, before the merge (the owner's
-  rule for a spec's build). Every push and merge is the owner's yes in chat. Nothing reaches the
+- **Branches and pushes:** the whole spec is built on one branch, `pampanga-interclub-2026`, in each
+  repo it touches (the site, `event-data`, `sage-docs`, and `sage-tools-api` for Phases 6 and 11),
+  Phases 1 and 2 included (the owner's decision, 30 Nov). Each phase is committed and pushed to that
+  branch; `npm run verify` runs once at the end, before the merge (the owner's rule for a spec's
+  build). Until the merge nothing is live: the `events.json` entry, the board and its PDFs are on the
+  branch only, so live sync can't be set up and the PDFs are printed from a local copy. Every push and merge is the owner's yes in chat. Nothing reaches the
   site's `main` after **Tuesday 1 December** without the owner's explicit go-ahead.
 - **Fixtures:** each phase checks its pages on fixtures shaped exactly like §4.1, written by a Node
   script kept **outside the repo** into `_fixtures/pampanga-interclub-2026/<state>.json` (`day1-pre`,
@@ -803,7 +808,7 @@ Not the implementer's: these are the operators' and the workbook builder's.
   print whatever the workbook holds, so they are printed once the names and rosters are in.
 - **The images:** the tournament title graphic and the Daily Rally logo (Q17), `qr.png` from the short
   link (Q16), the club logos (Q29).
-- **Live sync**, once Phase 1 is pushed: share each workbook with the service account, then
+- **Live sync**, once the branch is merged (the `events.json` entry is on it): share each workbook with the service account, then
   **SAGE → Set up live sync** with the day key and the facility name `Pampanga Pickleball Center`
   (`_templates/CLAUDE.md` §2, steps 8 and 13).
 
@@ -1074,8 +1079,9 @@ afterwards: the scores cleared and each slot typed back to its placeholder (§4.
 workbook already holds an earlier run's data (§4.2, item 1).
 
 **The risk is the date:** twelve build phases in two days, four of them new engine work. Phases 1 and
-2 come first so the PDFs can be made early whatever happens to the rest. If one slips past
-Tuesday 1 December, it ships only with the owner's go-ahead past the freeze.
+2 come first so the PDFs can be made early whatever happens to the rest. The whole spec is on one
+branch, so its merge is the one that has to land by Tuesday 1 December; after that, it ships only
+with the owner's go-ahead past the freeze.
 
 ---
 

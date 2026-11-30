@@ -37,6 +37,15 @@ has been replaced.
 
 ---
 
+## [2.112.0] — 2026-11-30
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md) moves from
+  `not-started/` to `in-progress/`: Phases 1 and 2 are built and pushed to the branch `pampanga-interclub-2026`.
+  The whole spec is now built on that one branch in each repo it touches, Phases 1 and 2 included, and merged
+  once at the end; live sync is set up after the merge.
+
 ## [2.111.0] — 2026-11-30
 
 ### Added
@@ -71,7 +80,7 @@ has been replaced.
 
 ### Changed
 
-- [Pampanga Inter-Club Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md): §4.2 and §4.4
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): §4.2 and §4.4
   describe the two workbooks as they are, both now built to the workbook contract: how they work (the `SCHEDULE`
   grid, the readouts that stack all 18 courts, the slots typed in `Standings`), each day's matchups, match numbers,
   slots and placeholders, `STANDINGSCSV`'s columns, and what is left in each (Day 2's rosters and Prime's tiebreaker
@@ -90,7 +99,7 @@ has been replaced.
 
 ### Changed
 
-- [Pampanga Inter-Club Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md): §7's phases are
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): §7's phases are
   reordered by what depends on what and by the owner's priority, the schedule board first so each day's schedule
   can be printed to PDF early, and each is now a brief an implementer can build from without other context: a
   briefing (the repos, what to read first, the rules, the dependencies), the people's tasks, and for every phase
@@ -105,7 +114,7 @@ has been replaced.
 
 ### Changed
 
-- [Pampanga Inter-Club Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md) gains §6.6, Day 2
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md) gains §6.6, Day 2
   on the same screens: a colour for each division (Select slate blue, Prime maroon) on every match, courts mixed as
   the workbook schedules them, Prime's XD decider shown until it is needed or not, the standings wall as two
   independent halves each with its own override, and the Hub's Standings tabs following the day (divisions on
@@ -117,7 +126,7 @@ has been replaced.
 
 ### Changed
 
-- [Pampanga Inter-Club Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md) gains §6, the
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md) gains §6, the
   screens: every screen at the venue and the desk with its link, the crowd screens (the schedule across two
   ultrawides, the live matches wall with players prominent, the standings wall moving from Round 1 to Round 2 to a
   playoffs tree, with PF and PA), the operator board in two halves, Live Matches in two columns, Mission Control's
@@ -130,7 +139,7 @@ has been replaced.
 
 ### Added
 
-- [Pampanga Pickleball Club Inter-Club Tournament, Year-End 2026](specs/not-started/pampanga-interclub-year-end-2026-spec.md),
+- [Pampanga Pickleball Club Inter-Club Tournament, Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md),
   in `not-started/`: the event (5–6 December 2026, Pampanga Pickleball Center, 18 courts, one workbook per day), the
   Choice, Select and Prime divisions' formats, rankings and scoring, the workbook contract the site is built against
   before the workbooks exist, the Day 1 workbook's first read and the fixes it needs, the labels, what the team
