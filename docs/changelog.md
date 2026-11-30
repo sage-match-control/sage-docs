@@ -37,6 +37,14 @@ has been replaced.
 
 ---
 
+## [2.125.0] — 2026-12-01
+
+### Changed
+
+- [Control Center](features/control-center.md): the **Schedule wall** card's ◀ and ▶ wait for the presses to stop:
+  each press moves the card at once, and the walls move once, about 2 s after the last press
+  ([technical](technical/site-engine.md)).
+
 ## [2.124.0] — 2026-12-01
 
 ### Changed

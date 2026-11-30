@@ -460,7 +460,11 @@ first and last slot, `held`), and `stepSlot(rows, wallsSchedule, ±1)` and `hold
 ▶ and Hold set: from the slot shown now (the slot in play on Auto), within the day's first and last slot. Control
 Center builds the board's rows with `buildScheduleData`, draws the **Schedule wall** and **Standings TV** cards in
 `.mc-walls-side` beside Bracket progress, `PUT`s `/v3/days/{day}/walls`, and shows the setting it sent until a
-snapshot carries it (at most two minutes); Bracket progress follows the same plan.
+snapshot carries it (at most two minutes); Bracket progress follows the same plan. ◀ and ▶ are debounced
+(`SCHEDULE_STEP_SETTLE_MS`, 2 s): each press steps from the slot last chosen (`SCHEDULE_PENDING`, which the card
+shows in place of the snapshot's until its `PUT` is answered) and restarts the timer, so a run of presses makes one
+`PUT`, to the day it was chosen on. They stay pressable while a change is being sent, and a step that comes due then
+waits for it. Hold sends a step still waiting at once; Auto drops it.
 
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages

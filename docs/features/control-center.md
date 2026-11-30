@@ -240,8 +240,10 @@ also runs the crowd screens from the desk ([spec](../specs/in-progress/pampanga-
 - **Schedule wall** moves every schedule wall together, so nobody walks to their PCs. It shows the slots they
   show now and how: **10:40 AM – 11:55 AM · Auto, following play** or **· Held**. **◀** and **▶** hold the walls one
   slot earlier or later than the slots shown now (on Auto, than the slot in play), never past the day's first or last
-  slot; **Hold** keeps the slots shown now; **Auto** hands back to following the play. It never moves the operator
-  board, and a wall opened with `&slot=` keeps that slot.
+  slot. Press them as many times as you need: each press moves the card at once (**· Held, sent once you stop
+  pressing**), and the walls move once, about two seconds after the last press. **Hold** keeps the slots
+  shown now (or sends a step still waiting at once); **Auto** hands back to following the play (and drops a step
+  still waiting). It never moves the operator board, and a wall opened with `&slot=` keeps that slot.
 - **Standings TV** sets what the standings wall shows: **Auto**, **Round 1**, **Round 2** or **Playoffs**, with what it
   shows now (*Showing Round 1* and what Auto does next, or *held there*). On Day 2 it has a row per half, **Select:
   Auto · Groups · Playoffs** and **Prime: Auto · Eliminations · Playoffs**; a choice in one never moves the other. A
