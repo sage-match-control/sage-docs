@@ -265,7 +265,9 @@ tables: their **Quotient** column reads **PD** on a public page, and `teamRankBr
 `{ measure }` option ranks the points rule's second step, and the `"games"` rule's quotient steps,
 by PF − PA. `createTeams`'s `bothMeasures` option (Control Center passes it) shows PD and the
 quotient side by side wherever the event's measure is the differential; an event on the quotient shows
-the quotient alone either way, as before.
+the quotient alone either way, as before. The same goes for a matchup card's line under each side's name
+(`.tm-stats`, `"games"` scoring): **PF · PA · PD** on a public page, **PF · PA · PD · Q** with `bothMeasures`, and
+**PF · PA · Q** for an event on the quotient.
 
 **A second round robin** (Choice's Round 2, the stage `RR2`). `buildTeamData`'s `round2` option (the
 event's `round2`, which `buildDayModel` passes) gives a matchup in the stage `RR2` its Round 2 bracket

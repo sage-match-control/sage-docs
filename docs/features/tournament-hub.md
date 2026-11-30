@@ -361,8 +361,8 @@ went through.
 
 **Point differential.** An event can show point differential instead of the quotient
 (`pointMeasure` in its settings). Its Bracket tables then read **PD** where other events read
-**Quotient**, and its rankings compare point differential wherever they would compare the
-quotient.
+**Quotient**, its matchup cards give each side's **PD** under its name where other events give
+its **Q**, and its rankings compare point differential wherever they would compare the quotient.
 
 **Standings in tabs (the Pampanga Inter-Club).** A day with a second round robin shows its
 Standings as three tabs, **Round 1 · Round 2 · Playoffs**; a day with two divisions shows a tab

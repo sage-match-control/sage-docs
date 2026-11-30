@@ -37,6 +37,14 @@ has been replaced.
 
 ---
 
+## [2.118.1] — 2026-11-30
+
+### Fixed
+
+- [Tournament Hub](features/tournament-hub.md) and [Site engine](technical/site-engine.md): an event on point
+  differential (the Pampanga Inter-Club) gives each side's PD under its name on a matchup card, not its
+  quotient; Control Center gives both.
+
 ## [2.118.0] — 2026-11-30
 
 ### Added
