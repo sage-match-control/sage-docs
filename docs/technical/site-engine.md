@@ -350,8 +350,9 @@ stays.
 **The Hub's crowd walls** (Pampanga Inter-Club, [spec](../specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §6.2,
 §6.6, §7.11). `apps/hub.js` reads `?wall=` once the event is known: for a team event, `live` or `standings` hands
 the page to `mountWall` (in the same module), which adds `body.hub-wall` (every other child of the body hidden),
-draws into a new `#hubWall`, loads today's day (`initialDayIndex` without the saved day, so a wall left on moves to
-the next day) and redraws on every push and poll; a failed poll keeps the last good wall. The shell links
+draws into a new `#hubWall`, loads the day `domain/team-wall.js`'s `wallDayIndex` picks (the link's `&day=` when it
+is one of the event's days; else `initialDayIndex` without the saved day, so a wall left on moves to the next day)
+and redraws on every push and poll; a failed poll keeps the last good wall. The shell links
 `css/hub-wall.css`, whose type is in em off `min(0.95vw, 1.75vh)`; it reads `--wall-final` and `--wall-leader`
 (optional, with fallbacks) and the per-card `--div`.
 `domain/team-wall.js`: `wallStandingsPlan(model, params)` is `{ kind: 'rounds', view, fixed }` (`dayStage`, or
@@ -377,9 +378,10 @@ typed), `type` (a move still to make) or `in` (every `move`, team into slot, mad
 `team-stages.js`'s `slotsNamed`). A finished group bracket's moves come from `bracketAdvance`; a playoff
 matchup's winner goes to the next stage's slot of the same order (`QF3` → the third `SF` slot, `SF1` → the
 first `Fi` slot), its loser to the first `Br` slot. `doneKey` names the row and its moves, so a tick is kept
-only for that result. `wallScreenLinks(base, dayKey, courts)` is the §6.1 links: the schedule wall for the first
-two thirds of the courts and for the rest, `index.html?wall=live` and `?wall=standings`, and the operator
-board (`&halves=1&staff=1`).
+only for that result. `wallScreenLinks(base, dayKey, courts, { pinDay })` is the §6.1 links: the schedule wall for
+the first two thirds of the courts and for the rest, `index.html?wall=live` and `?wall=standings`, and the
+operator board (`&halves=1&staff=1`). With `pinDay` (Control Center passes it when the selected day's date is not
+today) the two Hub walls carry `day=` as well.
 `views/live-matches.js` takes `options.columns`: `2` draws each facility's courts in two tables in a
 `.live-cols` grid (the first half of its courts, the extra one for an odd count, beside the rest; the second
 table's scroll key is `<facility> · 2`), side by side from 1200px and stacked below (`css/live-matches.css`).

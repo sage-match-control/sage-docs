@@ -6,12 +6,16 @@
 > (§7.3, §7.4). Phases 3 to 6 (divisions, the inter-club ranking, `pointMeasure`, Choice's Round 2, Prime,
 > tiebreaker matches; §7.5–§7.8) are built and pushed to the same branch, Phase 6 with `sage-tools-api`
 > 3.9.1 on its own branch `pampanga-interclub-2026`. Phase 7 (the Hub, the desk page and the scorer page,
-> §7.9) is built and committed on the branch, not pushed. The Hub's title is the title graphic
+> §7.9) is built and pushed to the same branch. The Hub's title is the title graphic
 > (`assets/title.webp`, cropped from the pubmat until the organiser sends the file) and its logo tile and footer
 > carry the Daily Rally badge (`assets/daily-rally.webp`); `qr.png` is not in yet, so the QR panel points at
-> `assets/qr.png`. Phase 8 (the Hub's Standings tabs and Match Finder's team summary card, §7.10) is
-> built and committed on the branch, not pushed, and so is Phase 9 (the crowd walls on the Hub,
-> `?wall=live` and `?wall=standings`, §7.11), Phase 10 (Control Center for the desk, §7.12) and Phase 11 (the wall overrides, §7.13; `sage-tools-api` 3.10.0 on its branch). Phases 12 and 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
+> `assets/qr.png`. Phase 8 (the Hub's Standings tabs and Match Finder's team summary card, §7.10), Phase 9
+> (the crowd walls on the Hub, `?wall=live` and `?wall=standings`, §7.11), Phase 10 (Control Center for the
+> desk, §7.12) and Phase 11 (the wall overrides, §7.13; `sage-tools-api` 3.10.0 on its branch) are built and
+> pushed to the same branch. Nothing is merged: the site, `event-data`, `sage-docs` and `sage-tools-api`
+> (3.9.1 and 3.10.0) all wait on their `pampanga-interclub-2026` branches. The Hub's walls take `&day=`, so
+> each day's walls can be rehearsed before its date (§6.1). Phase 12 waits for each team's club (Q29; the
+> logo files are in) and Phase 13 for the merge. Written 2026-11-29 from the organiser's pubmats and the
 > owner's answers in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
 > workbook contract the site is built against (§4.1), the two workbooks as checked on 30 Nov (§4.2,
 > §4.4), the labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's
@@ -550,7 +554,8 @@ the two tools. Four pages, seven links, twelve open tabs.
 `?day=`, `?courts=`, `?staff=1` and the clock's `?title=` exist. `wall=`, `halves=`, `view=` and
 `slot=` (§6.2) are **New**. `staff=1` shows the not-checked-in marks only in a browser with Control Center
 open and signed in, so the 32" is best an extra display of the laptop. The Hub opens on today's day
-by itself.
+by itself; its walls take `&day=` too (`index.html?day=pampanga-interclub-day2&wall=live`), so a dry
+run shows Day 2 before 6 December, and Mission Control's Wall screens tile adds it for any day but today.
 
 ### 6.2 The crowd screens (New)
 

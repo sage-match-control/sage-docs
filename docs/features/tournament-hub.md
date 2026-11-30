@@ -488,6 +488,10 @@ index.html?wall=live
 index.html?wall=standings
 ```
 
+`&day=<day key>` shows that day instead, whatever the date: a dry run of Day 2 before its date,
+or a backup link (`index.html?day=pampanga-interclub-day2&wall=live`). A wall opened with it stays
+on that day.
+
 **Live matches** (`?wall=live`) shows every court the day uses in two columns, courts 1–9 and
 10–18, always in court order. Each court is a face-off card: the court number, the pair (WD, MD,
 XD, or a Prime team's **XD decider**) and the bracket on the left; the two teams with their

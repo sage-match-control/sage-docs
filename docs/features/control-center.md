@@ -232,7 +232,8 @@ also runs the crowd screens from the desk ([spec](../specs/in-progress/pampanga-
 
 - **Wall screens**, a tile in **Pages and tools**, opens the links for the selected day under the tiles, one per
   screen: the schedule wall for courts 1–12 (the 49" ultrawide) and for courts 13–18 (the 29" beside it), the
-  live matches wall and the standings wall (both TVs; the Hub opens them on today's day by itself) and the
+  live matches wall and the standings wall (both TVs; for today's day the Hub opens them on today by itself, and
+  for any other day their links carry `&day=`, so a dry run shows that day) and the
   operator board in two halves with the not-checked-in marks. Open each on its screen's PC. Pressing the tile
   again closes the list.
 - **Schedule wall** moves the two schedule walls together, so nobody walks to their PCs. It shows the slots they

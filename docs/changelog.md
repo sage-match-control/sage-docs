@@ -37,6 +37,18 @@ has been replaced.
 
 ---
 
+## [2.121.0] — 2026-11-30
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): a crowd wall's link takes `&day=`, so a day's walls can be
+  rehearsed before its date. [Control Center](features/control-center.md): the Wall screens tile adds it to the
+  two Hub walls for any day but today. [Site engine](technical/site-engine.md): `wallDayIndex` and
+  `wallScreenLinks`' `pinDay`.
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): the status line
+  brought up to date (Phases 7–11 pushed to the branch; nothing merged; the logo files are in) and §6.1's
+  `&day=` on the Hub walls.
+
 ## [2.120.0] — 2026-11-30
 
 ### Added
