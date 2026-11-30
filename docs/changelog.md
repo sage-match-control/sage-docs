@@ -37,6 +37,23 @@ has been replaced.
 
 ---
 
+## [2.116.0] — 2026-11-30
+
+### Added
+
+- [Site engine](technical/site-engine.md): `domain/tiebreakers.js`, a tiebreaker match not needed while its slots
+  are placeholders (the model, progress, the board, the cards, the score dialog), to 7 for the score dialog, its
+  Tiebreaker stage and TBD sides; a team event's Gold and Bronze as podium matches; a Prime decider judged as a
+  full match (Pampanga Inter-Club Phase 6).
+- [Sync pipeline](technical/sync-pipeline.md): the completion stamp's tiebreaker-match rule (`sage-tools-api`
+  3.9.1).
+- [Schedule board](features/schedule-board.md), [Score entry](features/score-entry.md) and
+  [Tournament Hub](features/tournament-hub.md): tiebreaker matches.
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 6 built.
+
 ## [2.115.0] — 2026-11-30
 
 ### Added

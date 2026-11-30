@@ -16,7 +16,7 @@ lib/v1/
   domain/          the rules, pure functions with no DOM and no clock
     csv  byes  series  deciders  matches  pair-schedule  standings  standings-status  codes  bracket  brackets  golive  progress
     teams  lineup-rules  awards  event-pages  attendance  attendance-marks  schedule-grid  scoresheet-names  courts  model
-    board-day  initial-day  slot-window  team-divisions  team-ranking  team-rounds
+    board-day  initial-day  slot-window  team-divisions  team-ranking  team-rounds  tiebreakers
   data/            the outside world
     registry  snapshot  live-channel  attendance-signal  attendance-status  operator-session  api  tokens
   views/           functions that return HTML strings, plus small components
@@ -298,6 +298,21 @@ bracket whose rows are all Prime's is drawn by the same table with **Pts** (matc
 ranked by `rankPrime`; the key line then adds what Pts means and that PF, PA and PD count MD and WD only. A
 bracket keyed by a word is named by the word (**Prime**, not *Bracket Prime*) on its table, its matchups'
 heading and its cards. A Prime matchup's decider reads **XD decider** on its card and in Live Matches.
+
+**Tiebreaker matches** (the stage `TB`, `domain/tiebreakers.js`): a matchup of its own between teams level in
+a bracket, codes `TB-<slot>_<pair>` (not `deciders.js`'s codes ending `_TB`). `unneededTiebreakers(matches,
+teamCodes)` returns those with a slot that is not one of the day's `STANDINGSCSV` team codes: Prime's, laid out
+as `TB-P1_` v `TB-P2_`, until the organiser types both teams in; Choice and Select's, added with the teams
+typed (`TB-B2_1` v `TB-B4_1`), are ordinary matches. Without team codes the rule is off.
+`unneededSeriesGames(matches, teamCodes)` and `computeFacilityProgress(matches, isEventDay, nowMin, teamCodes)`
+take the codes as an optional last argument; `buildDayModel` (`unneededGames`), `facilityProgressFor` (the
+facility's own standings, `standingsTeamCodes`), the board's `markUnneededGames`, Control Center's and the
+scorer page's score dialog pass them, so the board greys such a match *Not needed*, it is no match left, and
+a matchup card none of whose matches is needed reads **Not needed** (`.tm-card.is-unneeded`, `.tm-pill.unneeded`).
+`STAGES.TB` labels the stage **Tiebreaker**, a `TB` side with no team typed reads **TBD**, and no `TB` side
+puts a team in `advancing`. A tiebreaker match is no group-stage or Round 2 matchup, so it counts for no
+record. The API's completion stamp applies the same rule from the facility's `standingsCsv`
+([Sync pipeline § Facility completion](sync-pipeline.md#facility-completion)).
 
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages
@@ -702,6 +717,13 @@ and the loser at most `to - 2`, or past that the lead is exactly 2. `views/score
 `scoringRule(m)`), keeping *Unusually high: over 21* and a group-stage tiebreaker's game to 5;
 without one its warnings are those of a game to 11, win by 2. Control Center and the scorer page
 pass `scoringRule`; the warnings never stop a save.
+
+For a team event, `isPodiumMatch` is true for a match of the Gold or Bronze matchup (a side in the stage `Fi` or
+`Br`), so `podiumWinBy` applies to them. A tiebreaker match (`tiebreakers.js`) is to 7, win by 1
+(`TIEBREAKER_RULE`), with or without the event's `scoring`. `scoringRuleFor`'s optional
+`{ division }` marks a Prime matchup's XD decider (codes ending `_TB`, division `Prime`) as `fullMatch`: the
+dialog then judges it by the event's rule, where a group-stage tiebreaker game without that mark stays a game
+to 5 (Ladies' Dink).
 
 ## The bracket chart
 

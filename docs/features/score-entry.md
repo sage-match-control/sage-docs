@@ -61,6 +61,11 @@ team, the team name leads and the players sit underneath.
    against that rule instead. At UPAP, for example, games are to 11 with no
    win-by-two, so 11–10 passes quietly and 12–10 is flagged. Its final and bronze
    match are win by 2 with no cap, so 11–10 there is flagged and 15–13 passes.
+   At a team event the final and bronze are the Gold and Bronze matchups' matches.
+   A **tiebreaker match** between teams level in a bracket is to 7, win by 1, so
+   7–5 passes quietly; one whose teams aren't typed into the workbook yet is
+   flagged as not needed yet. A Prime **XD decider** is checked as a full match
+   under the event's rule.
    Pressing Enter twice in a row on the last box does not save: the second press
    is ignored for a moment after Review appears.
 

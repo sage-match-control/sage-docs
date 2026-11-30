@@ -295,8 +295,13 @@ tiebreaker row with no `matchUp` always counts. A best-of-3 round-robin meeting'
 taken in match-number order, the first three) stop counting once a side has won two: a
 meeting won 2–0 never waits on its game 3, at 1–1 game 3 must be scored, a tied game counts
 for neither side and a fourth row is an ordinary match (`unneededMeetingGames`). A `CSV` tab
-with no `bestOf` column, or a blank one, reads every row as an ordinary match. The site's
-`byes.js`, `matches.js`, `series.js`, `deciders.js` and `progress.js` hold the same rules,
+with no `bestOf` column, or a blank one, reads every row as an ordinary match. A **tiebreaker
+match** (a side in the team stage `TB`, codes `TB-<slot>_<pair>`) doesn't count while either slot
+is not one of the facility's `STANDINGSCSV` team codes (`unneededTiebreakers`): the Pampanga
+Inter-Club's Prime tiebreaker match is laid out as `TB-P1_` v `TB-P2_` and is played only once the
+organiser types both teams in. `facilityIsComplete` and `resolveCompletedAt` take the facility's
+standings CSV for it, which `mergeSnapshot` passes; without one the rule is off. The site's
+`byes.js`, `matches.js`, `series.js`, `deciders.js`, `tiebreakers.js` and `progress.js` hold the same rules,
 and its parity test (`_tests/unit/parity-server.test.mjs`) checks the two agree. Change
 one copy and you have to change the other (see [Control Center](control-center.md) §
 Actual end).

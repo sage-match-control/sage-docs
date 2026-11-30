@@ -352,6 +352,13 @@ points, then point differential, with two left level going to the two-team rules
 level once the round is played read **Tied**: two play the tiebreaker match, and the organiser
 decides for three or more.
 
+**Tiebreaker matches.** A match between teams level in a bracket is a matchup of its own,
+**Tiebreaker**, to 7. Prime's is in the schedule from the start: until the organiser names its
+two teams, its card reads **Not needed** with both sides **TBD**, greyed, and it isn't counted
+as a match left. Choice and Select's are added only when needed, with the teams named. A
+tiebreaker match changes no table: the team the organiser types into the next round shows who
+went through.
+
 **Point differential.** An event can show point differential instead of the quotient
 (`pointMeasure` in its settings). Its Bracket tables then read **PD** where other events read
 **Quotient**, and its rankings compare point differential wherever they would compare the

@@ -145,7 +145,9 @@ An event with a second round of brackets (the Pampanga Inter-Club's Choice
 Division) colours each Round 2 bracket on its own, with a chip reading **R2 1**,
 **R2 2** and so on, from the first match: before anyone advances, the card names
 its slot ("Winner of A · TBD"). A tiebreaker match added between teams level in a
-bracket reads **Tiebreaker**. An event with divisions sharing a day (Select and
+bracket reads **Tiebreaker**. One laid out in advance (Prime's) is greyed **Not
+needed** until the organiser types both teams into it, and doesn't hold back the
+slot in play. An event with divisions sharing a day (Select and
 Prime) gives each division a colour: every card carries it as a stripe down its
 left edge and a chip with the division's name and bracket (**Select · A**,
 **Prime**), on screen and on the printed sheets. A Prime matchup's third match is
