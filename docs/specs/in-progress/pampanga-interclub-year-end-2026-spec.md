@@ -3,8 +3,8 @@
 > **Status: in progress.** Phases 1 and 2 are built and pushed to the branch `pampanga-interclub-2026`
 > in the site (`403cc38`, `500d0b1`), `event-data` (`089c49f6`) and `sage-docs`, not merged: the event's
 > registration, the print-ready schedule board for both days, the operator board and the crowd wall
-> (§7.3, §7.4). Phases 3 and 4 (divisions, the inter-club ranking, `pointMeasure`, Choice's Round 2; §7.5,
-> §7.6) are built and committed on the same branch, not pushed. Phases 5 to 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
+> (§7.3, §7.4). Phases 3, 4 and 5 (divisions, the inter-club ranking, `pointMeasure`, Choice's Round 2,
+> Prime; §7.5–§7.7) are built and committed on the same branch, not pushed. Phases 6 to 13 are not started. Written 2026-11-29 from the organiser's pubmats and the
 > owner's answers in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
 > workbook contract the site is built against (§4.1), the two workbooks as checked on 30 Nov (§4.2,
 > §4.4), the labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's

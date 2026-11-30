@@ -340,6 +340,18 @@ workbook yet reads its placeholder, *Winner of A · TBD*; the team that has gone
 semifinal reads **Advances**. Round 2's matchups are listed under **Round 2 · Bracket 1** and so
 on, and its matchup cards and Live Matches rows say **Round 2 · Bracket 1**.
 
+**Prime.** The Pampanga Inter-Club's Prime division plays two matches a matchup, WD and MD,
+and an **XD decider** only when they split 1–1. Its card lists the decider from the start;
+once one team has won both, the decider isn't needed and the matchup reads *Final* without it.
+Prime's one table, titled **Prime**, reads **MU**, **Pts** (match points: 3 for a 2–0 win, 2
+for 2–1, 1 for 1–2, 0 for 0–2), **PF**, **PA** and **PD**, its points counting WD and MD only,
+never the decider. It is ranked by matchups won. Two teams level go by their head-to-head
+matchup if they met, otherwise by match points and then point differential; three or more by
+the matchups they won against each other (only when every one met every other), then match
+points, then point differential, with two left level going to the two-team rules. Teams still
+level once the round is played read **Tied**: two play the tiebreaker match, and the organiser
+decides for three or more.
+
 **Point differential.** An event can show point differential instead of the quotient
 (`pointMeasure` in its settings). Its Bracket tables then read **PD** where other events read
 **Quotient**, and its rankings compare point differential wherever they would compare the

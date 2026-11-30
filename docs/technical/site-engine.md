@@ -282,6 +282,23 @@ its `seedLabels` placeholder, *Winner of B · TBD*; the team now in the semifina
 and lists Round 2's matchups under **Round 2 · Bracket n** (toggle key `R2-<n>`). A matchup card and a Live
 Matches row name the stage **Round 2 · Bracket n** (`matchupStageText`).
 
+**Prime** (the division named `Prime`, `PRIME_DIVISION` / `isPrimeDivision` in `team-ranking.js`). A Prime
+matchup is WD, MD and its XD decider, the decider's codes ending `_TB` in the same `matchUp`. The existing
+rules already play it: `unneededDeciders` skips the decider once one side has won WD and MD, at the group
+stage as at a playoff, and `teamMatchupResult` (`"games"`) counts a played one, so matches left, the
+facility card and the API's `completedAt` need no change (`parity-server.test.mjs` checks a Prime matchup on
+both). `teamBracketRecords(matchups, { deciderPoints: false })` counts the decider's win for the matchup and
+its match points but leaves its points out of PF and PA, so the point differential is WD and MD only.
+`rankPrime(rows, matchups, { measure })` is §3's rule: matchups won; two level by their head-to-head matchup
+if they met, else match points then the measure, still level reading Tied (`playoff: 'tiebreaker'`); three or
+more by head-to-head matchups won only if every one met every other, then match points, then the measure, a
+step leaving two level sending them to the two-team rules and three or more still level Tied (`playoff:
+'organiser'`). Nothing assumes a full round robin (each Prime team plays 4 of the 6 others). An inter-club
+bracket whose rows are all Prime's is drawn by the same table with **Pts** (match points) in place of **M** and
+ranked by `rankPrime`; the key line then adds what Pts means and that PF, PA and PD count MD and WD only. A
+bracket keyed by a word is named by the word (**Prime**, not *Bracket Prime*) on its table, its matchups'
+heading and its cards. A Prime matchup's decider reads **XD decider** on its card and in Live Matches.
+
 On `localhost`, `?fixture=<name>` makes the Hub and the schedule board read
 `/_fixtures/` instead of the published data, as the scorer and desk pages
 do (`platform.js` `fixtureName()`; inert on the live site).

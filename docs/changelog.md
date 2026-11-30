@@ -37,6 +37,19 @@ has been replaced.
 
 ---
 
+## [2.115.0] — 2026-11-30
+
+### Added
+
+- [Site engine](technical/site-engine.md): Prime's records (the decider counting for the matchup and its match
+  points, never for PF, PA or PD), `rankPrime`, the Prime table (MU, Pts, PF, PA, PD), a word bracket named by
+  itself, and the **XD decider** label on cards and Live Matches (Pampanga Inter-Club Phase 5).
+- [Tournament Hub](features/tournament-hub.md): Prime's matchup, table and ranking.
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 5 built.
+
 ## [2.114.0] — 2026-11-30
 
 ### Added
