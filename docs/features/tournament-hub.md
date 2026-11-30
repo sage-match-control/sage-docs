@@ -280,8 +280,10 @@ Control Center still shows them beside each team name. When the event's teams
 have colours, as at the Millennium Invitational, each team name has a mark in front
 of it, the team's colour on a shape of its own (a circle, a star, a diamond…), and
 each matchup card shades from one team's colour to the other's. The shape tells
-the teams apart for anyone who can't tell the colours apart. The Hub, the schedule
-board and Control Center all show them.
+the teams apart for anyone who can't tell the colours apart. When the teams have
+logos, as at the Pampanga Inter-Club, where each team carries its club's logo, the
+logo stands in front of the name in place of the mark, on the crowd walls too. The
+Hub, the schedule board and Control Center all show them.
 
 **Reading a matchup card.** The header gives the stage (a bracket,
 Quarterfinal, Semifinal, Bronze or Final), the two time slots and the courts. Under it, both team names

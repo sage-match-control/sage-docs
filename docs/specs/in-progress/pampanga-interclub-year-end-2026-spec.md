@@ -14,8 +14,8 @@
 > desk, §7.12) and Phase 11 (the wall overrides, §7.13; `sage-tools-api` 3.10.0 on its branch) are built and
 > pushed to the same branch. Nothing is merged: the site, `event-data`, `sage-docs` and `sage-tools-api`
 > (3.9.1 and 3.10.0) all wait on their `pampanga-interclub-2026` branches. The Hub's walls take `&day=`, so
-> each day's walls can be rehearsed before its date (§6.1). Phase 12 waits for each team's club (Q29; the
-> logo files are in) and Phase 13 for the merge. Written 2026-11-29 from the organiser's pubmats and the
+> each day's walls can be rehearsed before its date (§6.1). Phase 12 (club logos, §7.14) is built on the
+> same branch: a logo per team code, `display.teamLogos` in `events.json` (Q29). Phase 13 waits for the merge. Written 2026-11-29 from the organiser's pubmats and the
 > owner's answers in chat that day (§8). It holds the event, its three divisions, their formats and rules, the
 > workbook contract the site is built against (§4.1), the two workbooks as checked on 30 Nov (§4.2,
 > §4.4), the labels (§4.3), what the engine does not do yet (§5), the screens (§6) and the build's
@@ -242,12 +242,13 @@ here is raised then, not worked around on the site.
 **The three tabs the sync reads**, with the columns of every past team workbook. Nothing is added
 to `CSV` or `Teams` (an extra column the site doesn't use, such as Millennium's `lineupShown`, is
 ignored); `STANDINGSCSV` gains two columns: `division`, which Day 2 needs and Day 1 may leave out
-(every Day 1 team is Choice), and `club`.
+(every Day 1 team is Choice), and `club`, which the site does not read (the logos are keyed by team
+code, §5.7) and either workbook may leave empty.
 
 | Tab | Columns |
 | --- | --- |
 | `CSV` | `matchNumber`, `matchUp`, `court`, `Schedule`, `CourtAssignment`, `teamCode1`, `team1Player1`, `team1Player2`, `team1Score`, `teamCode2`, `team2Player1`, `team2Player2`, `team2Score` |
-| `STANDINGSCSV` | `teamCode`, `teamName`, `totalPoints`, `totalOpponentPoints`, `quotient`, `bracket`, **`division`** (`Choice`, `Select` or `Prime`), **`club`** (the club's short code, the key of its logo; Q29) |
+| `STANDINGSCSV` | `teamCode`, `teamName`, `totalPoints`, `totalOpponentPoints`, `quotient`, `bracket`, **`division`** (`Choice`, `Select` or `Prime`), **`club`** (optional: the site does not read it; §5.7) |
 | `Teams` | A header row with `Team Code` and `Player` (`Level` and `Gender` optional), one row per player; published as `teamCode`, `player`, `level`, `gender` |
 
 The site computes every ranking here from the `CSV` rows. It reads `STANDINGSCSV` for each team's
@@ -366,7 +367,7 @@ to produce §4.1, so the two share one layout:
 - **`CSV`:** rows for match numbers 1–400; all 342 matches resolve, with their time and court.
 - **`STANDINGSCSV`:** the 58 teams, columns `teamCode`, `teamName`, `totalPoints`,
   `totalOpponentPoints`, `quotient`, `pointDiff`, `bracket` (`A` … `N`), `division` (`Choice`) and
-  `club` (empty until Q29).
+  `club` (empty; the site does not need it, §5.7).
 - **Round 2's placeholders** are `RR2-A` … `RR2-N` (`Standings` N102–N104, N108–N111, N114–N117,
   N120–N122, typed `A` … `N`), the semifinals' `SF-1` … `SF-4` (N134–N137, typed `1` … `4`), Bronze's
   `Br-1`, `Br-2` (N182–N183) and Gold's `Fi-1`, `Fi-2` (N186–N187).
@@ -377,8 +378,7 @@ Left to do in the workbook, all the operators':
    and playoff slot typed with that run's winners (`RR2-A1`, `SF-H1`, `Fi-A1` …). Before 5 December the
    scores are cleared and each slot is typed back to its placeholder (the letter or number above).
 2. The real team names, in `Variables!T`.
-3. The club codes, in `STANDINGSCSV`'s `club` (Q29).
-4. Live sync set up (§7.2).
+3. Live sync set up (§7.2).
 
 Left as they are, since nothing reads them: `Standings` still lists three matchups with an empty
 opponent in Round 2's three-team brackets 1 and 4 (`RR2-A v RR2-`); `SCHEDULE` never schedules them,
@@ -428,7 +428,7 @@ holds Select and Prime in §4.1's shape:
 - **`CSV`:** rows for match numbers 1–300; all 228 matches resolve, with their time and court.
 - **`STANDINGSCSV`:** the 29 teams, columns `teamCode`, `teamName`, `totalPoints`,
   `totalOpponentPoints`, `quotient`, `bracket` (`A` … `D` for Select, `Prime`), `division` (`Select`
-  or `Prime`), `club` (empty until Q29) and `pointDiff`.
+  or `Prime`), `club` (empty; not needed, §5.7) and `pointDiff`.
 
 Left to do in the workbook, all the organiser's or the operators':
 
@@ -438,8 +438,7 @@ Left to do in the workbook, all the organiser's or the operators':
 2. **Prime's tiebreaker match** (§3, §5.2) is not laid out yet: one matchup, `TB-P1_` v `TB-P2_`, in a
    slot and on a court the organiser chooses, so that the site can grey it out until it is needed.
 3. The real team names, in `Variables!T`.
-4. The club codes, in `STANDINGSCSV`'s `club` (Q29).
-5. Live sync set up (§7.2).
+4. Live sync set up (§7.2).
 
 Some headers outside `STANDINGSCSV` read `Acket`; nothing reads them.
 
@@ -514,11 +513,12 @@ change, built test-first as its own phase before the pages (template §1.2).
 6. **The partial round robin (Prime)** should need nothing: the workbook lists the drawn matchups.
    Its standings, where not every team meets every other, are checked on a fixture.
 7. **Club logos on a team event.** It is an inter-club event, and each team shows its club's
-   logo, as a dual meet's teams do (`clubLogos` in the Hub's settings, `club-bar.js`, the ticket
-   and the live table). Today that is dual-meet only, and keyed by the club in a dual meet's team
-   code; a team event's teams have only `display.teamColors` (`team-mark.js`). The engine needs a
-   team's club (§4.1's `club` column) and the team views to show its logo where the mark sits
-   (Q29).
+   logo. A dual meet's logos (`clubLogos` in the Hub's settings, `club-bar.js`, the ticket and the
+   live table) are keyed by the club in a dual meet's team code; a team event's teams had only
+   `display.teamColors` (`team-mark.js`). Built in Phase 12 (§7.14) as `display.teamLogos` in
+   `events.json`, a logo per **team code**, since the organiser's files come one per team, named by
+   code (Q29): a team's logo stands where its mark sits, so the workbooks' `club` column is not
+   needed.
 
 None of this waits for the workbooks: it is built against a fixture in §4.1's shape. There is no
 team workbook generator yet ([Team Tournament Master](../not-started/team-tournament-master-spec.md) is not
@@ -817,10 +817,10 @@ Not the implementer's: these are the operators' and the workbook builder's.
 
 - **Both workbooks** already follow §4.1 and resolve every match (§4.2, §4.4). What is left in them
   is listed at the end of §4.2 and §4.4: Day 2's rosters and Prime's tiebreaker match, the real team
-  names, the club codes, and Day 1's dry-run scores and slots cleared before 5 December. Phase 1's PDFs
+  names, and Day 1's dry-run scores and slots cleared before 5 December. Phase 1's PDFs
   print whatever the workbook holds, so they are printed once the names and rosters are in.
 - **The images:** the tournament title graphic and the Daily Rally logo (Q17), `qr.png` from the short
-  link (Q16), the club logos (Q29).
+  link (Q16). The club logos are in (Q29, Phase 12).
 - **Live sync**, once the branch is merged (the `events.json` entry is on it): share each workbook with the service account, then
   **SAGE → Set up live sync** with the day key and the facility name `Pampanga Pickleball Center`
   (`_templates/CLAUDE.md` §2, steps 8 and 13).
@@ -1078,9 +1078,29 @@ Schedule wall card's ◀ and ▶ from Auto and from a held slot, and at the firs
 ### 7.14 Phase 12: club logos
 
 **Goal.** Each team's club logo where a team's mark sits (§5.7), on the board, the walls, the Hub and
-Control Center, from `STANDINGSCSV`'s `club` and the logo files in the event folder mapped in the
-shells' settings (as a dual meet's `clubLogos`). Built once the files are in (Q29); without them
-nothing shows and nothing breaks.
+Control Center. Built once the files are in (Q29); without them nothing shows and nothing breaks.
+
+**Built** (30 Nov), differently from the first plan (the workbooks' `club` column and a map in the
+shells' settings, as a dual meet's `clubLogos`): the organiser's files came one per team, named by
+team code, so the map is per team code and lives in `events.json`, where Control Center reads it too.
+
+- **Files:** `events/pampanga-interclub-2026/assets/teams/<code>.png`, all 87 teams (Choice `A1` …
+  `N5`, Select `SA1` … `SD6`, Prime `PA` … `PG`), copied from the organiser's `CHOICE/`, `SELECT/`
+  and `PRIME/` folders, whose file names are the code and the team's name.
+- **`events.json`:** `display.teamLogos`, `{ "<team code>": "assets/teams/<code>.png" }`, each path
+  relative to the event's folder; `eventConfigFrom` puts the folder in front (`EventConfig.teamLogos`,
+  from the site's root) and drops anything not an image path on the site.
+- **The engine:** `teamMarkOf(teamColors, code, teamLogos)` gives a mark with `logo`, and
+  `teamMarkHTML` draws the logo in the mark's place, so every view that draws a mark shows it (the
+  Hub's views, Control Center, the board); `views/hub-wall.js` adds it to the live wall's cards, the
+  standings tables and the tree. A playoff side shows its team's logo once the team is typed in.
+- **Tests:** `_tests/unit/views/team-mark.test.mjs`, `data/data-modules.test.mjs`,
+  `views/teams.test.mjs`, `views/interclub-wall.test.mjs`.
+- **Checked** on the fixtures: the live wall at 1920×1080, the standings wall, the 49" schedule wall at
+  3840×1080, the Hub on a phone and Control Center (324 logos, none broken). On the 49" the logo
+  takes room from the team's name, which the cell already clips with "…" when it is long: on the
+  fixture's 20-letter names 26 of 96 clip (3 without logos). The players' names, the larger text, are
+  untouched.
 
 ### 7.15 Phase 13: the dry run
 
@@ -1138,11 +1158,10 @@ with the owner's go-ahead past the freeze.
 | — | Day 2's Select playoff slots: change the workbook or the spec? | The workbook, to §4.1's names (`QF-1A`, `SF-S1`, `Br-S1`, `Fi-S1`) |
 | — | Can Control Center move the schedule walls, so nobody scrolls them? | Yes. They follow the play (the slot in play, not the clock), and Mission Control's Schedule wall card moves both: ◀, ▶, Hold and Auto (§6.2, §6.5; Phases 2 and 11) |
 | — | Quotient or point differential? | Point differential, everywhere the event ranks or shows points (the note at the top; §5.4) |
+| Q29 | Club logos: each team's logo | One file per team, named by team code (the organiser's `CHOICE/`, `SELECT/` and `PRIME/` folders, 87 teams); keyed by team code in `display.teamLogos` (§5.7, §7.14), so no `club` column |
 
 ---
 
 ## 9. Open questions
 
-| # | Question | Why it matters |
-| --- | --- | --- |
-| Q29 | Club logos: the list of clubs, each team's club, and a logo file per club | §5.7, the `club` column (§4.1) |
+None.

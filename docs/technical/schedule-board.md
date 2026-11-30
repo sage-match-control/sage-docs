@@ -206,7 +206,7 @@ in and the board doesn't grow as lineups come in (`.cell.team` in
 `schedule-board.css`).
 The page sets `type: 'team'`, and the board reads the event's `display.pairs`
 from `events.json` for the pair chip (`MD`, `XD 1`), and its `display.teamColors`
-for each team's mark and the card's tint: a board row carries each side's group-stage team
+for each team's mark and the card's tint, and its `display.teamLogos` for a logo in the mark's place: a board row carries each side's group-stage team
 (`base1`/`base2`), the board looks up its mark with `teamMarkOf` (`views/team-mark.js`), and a
 card with a mark takes `.team-tint`, a gradient from the left team's colour to the right's; its left
 edge and chip keep the bracket's colour. The colour key is

@@ -37,6 +37,22 @@ has been replaced.
 
 ---
 
+## [2.122.0] — 2026-11-30
+
+### Added
+
+- [Event data config](technical/event-data-config.md): `display.teamLogos`, a team event's logo per team code, each
+  path in the event's own folder. [Site engine](technical/site-engine.md): `EventConfig.teamLogos`,
+  `teamMarkOf`'s logos, `.team-logo`, and the logos on the Hub's walls. [Tournament Hub](features/tournament-hub.md),
+  [Schedule board](features/schedule-board.md), [Schedule board (technical)](technical/schedule-board.md) and
+  [Register and build the site](usage/register-and-build-the-site.md): a team's logo in front of its name.
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): Phase 12 built,
+  a logo per team code rather than per club (§5.7, §7.14); Q29 answered, so no question is open, and the
+  workbooks' `club` column is no longer needed.
+
 ## [2.121.0] — 2026-11-30
 
 ### Changed

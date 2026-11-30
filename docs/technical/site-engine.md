@@ -141,6 +141,16 @@ cards, bracket tables, Live Matches rows, roster cards and Match Finder, and tin
 card's headline; the board does the same from `buildScheduleData`'s `base1`/`base2`. The styles
 are in `css/teams.css` and `css/schedule-board.css`.
 
+A team event's `display.teamLogos` reaches every page as `EventConfig.teamLogos`, each path
+from the site's root: `eventConfigFrom` puts the event's folder (`eventPagesPath`) in front of a
+relative path, so Control Center in `/tools/` loads the same file as the Hub, and keeps only an
+image path on the site (`{}` without the map). `teamMarkOf(teamColors, code, teamLogos)` adds
+`logo` to the mark, or gives `{ logo }` alone to a team with no colour, and `teamMarkHTML` then
+draws `<img class="team-logo">` in place of the shape; a logo adds nothing to `teamTintStyle`.
+So every place that draws a mark draws the logo, and `views/hub-wall.js` draws it too: on the live
+wall's face-off cards, every standings table and the playoff tree's seeds and boxes, once the team
+is known. `.team-logo` is in `css/teams.css`, `css/schedule-board.css` and `css/hub-wall.css`.
+
 `domain/prize-draw.js` is the prize draw's rules (entries, prizes, each spin's winners, the replay check), imported by `tools/prize-draw.html`.
 
 `domain/scoresheet-names.js` `withTeamNames(matchesCsv, standingsCsv)` adds `teamName1` and

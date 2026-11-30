@@ -60,7 +60,7 @@ default).
   (`Teams` for a team event, `STANDINGSCSV` otherwise).
 - A `"team"` event takes its team names from `STANDINGSCSV` and needs no
   `display` block, except `display.pairs` when its pair labels aren't the
-  defaults and `display.teamColors` when its teams have colours. `sage-tools-api`
+  defaults and `display.teamColors` when its teams have colours (`display.teamLogos` when they have logos). `sage-tools-api`
   never reads `display`.
 - `archived: true` hides the event from Control Center's picker, and
   `sage-tools-api` treats score entry as off for it: a score save, a scorer link
@@ -90,6 +90,20 @@ default).
   Invitational's colours are from the Okabe–Ito palette, which stays apart for
   most colour-blind readers, and the shape tells teams apart where colour
   can't. The Hub, the board and Control Center read it.
+- `display.teamLogos` (team events only, optional) gives each team a logo,
+  keyed by its group-stage team code: `"A1": "assets/teams/A1.png"`. A path is
+  relative to the event's own folder (`events/<key>/`, or
+  `events/archives/<key>/` once `pagesArchived` is set, so archiving needs no
+  edit), or starts with `/` for a file from the site's root. Only letters,
+  digits, `.`, `_`, `-` and `/`, ending `.png`, `.webp`, `.jpg`, `.jpeg` or
+  `.svg`, are used; any other value is dropped with a console warning on the
+  page. A team with a logo shows it where its mark would sit, before its name
+  wherever the name appears, the Hub's crowd walls included; a team in both maps
+  shows its logo, and its colour still tints its cards. A playoff side gets its
+  team's logo once the organiser has typed the team into its slot. The Pampanga
+  Inter-Club's 87 teams each have one, its club's logo, from the files in
+  `events/pampanga-interclub-2026/assets/teams/`, named by team code. The Hub,
+  the board and Control Center read it.
 - `display.seedLabels` (team events only, optional) is each playoff side's
   placeholder until the organiser types its team in: `"Br-1": "Rank 3"` reads
   "Rank 3 · TBD" (`sideLabel`). Non-empty strings only; a side the map lacks
