@@ -348,6 +348,13 @@ to produce §4.1, so the two share one layout:
   list in `Variables!S`); column O builds the side (`=B&N`, so `RR2-` and `A` give `RR2-A`, and typing
   `A3` there gives `RR2-A3`), and `SCHEDULE`'s playoff codes are formulas on column O, so typing a team
   in moves it into every match of that slot.
+- **Who plays each pair is typed** in the `MatchUps` tab: each matchup is two 10-row blocks, one per
+  team, its roster from `Teams` in columns F–I (a code `1` … `6`, or `1` … `4` in Prime, by each
+  player) and one row per pair slot in columns K–O. Column N, **Code**, is the roster code of the
+  player in that slot, and column O looks the name up in the block's own roster rows (with N blank it
+  reads the pair code, `A1_1`). `CSV`'s player columns read column O. Typed in roster order, the codes
+  give `Teams`' pairs (1–2 WD, 3–4 MD, 5–6 XD; in Prime 1–2 WD, 3–4 MD); a team fielding other pairs
+  in a matchup has its codes changed there.
 - **Team names** are `Variables!T`, beside each code in `Variables!S`; `STANDINGSCSV`'s `teamName`
   reads them.
 
@@ -367,13 +374,12 @@ to produce §4.1, so the two share one layout:
 - **Round 2's placeholders** are `RR2-A` … `RR2-N` (`Standings` N102–N104, N108–N111, N114–N117,
   N120–N122, typed `A` … `N`), the semifinals' `SF-1` … `SF-4` (N134–N137, typed `1` … `4`), Bronze's
   `Br-1`, `Br-2` (N182–N183) and Gold's `Fi-1`, `Fi-2` (N186–N187).
+- **`MatchUps`:** every matchup's codes typed `1` … `6` in roster order, so `CSV` names both sides'
+  players in every Round 1 match.
+- **No test data:** no score in `SCHEDULE`, no match in `Court Control`, and every Round 2 and playoff
+  slot at its placeholder.
 
-Left to do in the workbook, all the operators':
-
-1. **It holds a dry run's test data:** every match scored 11–1 to the first team, and every Round 2
-   and playoff slot typed with that run's winners (`RR2-A1`, `SF-H1`, `Fi-A1` …). Before 5 December the
-   scores are cleared and each slot is typed back to its placeholder (the letter or number above).
-2. Live sync set up (§7.2).
+Left to do in the workbook: live sync set up (§7.2), the operators'.
 
 Left as they are, since nothing reads them: `Standings` still lists three matchups with an empty
 opponent in Round 2's three-team brackets 1 and 4 (`RR2-A v RR2-`); `SCHEDULE` never schedules them,
@@ -424,15 +430,17 @@ holds Select and Prime in §4.1's shape:
 - **`STANDINGSCSV`:** the 29 teams, columns `teamCode`, `teamName`, `totalPoints`,
   `totalOpponentPoints`, `quotient`, `bracket` (`A` … `D` for Select, `Prime`), `division` (`Select`
   or `Prime`), `club` (empty; not needed, §5.7) and `pointDiff`.
+- **`MatchUps`:** every matchup's codes typed in roster order, `1` … `6` for Select and `1` … `4` on
+  Prime's WD and MD rows, so `CSV` names both sides' players in every round-robin and drawn match.
+  Prime's two XD decider rows per team are left blank: the decider's pair is chosen on the day, and
+  until the desk types its two codes `CSV` reads the pair code (`PA_TB`).
+- **No test data:** no score in `SCHEDULE` and no match in `Court Control`.
 
 Left to do in the workbook, all the organiser's or the operators':
 
-1. **The lineups.** `Teams` holds Day 2's rosters (Select's teams six players each, Prime's four)
-   and `Variables!T` the real team names, but `MatchUps` has no lineup typed for any matchup, so
-   `CSV`'s player columns read the pair codes (`SB1_1`) until each matchup's pairs are typed in.
-2. **Prime's tiebreaker match** (§3, §5.2) is not laid out yet: one matchup, `TB-P1_` v `TB-P2_`, in a
+1. **Prime's tiebreaker match** (§3, §5.2) is not laid out yet: one matchup, `TB-P1_` v `TB-P2_`, in a
    slot and on a court the organiser chooses, so that the site can grey it out until it is needed.
-3. Live sync set up (§7.2).
+2. Live sync set up (§7.2).
 
 Some headers outside `STANDINGSCSV` read `Acket`; nothing reads them.
 
@@ -810,9 +818,9 @@ waits only for the logo files.
 Not the implementer's: these are the operators' and the workbook builder's.
 
 - **Both workbooks** already follow §4.1 and resolve every match (§4.2, §4.4). What is left in them
-  is listed at the end of §4.2 and §4.4: Day 2's lineups and Prime's tiebreaker match, and Day 1's
-  dry-run scores and slots cleared before 5 December. The team names and rosters are in. Phase 1's PDFs
-  print whatever the workbook holds, so they are printed once Day 1's test data is cleared.
+  is listed at the end of §4.2 and §4.4: Prime's tiebreaker match, and live sync in both. The team
+  names, rosters and lineup codes are in, and neither workbook holds test data, so Phase 1's PDFs
+  (which print whatever the workbook holds) can be printed.
 - **The images:** the tournament title graphic and the Daily Rally logo (Q17), `qr.png` from the short
   link (Q16). The club logos are in (Q29, Phase 12).
 - **Live sync** (the `events.json` entry is on `main`): share each workbook with the service account, then
@@ -1102,8 +1110,8 @@ Per day, on the real workbook (§4.2, §4.4) with live sync set up, with every s
 its own device: the dry-run checklist (`_templates/dry-run-checklist-template.md`, copied as the
 runbook says), plus a Round 2 seat typed in, a Prime decider at 1–1 and at 2–0, the standings TV switched by its
 override, and the schedule walls moved on by the play and by the Schedule wall card. Every score entered and every slot typed in a dry run is put back
-afterwards: the scores cleared and each slot typed back to its placeholder (§4.2, §4.4). The Day 1
-workbook already holds an earlier run's data (§4.2, item 1).
+afterwards: the scores and `Court Control`'s matches cleared and each slot typed back to its
+placeholder (§4.2, §4.4).
 
 **The risk is the date:** twelve build phases in two days, four of them new engine work. Phases 1 and
 2 come first so the PDFs can be made early whatever happens to the rest. The whole spec is on one

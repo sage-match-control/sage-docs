@@ -37,6 +37,16 @@ has been replaced.
 
 ---
 
+## [2.123.3] — 2026-11-30
+
+### Changed
+
+- [Pampanga Inter-Club Year-End 2026](specs/in-progress/pampanga-interclub-year-end-2026-spec.md): the workbooks'
+  state brought up to date. §4.2 says how `MatchUps` picks each pair's players (column N's roster codes, column O's
+  names); both workbooks have every matchup's codes typed in roster order (Prime's XD decider rows left for the
+  desk) and hold no test data: no scores, no `Court Control` matches, Day 1's slots back at their placeholders.
+  What is left in them is Prime's tiebreaker match and live sync (§4.2, §4.4, §7.2, §7.15).
+
 ## [2.123.2] — 2026-11-30
 
 ### Fixed
