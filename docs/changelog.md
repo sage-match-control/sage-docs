@@ -37,6 +37,14 @@ has been replaced.
 
 ---
 
+## [2.126.0] — 2026-12-01
+
+### Added
+
+- [Printables](usage/printables.md#the-hub-boards-qr-panel): an event can have its own hub board, in its colours,
+  with its title graphic, its organiser's logo, its own Hub screenshots (invented names only) and its own wording;
+  the Pampanga Inter-Club's is the first ([technical](technical/adding-a-new-event.md)).
+
 ## [2.125.0] — 2026-12-01
 
 ### Changed

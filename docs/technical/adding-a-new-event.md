@@ -146,7 +146,14 @@ the day key against it, so the registration comes first.
     the board's slot), `board.pdf` (the whole board) and PNGs to the
     git-ignored `_templates/hub-pubmat/out/<event-key>/`, plus
     `out/base/board-blank.pdf`, the board with an empty slot. The folder's
-    `README.md` covers re-taking the screenshots. Usage step:
+    `README.md` covers re-taking the screenshots.
+
+    An event with its own board has a folder `_templates/hub-pubmat/events/<event-key>/`
+    whose `board.json` names a stylesheet, its own screenshots, a title graphic, a
+    logo and new wording (`data-copy` keys in `board.html`); `render.mjs` uses it for
+    that event only. The screenshots show invented names: the Pampanga Inter-Club's
+    `capture.mjs` there loads the Hub from `_fixtures/` with every player and team
+    renamed and no club logos. Usage step:
     [6. Print](../usage/printables.md#the-hub-boards-qr-panel).
 
 ## Required spreadsheet columns

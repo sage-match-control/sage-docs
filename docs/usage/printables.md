@@ -61,6 +61,12 @@ panel changes.
 - **The whole board**, with the panel in place, is there too, for when you'd rather
   reprint than re-sticker, or the board is lost.
 
+**An event can have its own board**, in its own colours, with its title graphic, its
+organiser's logo, screenshots of its own Hub and wording to suit it: the Pampanga
+Inter-Club's is cream and orange and speaks of teams and matchups. Ask the developer
+for it when the event is built. Its screenshots show invented names, never a real
+player or club. Such a board is printed whole (`board.pdf`), not as a sticker.
+
 **Scan the printed panel with a phone and check that it opens this event's page**
 before mounting it. If a line on the panel is wrong, ask the developer to fix it on the
 event page and make the panel again.
