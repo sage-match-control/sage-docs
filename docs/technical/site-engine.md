@@ -184,8 +184,9 @@ three or more, the overall quotient (two still level going to the two-team
 rules), all computed from the matches. A tie left after that keeps the sheet's
 order; once every group match between the bracket's teams is played, the ranked
 array carries `ties`, `[{ codes, playoff: 'game' | 'round-robin' }]`, and the
-bracket table gives those teams the higher rank and a `.tie-pill` (*Tied ·
-playoff game* for two teams, *Tied · playoff* for three or more); `teamGameRecords(matches)` gives each side's wins, losses and points
+bracket table gives those teams the higher rank and marks their rows Tied (*Tied · a playoff
+game decides it* for two teams, *Tied · a playoff decides it* for three or more; see the row flags
+below); `teamGameRecords(matches)` gives each side's wins, losses and points
 for and against, and the bracket table shows W, L, PF, PA and Quotient
 (`fmtQ(pf / pa)`, "—" before a point is conceded). Each matchup card adds a `.tm-stats`
 line under each side, its PF, PA and quotient in that matchup. Without it every
@@ -269,9 +270,21 @@ tables.
 
 `views/teams.js`'s `groupTableHTML` draws an inter-club event's bracket as **# · Team · MU · M · PF
 · PA** and the measure (`MU` and `M` as won–lost), a team still level on every rule sharing the
-higher rank with a `.tie-pill` **Tied**, and `teamStandingsHTML` adds one `.gt-key` line above
+higher rank and its row marked Tied (*Tied · the organiser's tiebreaker match decides it*), and
+`teamStandingsHTML` adds one `.gt-key` line above
 the tables naming the short labels of the tables shown (`teamStandingsTabsHTML` on a division's tab names that
-division's: Prime's has **Pts** and no **M**, Select's no **Pts**). `pointMeasure: "differential"` also changes the other two
+division's: Prime's has **Pts** and no **M**, Select's no **Pts**).
+
+Every team bracket table (`groupTableHTML`'s three kinds) builds its Team cell with `teamCellHTML`: a `.gt-team`
+flex box holding the mark, a `.gt-name` (its `title` the full name) and the `.chip`. `css/teams.css` makes the box
+two lines of the name tall (`min-height:2.6em` at the cell's 1.3 line height) and clamps `.gt-name` to two lines
+(`-webkit-line-clamp`), so every row is the same height; at 520 px and below the number columns lose most of their
+padding and the box and clamp go to three lines. A row's flags, `{ kind: 'adv' | 'tied', text }` (Advances; Tied
+with the text its rule gives), are classes on the `<tr>` (`gt-row--adv`, `gt-row--tied`), drawn as an inset bar on
+the rank cell (`--green-dark` for Advances, `#B07A00` for Tied; Advances is written later, so it wins when a row
+has both), with their text in a visually hidden `.gt-flag` in the Team cell for screen readers. Under the table
+`rowKeyHTML` adds a `.gt-legend` of `.gt-legend-item--adv` / `--tied` entries, each distinct flag once, Advances
+first; a table with no flags has none. `.adv-pill` and `.tie-pill` stay in the stylesheet but no table draws them. `pointMeasure: "differential"` also changes the other two
 tables: their **Quotient** column reads **PD** on a public page, and `teamRankBracket`'s
 `{ measure }` option ranks the points rule's second step, and the `"games"` rule's quotient steps,
 by PF − PA. `createTeams`'s `bothMeasures` option (Control Center passes it) shows PD and the
@@ -291,7 +304,7 @@ side, in letter order: `teamCode` the side, `slot` its placeholder, `team` the t
 it (`slotSide`, found by the `matchUp` that names the slot). `[]` without `round2` or Round 2 matchups.
 Round 1's tables count group-stage matchups only, so Round 2 never touches them. `teamStandingsHTML` then
 titles the first section **Round 1**, adds a **Round 2** section of inter-club tables (an untyped seat reads
-its `seedLabels` placeholder, *Winner of B · TBD*; the team now in the semifinal slot reads **Advances**),
+its `seedLabels` placeholder, *Winner of B · TBD*; the team now in the semifinal slot is flagged **Advances**),
 and lists Round 2's matchups under **Round 2 · Bracket n** (toggle key `R2-<n>`). A matchup card and a Live
 Matches row name the stage **Round 2 · Bracket n** (`matchupStageText`).
 
@@ -401,8 +414,8 @@ cards, the court a `.hw-court-no` tile with a `<small>Court</small>` label), `wa
 `wallHeadHTML`. A wall table's columns are a `<colgroup>` (`c-rk`, `c-tm`, `c-wl`, `c-pt`, `c-ms`, `c-pl`) so
 their widths are in the table's own type, not a header cell's smaller one; a team's name is a `.tm-in` block on one
 line; a tree box's columns are a `<colgroup>` too (`c-nm`, `c-g`, `c-won`). Round 1's grid and a Day 2 half's
-brackets are `.hw-grid-auto` (`--hw-cols`, 4 until fitted), and under a view's tables `.hw-key` says what each
-column counts. The Gold and Bronze boxes (`.hw-gold`, `.hw-bronze`) take `--wall-gold` and `--wall-bronze`
+brackets are `.hw-grid-auto` (`--hw-cols`, 4 until fitted), and at the top of a view, under its title (the
+head's, or a Day 2 half's `.hw-half-title`) and above its tables, `.hw-key` says what each column counts. The Gold and Bronze boxes (`.hw-gold`, `.hw-bronze`) take `--wall-gold` and `--wall-bronze`
 (optional, with fallbacks).
 `mountWall` redraws through `views/morph.js`, and for the standings wall only when the body's markup changed (a
 change to the head's *updated* time alone patches the head); after a redraw, on resize and when fonts finish loading

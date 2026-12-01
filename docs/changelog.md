@@ -37,6 +37,17 @@ has been replaced.
 
 ---
 
+## [2.131.0] — 2026-12-01
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): every row of a team event's Standings table is the same height: a
+  name stops at two lines (three on a phone) with … past them, and Advances and Tied are a bar down the row's left
+  edge with a key under the table, not a pill on a line of its own; the same in
+  [Control Center](features/control-center.md) ([technical](technical/site-engine.md)).
+- [Tournament Hub](features/tournament-hub.md): the standings wall's key to its columns sits at the top, under the
+  title, above the tables ([technical](technical/site-engine.md)).
+
 ## [2.130.0] — 2026-12-01
 
 ### Changed

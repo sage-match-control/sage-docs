@@ -535,9 +535,12 @@ operators entered in the workbook marked **Advances**), the playoff matchups
 matchup is won on total points across its four matches, or, for an event whose
 `teamScoring` is `"games"`, on matches won and then total points, with the table
 showing W, L, PF, PA and Quotient, ranked by the event's tiebreakers (a tie only a
-playoff can settle reads **Tied**), and each matchup card each side's PF, PA and
+playoff can settle is marked **Tied**), and each matchup card each side's PF, PA and
 quotient — see
-[Tournament Hub § Team events](tournament-hub.md#team-events). At an event that shows point
+[Tournament Hub § Team events](tournament-hub.md#team-events). As there, every row of a
+table is the same height (a name stops at two lines, **…** past them; the team's code beside
+it tells two cut names apart), and Advances and Tied are a bar down the row's left edge with a
+key under the table. At an event that shows point
 differential (the Pampanga Inter-Club), each Bracket table shows both **PD** and the quotient
 (**Q**), so the operator can answer either question; the public page shows PD alone. On a phone the
 last column reads **PD · Q**: the point differential, with the quotient in small grey type under it, so the

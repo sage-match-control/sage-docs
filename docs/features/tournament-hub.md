@@ -321,12 +321,13 @@ is ranked by matches won. Two teams level on wins are separated by head-to-head
 wins, then the head-to-head quotient (points for ÷ points against in their
 matchup); three or more by their quotient, with two still level going to the
 two-team rules. Teams level after that stay in the workbook's order, and once the
-round robin is over they share the higher rank and read **Tied · playoff game**
-(two teams) or **Tied · playoff** (three or more): the organiser's
+round robin is over they share the higher rank and are marked **Tied**, the key under
+the table reading *Tied · a playoff game decides it* (two teams) or *Tied · a playoff
+decides it* (three or more): the organiser's
 playoff settles it, and the qualifiers typed into the workbook's playoff slots
 show who goes on. An event can skip the head-to-head quotient, as Ladies' Dink does:
-two teams that split their matchup 1–1 then read **Tied · playoff game** at once.
-When the playoff is entered as a tiebreaker row, its result settles the tie and the pill
+two teams that split their matchup 1–1 are then marked **Tied** at once.
+When the playoff is entered as a tiebreaker row, its result settles the tie and the mark
 clears; its points and wins don't appear in the table.
 
 **Inter-club events.** An event ranked by the inter-club rules (the Pampanga Inter-Club)
@@ -336,15 +337,15 @@ differential, PF − PA), with a line above the tables naming each short label. 
 ranked by matchups won. Two teams level go by their head-to-head matchup; three or more by
 matches won across the whole bracket, then point differential, with two left level going to
 their head-to-head matchup. Three still level once the bracket is played share the higher
-rank and read **Tied**: the organiser's tiebreaker match settles it, and the team typed into
-the next round shows who went through.
+rank and are marked **Tied** (*Tied · the organiser's tiebreaker match decides it*): that match
+settles it, and the team typed into the next round shows who went through.
 
 **A second round robin.** When an event's bracket winners go on to a second round robin
 (the Pampanga Inter-Club's Choice Round 2), Standings keeps the two rounds apart: a
 **Round 1** section of its brackets, then a **Round 2** section of its own tables, **Bracket 1**
 to **Bracket 4**, counted from Round 2's matchups only. A seat whose team isn't typed into the
 workbook yet reads its placeholder, *Winner of A · TBD*; the team that has gone on to its
-semifinal reads **Advances**. Round 2's matchups are listed under **Round 2 · Bracket 1** and so
+semifinal is marked **Advances**. Round 2's matchups are listed under **Round 2 · Bracket 1** and so
 on, and its matchup cards and Live Matches rows say **Round 2 · Bracket 1**.
 
 **Prime.** The Pampanga Inter-Club's Prime division plays two matches a matchup, WD and MD,
@@ -356,7 +357,7 @@ never the decider. It is ranked by matchups won. Two teams level go by their hea
 matchup if they met, otherwise by match points and then point differential; three or more by
 the matchups they won against each other (only when every one met every other), then match
 points, then point differential, with two left level going to the two-team rules. Teams still
-level once the round is played read **Tied**: two play the tiebreaker match, and the organiser
+level once the round is played are marked **Tied**: two play the tiebreaker match, and the organiser
 decides for three or more.
 
 **Tiebreaker matches.** A match between teams level in a bracket is a matchup of its own,
@@ -459,8 +460,16 @@ matchup per row.
 
 Once the day is live each bracket's title carries the same status pill, **In progress · 3/6**
 or **Final**, counting the bracket's matchups (a matchup is played once it reads *Final* or a
-tie). A team table has no tie pills: its ranking and its own **Tied · playoff** pill are as
+tie). A team table has no tie pills: its ranking and its own **Tied** mark are as
 above.
+
+Every row of a team table is the same height, however long the team's name. The name takes
+at most two lines (three on a phone, where the number columns are narrower), ending in **…**
+past them, and a name that fits on one line sits in the middle of the same space; the full name
+shows when the pointer rests on it. **Advances** and **Tied** don't add a line to the row: a
+bar runs down the row's left edge, in the event's accent colour for Advances and in amber for
+Tied, and a key under the table says what each bar means. A team that both advanced and was
+tied shows the Advances bar.
 
 Once the Final is played, **Standings** open with the event's **Podium**: the Final's winner, its loser and the
 Bronze matchup's winner, by team name, and under the winner the Final's score, from the winner's side: points
@@ -551,7 +560,7 @@ the card.
 Every table shows Matchups and Matches (won–lost; Prime's Match points, and Played, *3 of 4*),
 PF, PA and PD, with each bracket's leaders marked: the winner on Day 1, Select's top 2, Prime's
 top 4. Each number has its own column, a rule sets PF, PA and PD apart from the won–lost columns, PD is bold on a light
-band, and a key above the tables says what each column of the division shown counts (Prime's names Pts in place of M,
+band, and a key at the top, under the title and above the tables, says what each column of the division shown counts (Prime's names Pts in place of M,
 and says its PF, PA and PD count MD and WD only). The type is as large as fits the screen with nothing cut off: every team name on one
 line in a table (at most two in the tree), every number inside its column, and nothing below the bottom of the
 screen; it is fitted again whenever the standings change and when the window is resized. In the tree each semifinal and medal box is a small table, a row per team and a
