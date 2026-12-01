@@ -74,7 +74,8 @@ screen:
   the tabs sit in a row on the right of the slim bar, the open tab in the event's accent
   colour; below 1100 px the sync line is left out, and a title too long for what is left is
   cut short. The QR panel moves down under the bar, and the search box scrolls away with the
-  page. While a day is loading, the banner shows whatever the choice.
+  page. While a day is loading, the banner shows whatever the choice. An event's page can leave
+  the QR panel out (the Pampanga Inter-Club's does), and its title then takes the full width.
 
 **Which day opens.** At an event with more than one day the Hub opens on a day straight
 away: the one this browser picked last time, else today's, else the nearest one (before the

@@ -37,6 +37,13 @@ has been replaced.
 
 ---
 
+## [2.132.0] — 2026-12-01
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): the Pampanga Inter-Club's Hub shows no QR panel, and its title
+  graphic takes the full width; the hub board's render still reads the QR from the page.
+
 ## [2.131.0] — 2026-12-01
 
 ### Changed
