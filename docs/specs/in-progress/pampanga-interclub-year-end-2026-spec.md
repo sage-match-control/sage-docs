@@ -10,7 +10,8 @@
 > (`?wall=live`, `?wall=standings`, `&day=` to rehearse a day before its date), the desk and scorer
 > pages, Control Center for the desk, the wall overrides and a logo per team code. The Hub's title is
 > the title graphic (`assets/title.webp`, cropped from the pubmat until the organiser sends the file)
-> and its logo tile and footer carry the Daily Rally badge (`assets/daily-rally.webp`); `qr.png` is not
+> and its logo tile, bar and walls carry the Daily Rally badge (`assets/daily-rally.webp`, **Organized by:** in
+> the bar and on the walls); the footer carries Dr. Daily's alone; `qr.png` is not
 > in yet, so the QR panel's image is missing until it is. **Left:** `qr.png`, the workbook items at the end of §4.2
 > and §4.4, live sync (§7.2) and Phase 13, the dry run (§7.15). Written 2026-11-29 from the organiser's pubmats and the
 > owner's answers in chat that day (§8). It holds the event, its three divisions, their formats and rules, the

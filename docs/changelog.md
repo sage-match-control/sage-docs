@@ -37,6 +37,18 @@ has been replaced.
 
 ---
 
+## [2.134.0] — 2026-12-01
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): an event can name its organiser in the bar beside its title graphic,
+  **Organized by:** and its logo (above the date and venue on a phone, after them on a computer, left out where a
+  computer's bar has no room), and on the crowd walls' headers before the day; the bar and headers keep their
+  height. The Inter-Club names Daily Rally, and its footer now carries Dr. Daily's badge alone
+  ([technical](technical/site-engine.md)).
+- [Schedule board](features/schedule-board.md): the Inter-Club's crowd wall shows the same at the end of its
+  header's first row, from 1280 px wide ([technical](technical/schedule-board.md)).
+
 ## [2.133.0] — 2026-12-01
 
 ### Changed

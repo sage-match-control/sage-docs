@@ -184,6 +184,16 @@ the logo 34px, both kept when the header is folded; the `h1` is visually hidden
 text, filters and buttons are in `--ink`, the live dot in `--green`. The
 Pampanga Inter-Club's `schedule.html` is the one shell that does.
 
+A shell can name the event's organiser with a `<div class="bezel-org" hidden>`
+after `.courtfilter`: a `<span>` label ("Organized by:") and an `<img>` (the
+logo, `width`/`height` 34). The markup is hidden; `schedule-board.css` shows it
+(`display:flex`, `margin-left:auto`, a rule on its left, the logo 34px) only
+under `.board-wall` from 1280px up, at the end of the first row, where the
+crowd wall's header (no day picker, no PDF button) has room for it without a
+row more. On the board itself and on narrower screens it stays hidden, so it
+never makes the header taller. A cached older stylesheet leaves it hidden too.
+The Inter-Club's shell carries Daily Rally's.
+
 On the crowd wall (`?wall=1`) the bar's line (`#sub`) is the wall's name and
 its courts, as the Hub's walls head theirs: `<b class="wall-title">Schedule</b>`
 then `<span class="wall-scope">` with "All courts", "Court 3" or "Courts 1–12"

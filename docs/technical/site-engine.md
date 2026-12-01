@@ -411,13 +411,17 @@ its columns (pair order, the decider last; Prime MD before WD) and two sides wit
 ranks a wall table as the Hub's tables rank. `views/hub-wall.js` draws them: `wallLiveHTML` (`.hw-court` face-off
 cards, the court a `.hw-court-no` tile with a `<small>Court</small>` label), `wallStandingsHTML` (`.hw-table` tables,
 `.hw-halves`, the `.hw-tree` of `.hw-tcol` columns whose items go in `.hw-tpair` pairs joined by CSS lines) and
-`wallHeadHTML(model, title, note, { logo, art, stage })`, the strip across the top. `mountWall` passes the banner's
+`wallHeadHTML(model, title, note, { logo, art, stage, organiser })`, the strip across the top. `mountWall` passes the banner's
 `h1.title-art img` as `art` and the colour `/assets/logo-landscape.png` as `logo` (the white one without a graphic):
 the head is then `.hw-head-art`, the page's paper (`--hub-bar-art-bg`, else `--paper`) with a `--green` rule under
 it, the SAGE logo (`.hw-logo`, 2.3em) and the graphic (`.hw-art`, 4em) in place of the event's name, as the Hub's
 bar on a computer and the schedule wall's bar. Then the wall's name (`.hw-title`) and, for the standings wall, its
 `stage` (`.hw-stage`): `wallStandingsHTML` returns `{ title: 'Standings', stage, html }`, the stage "Round 1",
-"Round 2" or "Playoffs", or on a day of divisions each half's ("Select Groups · Prime Eliminations"). A wall table's columns are a `<colgroup>` (`c-rk`, `c-tm`, `c-wl`, `c-pt`, `c-ms`, `c-pl`) so
+"Round 2" or "Playoffs", or on a day of divisions each half's ("Select Groups · Prime Eliminations"). `mountWall`
+also passes the banner's `img[data-organiser]` as `organiser` (`{ src, label, alt }`, the label the attribute's value),
+and the head then carries a `.hw-org` (hidden in the markup) before `.hw-note`: a `.hw-org-label` and an
+`img.hw-org-logo`; `hub-wall.css` shows it on the right (`margin-left:auto`, a rule after it, the logo 4em of its
+0.8em type), inside the head's height. A wall table's columns are a `<colgroup>` (`c-rk`, `c-tm`, `c-wl`, `c-pt`, `c-ms`, `c-pl`) so
 their widths are in the table's own type, not a header cell's smaller one; a team's name is a `.tm-in` block on one
 line; a tree box's columns are a `<colgroup>` too (`c-nm`, `c-g`, `c-won`). Round 1's grid and a Day 2 half's
 brackets are `.hw-grid-auto` (`--hw-cols`, 4 until fitted), and at the top of a view, under its title (the
@@ -613,6 +617,15 @@ pickers and sync line; the bar reads them and clicks them, it never holds its ow
   and the two lines right-aligned in `--ink`; on a computer the slim row is 75 px of that paper with the rule
   under it, the graphic 62 px, the lines on the left, and the day picker, tabs (the open one `--navy`) and chevron
   drawn dark.
+- **The organiser.** Beside a title graphic, an image in the banner marked `data-organiser` (its value the label,
+  "Organized by:"; `readOrganiser(heroEl)` → `{ src, label, alt }`) joins the small line: the meta takes
+  `hub-bar-art-meta-org`, and `artMetaHTML(meta, organiser)` starts with `organiserHTML(organiser)`, a
+  `span.hub-bar-org` (hidden in the markup) holding a `.hub-bar-org-label` and an `img.hub-bar-org-logo`, then wraps
+  the date and venue in `.hub-bar-art-place`. On a phone the CSS shows it right-aligned above the two lines, the logo
+  30 px, inside the strip's height. On a computer the meta is a wrapping flex row 40 px high with a zero basis and a
+  `min-content` minimum: it asks the bar for only the date and venue's width, so the bar never wraps for the logo;
+  the organiser follows them behind a rule, the logo 40 px, and where it does not fit it wraps onto a second line the
+  meta's `overflow:hidden` cuts off. The Pampanga Inter-Club's banner marks its Daily Rally badge.
 - **Markup.** Made once and appended to `document.body`: `.hub-bar` (hidden), `.hub-menu-scrim` and
   `nav.hub-menu#hubMenu` (`aria-label` from `menuLabel`, default *Tournament Hub*). The bar carries a logo
   (`.hub-bar-logo`: `logoSrc`, else the first `.hero-logos` image's `src`; left out when there is none), two

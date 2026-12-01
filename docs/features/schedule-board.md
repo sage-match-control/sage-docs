@@ -93,7 +93,10 @@ At the Inter-Club the header looks like the Hub's bar on a computer, as the
 Hub's own walls do: the S.A.G.E. logo, then the event's title graphic, on the
 cream with an orange rule under it, then **Schedule** and the courts the screen
 shows (**All courts**, **Courts 1–12**). Folding keeps the logo and the graphic
-at their size. Its 49" 32:9 screen shows courts 1–12 and the 29" 21:9 beside it
+at their size. On the wall, at the right end of the header's first row,
+**Organized by:** and Daily Rally's logo, as on the Hub's bar and walls; it
+shows on a screen 1280 px wide or more (a TV at up to 150% scaling), where the
+row has room for it, and never on the board itself. Its 49" 32:9 screen shows courts 1–12 and the 29" 21:9 beside it
 13–18, both at 100% scaling: every matchup's courts stay on one screen, and the
 type is the same size on both.
 

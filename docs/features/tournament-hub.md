@@ -50,8 +50,11 @@ tagline, date and venue, title, tabs and sync line), pinned to the top of the sc
 switching tab never means scrolling back up. On its left are the event's logo, its date and
 venue, and its title. An event whose banner title is a graphic (the Pampanga Inter-Club's) shows that graphic in the
 bar instead of the logo and the title, on a strip of the page's cream with an orange rule under it and the date over
-the venue beside it; on a computer the whole slim bar is that strip, its tabs drawn dark. What it does depends on the
-screen:
+the venue beside it; on a computer the whole slim bar is that strip, its tabs drawn dark. Such an event can name its
+organiser there too: **Organized by:** and the organiser's logo (the Inter-Club's Daily Rally badge), above the date
+and venue on a phone and after them on a computer, inside the bar's height. Where a computer's bar has no room
+beside the date and venue (at 900 px, or where the sync line takes it), the logo is left out rather than the bar
+growing. What it does depends on the screen:
 
 - **On a phone** the banner never shows: the bar is the top of the page, always, in two
   rows. The first holds the logo, the date and venue (on two lines where they need them) and
@@ -534,7 +537,9 @@ on that day.
 Every wall's header looks like the Hub's bar on a computer, the same as the schedule wall's: the
 S.A.G.E. logo, then the event's title graphic, on the event's cream with an orange rule under it;
 then the wall's name, **Live matches** or **Standings** with the stage beside it (**Round 1**, or on
-Day 2 **Select Groups · Prime Eliminations**), and the day and last update on the right.
+Day 2 **Select Groups · Prime Eliminations**), and the day and last update on the right. An event
+that names its organiser in the bar shows **Organized by:** and the organiser's logo just before
+them, inside the header's height.
 
 **Live matches** (`?wall=live`) shows every court the day uses in two columns, courts 1–9 and
 10–18, always in court order. Each court is a face-off card: the court number on a dark tile with **Court** above
