@@ -37,6 +37,17 @@ has been replaced.
 
 ---
 
+## [2.133.0] — 2026-12-01
+
+### Changed
+
+- [Schedule board](features/schedule-board.md): at the Inter-Club the board's header looks like the Hub's bar on a
+  computer (the S.A.G.E. logo, the title graphic, the cream with an orange rule), kept full height when folded; the
+  crowd wall's header reads **Schedule** and the courts it shows; the 49"/29" court split (1–12, 13–18)
+  ([technical](technical/schedule-board.md)).
+- [Tournament Hub](features/tournament-hub.md): the crowd walls' headers the same way, and the standings wall's reads
+  **Standings** then its stage ([technical](technical/site-engine.md)).
+
 ## [2.132.0] — 2026-12-01
 
 ### Changed

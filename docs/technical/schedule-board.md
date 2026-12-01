@@ -173,6 +173,22 @@ cropped to the artwork. The `.bezel-logo` rules are in `schedule-board.css`.
 A shell that still carries the square `logo.png` and the `.eyebrow` line
 keeps working as it did.
 
+An event with a title graphic draws the header as the Hub's bar does on a
+computer: the shell's `.bezel` adds `bezel-art-on`, its logo is the colour
+`/assets/logo-landscape.png`, and an `<img class="bezel-art">` (the Hub
+banner's graphic, `assets/title.webp`) follows it. `schedule-board.css` then
+gives the bar the page's paper (`--hub-bar-art-bg`, else `--paper`) with a 3px
+`--green` rule under it, the graphic 62px tall (44px on a narrow screen) and
+the logo 34px, both kept when the header is folded; the `h1` is visually hidden
+(still read by screen readers and for the print sheets' title), and the bar's
+text, filters and buttons are in `--ink`, the live dot in `--green`. The
+Pampanga Inter-Club's `schedule.html` is the one shell that does.
+
+On the crowd wall (`?wall=1`) the bar's line (`#sub`) is the wall's name and
+its courts, as the Hub's walls head theirs: `<b class="wall-title">Schedule</b>`
+then `<span class="wall-scope">` with "All courts", "Court 3" or "Courts 1–12"
+(from the court filter, in both the folded and the open header).
+
 A collapsible header (chevron, state also carried in the URL as
 `?compact=1`, composable with `?courts=`, `?venue=` and `?staff=1`) hides operator
 chrome — the venue and court filters and the PDF button — while keeping the

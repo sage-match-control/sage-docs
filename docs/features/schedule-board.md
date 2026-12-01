@@ -89,6 +89,14 @@ and reads **Final**. Every screen opens the same link, and its header keeps the
 chevron then folds the header, filter and all, away (`?compact=1`), and the type
 grows into the room it leaves.
 
+At the Inter-Club the header looks like the Hub's bar on a computer, as the
+Hub's own walls do: the S.A.G.E. logo, then the event's title graphic, on the
+cream with an orange rule under it, then **Schedule** and the courts the screen
+shows (**All courts**, **Courts 1–12**). Folding keeps the logo and the graphic
+at their size. Its 49" 32:9 screen shows courts 1–12 and the 29" 21:9 beside it
+13–18, both at 100% scaling: every matchup's courts stay on one screen, and the
+type is the same size on both.
+
 ```
 schedule.html?day=pampanga-interclub-day1&wall=1
 ```

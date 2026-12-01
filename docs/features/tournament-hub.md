@@ -531,6 +531,11 @@ index.html?wall=standings
 or a backup link (`index.html?day=pampanga-interclub-day2&wall=live`). A wall opened with it stays
 on that day.
 
+Every wall's header looks like the Hub's bar on a computer, the same as the schedule wall's: the
+S.A.G.E. logo, then the event's title graphic, on the event's cream with an orange rule under it;
+then the wall's name, **Live matches** or **Standings** with the stage beside it (**Round 1**, or on
+Day 2 **Select Groups · Prime Eliminations**), and the day and last update on the right.
+
 **Live matches** (`?wall=live`) shows every court the day uses in two columns, courts 1–9 and
 10–18, always in court order. Each court is a face-off card: the court number on a dark tile with **Court** above
 it (orange while a match is on court, faded on an idle court), the pair (WD, MD,
