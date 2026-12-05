@@ -37,6 +37,16 @@ has been replaced.
 
 ---
 
+## [2.135.0] — 2026-12-05
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md): in an inter-club bracket still being played, two teams level on
+  matchups won that have not met yet are ordered by matches won across the bracket, then point differential, instead
+  of keeping their sheet order; once they have met, their head-to-head matchup decides as before, so a finished
+  bracket ranks the same ([technical](technical/site-engine.md)). The Pampanga Inter-Club
+  [spec](specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §2 and §5.4 say so.
+
 ## [2.134.0] — 2026-12-01
 
 ### Changed

@@ -338,9 +338,10 @@ clears; its points and wins don't appear in the table.
 decides a matchup on matches won, and its Bracket tables read **#**, **Team**, **MU**
 (matchups won–lost), **M** (matches won–lost), **PF**, **PA** and **PD** (point
 differential, PF − PA), with a line above the tables naming each short label. A bracket is
-ranked by matchups won. Two teams level go by their head-to-head matchup; three or more by
-matches won across the whole bracket, then point differential, with two left level going to
-their head-to-head matchup. Three still level once the bracket is played share the higher
+ranked by matchups won. Two teams level go by their head-to-head matchup, or, while the
+bracket is played and the two have not met yet, by matches won across the whole bracket and
+then point differential; three or more by matches won across the whole bracket, then point
+differential, with two left level going to the two-team rule. Three still level once the bracket is played share the higher
 rank and are marked **Tied** (*Tied · the organiser's tiebreaker match decides it*): that match
 settles it, and the team typed into the next round shows who went through.
 

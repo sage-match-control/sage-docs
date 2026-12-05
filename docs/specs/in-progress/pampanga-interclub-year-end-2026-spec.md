@@ -90,12 +90,14 @@ The two divisions share the same shape of team and matchup.
 - **Ranking in a round-robin bracket:**
   1. Most matchups won.
   2. Two teams level: their head-to-head matchup. It always has a winner: the two met once, and a
-     matchup of three matches is never level.
+     matchup of three matches is never level. While the bracket is still being played two level
+     teams may not have met yet: then their whole record in the bracket decides, matches won and
+     then point differential, and two still level keep their sheet order. By the bracket's end
+     every two teams have met, so this changes the order only while it is played.
   3. Three teams level: their whole record in the bracket, **all** its matches, not only those
      among the tied teams: matchups won, then matches won, then point differential. Matchups won
      cannot separate teams already level on it, so in effect it is matches won, then point
-     differential. When a step leaves two of them level, those two go to their head-to-head
-     matchup.
+     differential. When a step leaves two of them level, those two go to step 2.
   4. Three still level after point differential: a **tiebreaker match**, to **7**, win by 1. It
      is **not** laid out in the workbook in advance: the operators add it only when it is needed,
      so it is never greyed out, and once added it is a match left until it is played. The
@@ -488,8 +490,9 @@ change, built test-first as its own phase before the pages (template §1.2).
    `QF` slot or one starting `S` is Select, one starting `P` is Prime), and applies that
    division's rules.
 4. **The rankings.**
-   - Choice and Select: matchups won; head-to-head for two; for three, matches won then **point
-     differential**, both over the whole bracket, two left level going to head-to-head, and three
+   - Choice and Select: matchups won; head-to-head for two (two that have not met yet, mid-bracket:
+     matches won then point differential); for three, matches won then **point
+     differential**, both over the whole bracket, two left level going to the two-team rule, and three
      still level to a tiebreaker match. Today's `"games"` ranker ranks by matches won, and uses
      the overall **quotient** for three or more.
    - Prime: matchups won, **match points** (3/2/1/0), a point differential from **MD and WD

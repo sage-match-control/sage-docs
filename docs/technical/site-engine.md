@@ -261,8 +261,9 @@ column. `buildTeamData` puts it on each matchup as `division` and returns the da
 group-stage ones of one bracket). `teamBracketRecords(matchups)` gives each side its matchups won and
 lost, matches won and lost, PF, PA, match points (`matchPointsOf`: 3/2/1/0), matchups played and
 matchups listed, counting no unneeded decider. `rankInterClub(rows, matchups, { measure })` is
-Choice and Select's rule: matchups won; two level, their head-to-head matchup; three or more, matches
-won then the measure over the whole bracket, two left level going to head-to-head and three or more
+Choice and Select's rule: matchups won; two level, their head-to-head matchup if they have a final
+one (`allMet`), else matches won then the measure over the whole bracket; three or more, matches
+won then the measure over the whole bracket, two left level going to the two-team rule and three or more
 still level kept in sheet order. Once the bracket's matchups are all final the ranked array carries
 `ties`, `[{ codes, playoff: 'tiebreaker' }]`. `measureOf`, `measureText` (`+11`, `−7`, `0`, or
 three decimals; `—` before a point), `measureLabel` (`PD` / `Q`) and `measureName` serve the
