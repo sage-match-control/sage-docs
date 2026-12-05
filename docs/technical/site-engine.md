@@ -284,6 +284,34 @@ division's: Prime's has **Pts** and no **M**, Select's no **Pts**).
 all three kinds of `groupTableHTML` table then leave the `#` head and every `td.rk` empty: the same order, flags and
 `td.rk` bars (Advances, Tied), no numbers. Control Center leaves it unset and shows them.
 
+**Holding the order until a bracket is settled.** `domain/bracket-settled.js` says when a public page may rank a
+bracket. `bracketSettled(model, { round, bracket, division, matchups })` is true for a team bracket once every slot
+`bracketAdvance` finds for it has a team typed in (all of them: one of two is not enough), or, with none, once
+every matchup is settled (`matchupSettled`). With `round` null (a team day of neither shape) it waits instead for both
+sides of every matchup in the day's first playoff stage to have a base team. `groupRoundOf(model, rows)` gives a group
+bracket's round from `standingsStructure` (`'round1'`, `'groups'`, `'eliminations'`, or null), and
+`groupBracketSettled(model, key, rows, matchups)` puts the two together. `rrBracketSettled(model, rows, { shapeKey })` is
+the standard and dual-meet test. The seats a bracket feeds are the category's playoff rows the round robin fills
+(`from` empty when every row has a `match`, else the first stage in `STAGE_ORDER`; at a dual meet the club's own rows
+and the shared Bronze and Final). A seat is one bracket's when its label names it (`/\b(?:Bracket|Br)\s*X/` over
+the row's `seat`, else `playoffSeats[category][rest]`, else `playoffSeats[shapeKey][rest]`), and every bracket's
+otherwise. The bracket is settled once all of its seats are named (`!isEmptyStanding`), or, with none, once
+`tableProgress` counts every match played. The module imports only exports that already existed, so it shipped
+in the same push as the views that call it.
+
+`createTeams({ holdOrder: true })`, `createStandings({ holdOrder: true })` and `createFinder({ holdOrder: true })`
+are the Hub's (`apps/hub.js`). Control Center passes none of them, so its tables rank live. In `views/teams.js`
+`ranksNow(model, group, rows, hooks)` asks `groupBracketSettled` when `hooks.holdOrder` is set. A bracket it says no
+to is drawn from `rows` as given (the `STANDINGSCSV` order): no rank, no `ties`, so no Tied flag, and
+`interClubTableHTML`'s `settled` option does the same for a Round 2 table (`bracketSettled` with `round: 'round2'`).
+Advances still comes from `model.team.advancing`. `stageTablesHTML`'s `holdOrder` keeps a held bracket's
+`rrGroups` entry unranked and skips its `tieBreaks`, so it has no tie pills. The standings wall (`views/hub-wall.js`) always holds:
+`wallTableHTML`'s `settled`, false, draws the rows as given with no `tr.lead` and no `.hw-tied`. On the cards,
+`teamPath(model, base, { settled })` takes the test as a function (`team-summary.js` passes
+`where => bracketSettled(model, where)` given `holdOrder`): a standing it says no to has `rank: null`, `tied: false`,
+`ranked: false` and `progress: { played, total }`, and its Progression row reads *n of m matchups played*.
+`roundRobinStanding(team, model, { holdOrder })` gives a held pair `rank: null`. Both cards draw a null rank as **—**.
+
 Every team bracket table (`groupTableHTML`'s three kinds) builds its Team cell with `teamCellHTML`: a `.gt-team`
 flex box holding the mark, a `.gt-name` (its `title` the full name) and the `.chip`. `css/teams.css` makes the box
 two lines of the name tall (`min-height:2.6em` at the cell's 1.3 line height) and clamps `.gt-name` to two lines
@@ -361,7 +389,7 @@ the day is not live. `autoStandingsView` turns them into a `{ tab, choice }`, an
 saved, model)` keeps a saved choice while `autoSignature` (the stage it was saved at) still holds.
 `bracketAdvance(model, round, bracket, division)` finds the slots a bracket feeds from the day's `matchUp`s
 (§4.1's contract: `RR2-<letter>`, `SF-<n>`, `QF-<place><letter>`, a one-bracket division's first playoff stage),
-with each slot's `seedLabels` label and the team typed in. `teamPath(model, base)` is one team's day: its
+with each slot's `seedLabels` label and the team typed in. `teamPath(model, base, { settled })` is one team's day: its
 division, its latest group standing (rank, record, done, tied, where it goes), its Progression rows (each with
 the `tab` and `choice` it links to), its status and the matchup on court now or next.
 
@@ -436,7 +464,7 @@ bar on a computer and the schedule wall's bar. Then the wall's name (`.hw-title`
 also passes the banner's `img[data-organiser]` as `organiser` (`{ src, label, alt }`, the label the attribute's value),
 and the head then carries a `.hw-org` (hidden in the markup) before `.hw-note`: a `.hw-org-label` and an
 `img.hw-org-logo`; `hub-wall.css` shows it on the right (`margin-left:auto`, a rule after it, the logo 4em of its
-0.8em type), inside the head's height. A wall table is in rank order with no rank column (the leaders' rows are `tr.lead`, and PF's cells carry `.pf` for
+0.8em type), inside the head's height. A wall table has no rank column; it is in rank order once its bracket is settled (`settled`, above), the leaders' rows `tr.lead`, and in the workbook's order before, with neither (PF's cells carry `.pf` for
 the rule before it). Its columns are a `<colgroup>` (`c-tm`, `c-wl`, `c-pt`, `c-ms`, `c-pl`) so
 their widths are in the table's own type, not a header cell's smaller one; a team's name is a `.tm-in` block on one
 line; a tree box's columns are a `<colgroup>` too (`c-nm`, `c-g`, `c-won`). Round 1's grid and a Day 2 half's

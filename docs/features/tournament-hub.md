@@ -216,6 +216,16 @@ the website's ranking only: the scoring workbook picks who advances
 to the playoffs by wins and then quotient, so on a head-to-head tie the
 two can differ.
 
+**The order waits for the workbook.** On the Hub a round-robin table keeps the
+workbook's order while its bracket is played: W, L, PF, PA and Q change with every
+score, but the rows don't move and no tie pill shows. The table ranks once its
+bracket is settled, which means the workbook has a pair's names in every playoff seat the bracket
+feeds. A seat labelled for another bracket (*Bracket 2 · #1*) is not this one's, and a
+seat labelled for no bracket (*Best runner-up*) waits on every bracket of the category.
+A bracket that feeds no seat ranks once all its matches are played. Each bracket
+ranks on its own, and until it does Match Finder's pair card shows **—** in place of
+the pair's rank. Control Center ranks every table as the scores come in.
+
 **Where a table stands, and how a tie was broken.** Once the day is live, every
 round-robin table's heading carries a pill: **In progress · 6/10** while some of the
 table's round-robin meetings are unplayed (here six of ten are played), and **Final**
@@ -481,6 +491,18 @@ or **Final**, counting the bracket's matchups (a matchup is played once it reads
 tie). A team table has no tie pills: its ranking and its own **Tied** mark are as
 above.
 
+**The order waits for the workbook.** On the Hub and its standings wall a team table keeps
+the workbook's order while its bracket is played. Every record changes as the scores come in,
+but the rows don't move, no row is marked **Tied**, and the wall marks no leaders. The table
+ranks, with its **Tied** marks, once the bracket is settled: the organiser has typed a team into
+every next-round place the bracket feeds (the places its *The top 2 go to…* box lists). A bracket
+sending two teams waits for both. A bracket that feeds no place ranks once all its matchups are
+played, and at an event without those boxes the tables rank once every first-round playoff
+place has its team. Each bracket ranks on its own. **Advances** shows as soon as a team is
+typed in. Until then the team's summary card shows **—** in place of the rank, and its
+Progression row counts the matchups played (*4 of 6 matchups played*). Control Center ranks
+every table as the scores come in.
+
 Every row of a team table is the same height, however long the team's name. The name takes
 at most two lines (three on a phone, where the number columns are narrower), ending in **…**
 past them, and a name that fits on one line sits in the middle of the same space; the full name
@@ -582,8 +604,9 @@ it back to **Auto**; the wall moves within a second or two (see
 [Control Center § The desk's wall cards](control-center.md#the-desks-wall-cards)). A view fixed in the link wins over
 the card.
 
-Every table lists its teams in rank order, without rank numbers, and shows Matchups and Matches (won–lost; Select's Matches alone; Prime's Match points, and Played, *3 of 4*),
-PF, PA and PD, with each bracket's leaders marked: the winner on Day 1, Select's top 2, Prime's
+Every table lists its teams without rank numbers, in the workbook's order while its bracket is played and in rank
+order once the organiser has typed in who goes through (as the Hub's tables do), and shows Matchups and Matches (won–lost; Select's Matches alone; Prime's Match points, and Played, *3 of 4*),
+PF, PA and PD. Once ranked, each bracket's leaders are marked: the winner on Day 1, Select's top 2, Prime's
 top 4. Each number has its own column, a rule sets PF, PA and PD apart from the won–lost columns, PD is bold on a light
 band, and a key at the top, under the title and above the tables, says what each column of the division shown counts (Prime's names Pts in place of M,
 and says its PF, PA and PD count MD and WD only). The type is as large as fits the screen with nothing cut off: every team name on one

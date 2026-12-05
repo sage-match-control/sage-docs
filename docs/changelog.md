@@ -37,6 +37,15 @@ has been replaced.
 
 ---
 
+## [2.143.0] — 2026-12-05
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md) and the [engine page](technical/site-engine.md): the Hub's Standings,
+  its standings wall and Match Finder's pair and team cards keep a bracket in the workbook's order, with no rank,
+  no tie and no leaders, until the bracket is settled: the workbook has filled every next-round place it feeds, or,
+  with none, its matches are all played (`domain/bracket-settled.js`). Control Center still ranks live.
+
 ## [2.142.0] — 2026-12-05
 
 ### Added
