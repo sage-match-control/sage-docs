@@ -62,7 +62,12 @@ search box or a category (or team) chip, and flip their switch. It shows
 *Saving…* for a moment, then *In 8:14 AM*. Flipping it back asks first —
 **Mark … not present?**, with the time they checked in — and **Mark not present**
 clears the mark and its time; **Keep present** (or tapping outside) leaves it. A
-person who plays in two categories is one switch, shown in both places. When
+person who plays in two categories is one switch, shown in both places.
+
+When a whole team arrives together, press **Check in team (8)** on the team's card (on a
+pair's card it reads **Check in both**). It lists the names and asks first: **Check in 8**
+marks them all at once, **Cancel** leaves them. It shows on a card with two or more people
+not yet in, and counts only them, so anyone already in keeps their time. When
 everyone on a team is in, it shows **Ready**. Marks made on other devices appear
 within a second or two. If the page says *Live updates are off*, press **Refresh** to
 see them.
@@ -127,7 +132,8 @@ new desk link.*
 
 - **A switch flips back and a message says it was not saved.** Usually a
   dropped connection. Try again. If the message names the service account,
-  the venue's workbook is not shared with it.
+  the venue's workbook is not shared with it. *Google Sheets is busy* means too many
+  check-ins in one minute; wait a few seconds and try again. Nothing was lost.
 - **"No roster yet."** Press **Update roster**.
 - **"The ATTENDANCE tab's header row is not …"** Someone changed or replaced
   the tab's first row. Put it back, or delete the tab and press **Update

@@ -28,6 +28,12 @@ If it shows *Ask the operator for a new desk link*, the link has stopped. Ask th
 A person who plays in two categories is **one switch**, shown in both places. When
 everyone on a team is in, the team shows **Ready**.
 
+## Mark a whole team in
+
+When a team arrives together, tap **Check in team** on its card (**Check in both** on a pair).
+The page lists who it will mark; tap **Check in** to mark them all, or **Cancel**. Anyone already in
+keeps their time.
+
 ## If you flip the wrong person
 
 Flip the switch back. The page asks **Mark … not present?** first; tap **Mark not present**
@@ -42,6 +48,7 @@ Marks made on other phones appear within a second or two. If the page says *Live
 | Message | What to do |
 | --- | --- |
 | A switch flips back and says it was **not saved** | Usually a dropped connection. Try again. If it names an account, tell the operator: the workbook isn't shared. |
+| **Google Sheets is busy** | Too many check-ins in one minute. Wait a few seconds and try again; nothing was lost. |
 | **No roster yet.** | Tell the operator to press **Update roster**. |
 | **Ask the operator for a new desk link.** | Your link has stopped. Ask for a new one. |
 

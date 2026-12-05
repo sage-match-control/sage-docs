@@ -37,6 +37,21 @@ has been replaced.
 
 ---
 
+## [2.142.0] — 2026-12-05
+
+### Added
+
+- [Event attendance](features/event-attendance.md), the [desk handout](usage/desk-handout.md),
+  [Event attendance (technical)](technical/event-attendance.md) and [API](technical/api.md): **Check in team** (**Check in both**
+  on a pair) marks everyone on a card not yet in after a confirmation that lists them, through the new
+  `POST /v3/days/{day}/facilities/{facility}/attendance-marks` (API 3.11.0, one Sheets read and one write for all of them).
+
+### Changed
+
+- [Event attendance (technical)](technical/event-attendance.md): after a mark the page re-reads the list once its taps have
+  stopped for 2 s, not after every tap; the Sheets read quota per user is raised to 300 a minute. The desk handout
+  explains *Google Sheets is busy*.
+
 ## [2.141.0] — 2026-12-05
 
 ### Changed

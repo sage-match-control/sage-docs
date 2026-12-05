@@ -102,6 +102,12 @@ instance overwrote them, so the next sync adds the missing people.
 It is idempotent, so a repeat keeps the first `timeIn`. No lock: two people
 marking different people write different rows.
 
+`AttendanceService.markMany` marks up to 60 people of one facility at once (a whole team): mark's checks, then
+**one** read of `ATTENDANCE!A1:Z`, each person planned as `mark` plans them (`planMark`), **one** `updateValues`
+with every changed row's `E:F` and `markedBy` cell (the `markedBy` header once), and **one** nudge. A key given twice
+counts once; a key not on the roster is answered in `missing` and the rest still mark. It answers
+`{ day, facility, present, people, changed, missing }`, `people` in the order asked.
+
 ### markedBy
 
 A mark that changes something also writes who did it: `In · Ana (Gate A) · 14:32` or
@@ -134,10 +140,11 @@ Mounted at `/v3` (`src/attendance/routes.mjs`), which every page calls:
 | --- | --- |
 | `GET /v3/days/{day}/facilities/{facility}/people` | operator token, or a desk token |
 | `PUT /v3/days/{day}/facilities/{facility}/people/{personKey}/attendance`, body `{ present }` | operator token, or a desk token |
+| `POST /v3/days/{day}/facilities/{facility}/attendance-marks`, body `{ keys, present }` | operator token, or a desk token |
 | `POST /v3/days/{day}/attendance/desk-links` | operator token only |
 | `POST /v3/days/{day}/attendance/reconciliations`, optional body `{ facility }` | operator token only |
 
-The three writes each have a frozen `/v1` twin (`PUT /v1/days/:day/facilities/:facility/attendance/:key`,
+The team check-in (`…/attendance-marks`) has no twin. The other three writes each have a frozen `/v1` twin (`PUT /v1/days/:day/facilities/:facility/attendance/:key`,
 `…/desk-links`, `…/reconciliations?facility=`) that copies of the pages from
 before 3.0.0 call. A twin answers the same, with the plain `{ error, code }` body
 instead of problem details and `400` instead of `404` for an unknown day or
@@ -186,9 +193,11 @@ list up to 10 s old; that is why a page reads once more 11 s after a read of eve
 The reads a workbook sees at an event's busiest moment are the sync's (one
 `batchGet` each, about 5 a minute across two events on 3 October 2026), the list's (a
 page reads it on opening and once more 11 s later, then once per nudge, at most one per
-2 s per facility, and when a phone wakes), one per mark, and two per score save. All of
+2 s per facility, and when a phone wakes), one per mark or team check-in, one re-read on the
+marking device once its taps have stopped for 2 s, and two per score save. All of
 them are the service account's, so the Sheets API's *Read requests per minute per
-user* quota is the limit that counts
+user* quota is the limit that counts; the project's is raised to 300 a minute, the project limit
+(requested 5 December 2026, after the Pampanga Inter-Club's 09:00 check-in rush reached 87 a minute)
 ([code and access protection](../specs/implemented/code-and-access-protection-spec.md)).
 
 ### Push
@@ -268,8 +277,13 @@ calls). Its stylesheet is `lib/v1/css/attendance.css`, which a page links after
 its own styles. `createAttendanceView` renders the list, the category bar and
 search, and marks optimistically. Turning a present person's switch off first opens its own
 `<dialog class="att-confirm">` (**Keep present** has focus; Esc and the backdrop keep the mark), and
-marks only on **Mark not present**, and only if that person is still in by then; marking someone in
-never asks. It reads on the events listed under [Push](#push)
+marks only on **Mark not present**, and only if that person is still in by then; marking one person in
+never asks. A card with two or more people not yet in (not withdrawn, not being saved) carries
+**Check in team (N)** on a team event, **Check in both** on a pair; it opens the same dialog, now
+listing the names with **Cancel** focused and a green **Check in N**, and then marks them all in one
+`POST …/attendance-marks` (`markPeople`), putting everyone back if it fails. After a successful mark
+the view re-reads the list once its taps have stopped for `MARK_RELOAD_MS` (2 s), not after every
+tap. It reads on the events listed under [Push](#push)
 (`changed(facility)`, `setLive(open)`, and its own opening, visibility and **Refresh**) and
 sets an interval only when handed a positive `pollMs`, which the apps no longer pass. The
 finished events' `attendance.html` files (Pickle for Sight, Piggleball,

@@ -67,6 +67,7 @@ day-scoped tokens (see [Auth](auth.md)).
 | `PUT /v3/events/{event}/score-entry` | set it | operator | `200 { event, scoreEntry, changed }` | `PUT /v1/events/:event/score-entry` |
 | `GET /v3/days/{day}/facilities/{facility}/people` | list one facility's people and their check-in state | operator or desk | `200` an array of people, `Cache-Control: no-store` | — |
 | `PUT /v3/days/{day}/facilities/{facility}/people/{personKey}/attendance` | mark one person present or not | operator or desk | `200` the row | `PUT /v1/days/:day/facilities/:facility/attendance/:key` |
+| `POST /v3/days/{day}/facilities/{facility}/attendance-marks` | mark several people present or not at once (a whole team); body `{ keys, present }` | operator or desk | `200 { day, facility, present, people, changed, missing }` | — |
 | `POST /v3/days/{day}/attendance/desk-links` | issue a desk link; optional body `{ issuedTo?, note? }` | operator | `201 { token, expiresAt, day, issuedTo, note }` | `POST /v1/days/:day/attendance/desk-links` |
 | `POST /v3/days/{day}/attendance/reconciliations` | update the `ATTENDANCE` roster | operator | `200` | `POST /v1/days/:day/attendance/reconciliations` |
 | `PUT /v3/days/{day}/facilities/{facility}/matches/{matchNumber}/score` | enter, correct or clear a score | operator or scorer | `200` | `PUT /v1/days/:day/facilities/:facility/matches/:matchNumber/score` |
@@ -75,10 +76,10 @@ day-scoped tokens (see [Auth](auth.md)).
 | `PUT /v3/days/{day}/facilities/{facility}/prize-draws/{drawId}/spins/{spin}` | record one spin's winners to `DRAWS` | operator | `200 { day, facility, drawId, spin, rows, created, drawnAt }` | — |
 | `PUT /v3/days/{day}/facilities/{facility}/courts/{court}/match` | put a match on a court, replace it, or clear the court | operator | `200 { day, facility, court, cell, matchNumber, previous, unchanged, sync }` | — |
 
-That is twenty-two routes on eighteen paths. Thirteen are the twin of a frozen route
-(`POST /v3/scoresheets` of two). Nine have none: the `GET`s of visibility, live-push
+That is twenty-three routes on nineteen paths. Thirteen are the twin of a frozen route
+(`POST /v3/scoresheets` of two). Ten have none: the `GET`s of visibility, live-push
 and score-entry, which give each `PUT` its `GET`, the people list, because nothing
-before it read through the API, the court match, which no frozen surface ever offered, the two prize-draw routes (new in 3.9.0) and the two wall routes (new in 3.10.0). Details a twin does not show:
+before it read through the API, the court match, which no frozen surface ever offered, the two prize-draw routes (new in 3.9.0), the two wall routes (new in 3.10.0) and the attendance marks (new in 3.11.0). Details a twin does not show:
 
 - **Sync input moves into a body.** `?facility=` becomes a path segment, and
   `?method=` and the `X-Edit-At` header become `{ "method"?: "sheets" | "csv",
@@ -98,7 +99,10 @@ before it read through the API, the court match, which no frozen surface ever of
 - **Attendance** is a singular sub-resource of the person
   (`…/people/{personKey}/attendance`), replacing `/v1`'s `…/attendance/{key}`. A
   roster update names its facility in a body, `{ "facility": "…" }`; no body
-  means every facility.
+  means every facility. **The attendance marks** (`…/facilities/{facility}/attendance-marks`) are an
+  action `POST` with no `/v1` twin: `{ "keys": [1–60 person keys], "present": true | false }`, one Sheets read
+  and one write for all of them; a key not on the roster is answered in `missing`, not refused. See
+  [Event attendance](event-attendance.md#marking).
 - **The people list** is the array itself, in sheet order, one person per key:
   `{ key, player, teams, categories, present, timeIn, withdrawn, shirt }`. It is read
   from the workbook at most once every 10 s per workbook however many desks ask, and
