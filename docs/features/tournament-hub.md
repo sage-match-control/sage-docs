@@ -252,6 +252,12 @@ with no names yet (an unseeded slot, **TBD**, or a pair listed under its team co
 **›** and does nothing, and neither does a playoff matchup. A team event's Standings
 are unchanged. Control Center's rows open the same way.
 
+**And back.** On the pair's summary card the rank block (its rank and W, L, PF, PA and Q) is a link,
+**See *category* in Standings ›**. It switches to Standings with the pair's category showing (on a phone the
+category is chosen for you; on a computer a category you had hidden shows again), scrolls to the pair's
+round-robin row and rings it in navy. The ring stays until another pair is opened this way or the day changes.
+Control Center's card links the same way.
+
 **A podium on a finished category.** Once a category's result is known, its Standings card opens with a
 **Podium** card before the round-robin tables: gold, silver and bronze with the pairs' names, and under gold
 the final, for example *Beat Makeen Fernandez / Noelle Mercado 11–7 in the final*. A final played as a series

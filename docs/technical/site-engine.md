@@ -96,7 +96,7 @@ offers it.
 | View | Option | What Control Center passes |
 | --- | --- | --- |
 | ticket | `decorate(m)` → `{ className, attrs, metaHTML }`, `teamLogoHTML(code)`, `markPlayer(name, match)` → class | the click-to-score class, attributes and hint; the dual-meet Hub passes club logos; a class on one player's name (Control Center's not-in mark) |
-| Match Finder | `searchHandlers`, `searchHint`, `delegate`, `onSearched()`, `introTop(model)` | the match-number search; the team event's own finder; nothing for `onSearched` (the Hub passes `revealResults`) or `introTop` (the dual-meet Hub passes the club bar; Control Center and every other event draw none) |
+| Match Finder | `searchHandlers`, `searchHint`, `delegate`, `onSearched()`, `introTop(model)`, `onOpenStandings(code)` | the match-number search; the team event's own finder; `onOpenStandings`, Standings on the pair (as the Hub); nothing for `onSearched` (the Hub passes `revealResults`) or `introTop` (the dual-meet Hub passes the club bar; Control Center and every other event draw none) |
 | Live Matches | `facilityExtras(name, model)` with `extrasEl`, `liveRow`, `emptyMatchupHTML`, `teamLogoHTML`, `courtCell(facility, court, match\|null)` → `{ className, attrs, html }` or `null`, `markPlayer(name, match)` → class, `matchNote(match)` → html, `countDone` | the facility progress cards; a team event's rows; the dual-meet Hub's club logos; the **Set match** button on each court's cell (`withCourtCell` adds it to the first `live-court-cell` of a court's row, whichever builder drew it); a class on a name, and html after a row's category and round; `true`, so a done court counts apart from the courts in play |
 | Standings | `dualMeetDesktopLayout` (`'grid'` or `'row'`), `rrBracketLayout` (`'grid'` or `'column'`), `clubLogoHTML`, `unresolved`, `decorateBracketMatch(m)` → `{ className, attrs }`, `markPlayer(name, match\|null)` → class, `onPairSelect(teamCode)`, `podium`, `jumpChips` | the row layout; the dual-meet Hub's single table and logos; the set the label warning reads; the click-to-score class and attributes for a bracket card whose game has a scheduled match; a class on a name in the list view (`null` for a round-robin row, which has no match); `openPairInFinder` for `onPairSelect` (the pair in Match Finder, as the Hub does); nothing for `podium` (the Hub draws a finished category's podium; Control Center has its Awards tab) or `jumpChips` (the dual-meet Hub draws the chips on a phone) |
 | team views | `decorateRow`, `expandAllClass`, `teamLetters`, `searchHint`, `onSearched()`, `podium` | the click-to-score row hook; the Teams tab's button class (Control Center); no team letters and the Hub's own search hint (a team event's Hub); nothing for `onSearched` (the Hub passes `revealResults`); nothing for `podium` (the Hub opens the Standings with the event's podium) |
@@ -830,6 +830,19 @@ same way and calls `revealResults` itself, since it passes the finder no `onSear
 54 px, so a row's height does not change. `_tests/unit/views/standings-open-rows.test.mjs` covers the markup and
 `hub-behaviour.test.mjs` taps a row at a phone and a computer size, with Enter and with the bar showing, and in
 Control Center at both sizes, at a dual meet, and at a team event, which has no open rows.
+
+The way back is Match Finder's `onOpenStandings(code)` option, off by default. With it the finder passes
+`summaryLinks` to `pairResultsHTML`, which calls `pairSummaryHTML(team, model, { links: true })`: the rank block and
+stats become `button.ps-standing[data-pair-standings="<round-robin code>"]` with a `.ps-see` line, *See <category>
+in Standings ›* (`css/finder.css`, the team card's look), and a click on it in the results calls the option.
+`createStandings` returns `showPair(code)`: it keeps `code` as the marked pair (cleared by `reset`), finds its
+category in the standard event's `categoriesMap`, takes it out of the hidden set and makes it the phone's chosen
+category (and the category box's text), redraws, and scrolls `tr.rr-marked` into the middle of the screen. The
+mark reaches the rows as `markTeam`, through `cardOptions()` and `categoryCardHTML`, and in a dual meet's
+`{ ...options }`, to `stageTablesHTML`, which adds `rr-marked` to that pair's round-robin row; `css/standings.css`
+rings it in `--navy` (an outline inside the row, so the win / loss tint stays). The Hub's handler clicks the
+Standings tab, Control Center's calls `showView('standings')`, and each then calls `standings.showPair` when the
+module has it, so a page newer than its cached `standings.js` does nothing worse than open Standings.
 
 ## The podium
 

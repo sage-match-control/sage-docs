@@ -37,6 +37,14 @@ has been replaced.
 
 ---
 
+## [2.141.0] — 2026-12-05
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md), [Control Center](features/control-center.md) and the
+  [engine page](technical/site-engine.md): a pair's summary card in Match Finder links back to Standings
+  (**See *category* in Standings ›**), which opens on the pair's category with its round-robin row ringed.
+
 ## [2.140.0] — 2026-12-05
 
 ### Changed
