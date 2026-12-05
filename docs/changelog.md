@@ -37,6 +37,17 @@ has been replaced.
 
 ---
 
+## [2.139.0] — 2026-12-05
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md) and its [engine page](technical/site-engine.md): a Select table, the
+  standings wall's Select tables and a Select team's summary card have no matchups won–lost (MU) column, since Select
+  ranks by matches won.
+- [Control Center](features/control-center.md) and the [engine page](technical/site-engine.md): at the Pampanga
+  Inter-Club a team's Standings row opens the team in Match Finder with its summary card, and the card's rank block and
+  Progression rows open Standings again, as on the Hub.
+
 ## [2.138.0] — 2026-12-05
 
 ### Changed

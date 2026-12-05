@@ -377,7 +377,13 @@ classes (`.pair-summary.team-summary`, `.ps-*`); its standing block (`button.ts-
 it has no line there; its matches still index its players, so a decider's players find it).
 `createTeams` turns these on with `standingsTabs`, `storageKey` (the browser key, per day), `summaryCard`,
 `onTeamSelect(code)` and `onOpenStandings()`, each off unless given; the Hub (`apps/hub.js`) passes them only for
-an event whose `teamRanking` is `"inter-club"`, so every other team event's Hub and Control Center are unchanged.
+an event whose `teamRanking` is `"inter-club"`. Control Center builds one `createTeams` for every event, so it passes
+`summaryCard` as a function of the model (`hooks.summaryCard` is then a getter, asked at each read) that is true for an
+inter-club event alone, with `onTeamSelect` (its `openTeamInFinder`, `teams.entryForSearchKey('team:<code>')`) and
+`onOpenStandings` (`showView('standings')`); only an inter-club table draws `tr.rr-open`, so every other team event
+is unchanged. A Select table (every row's division `Select`, which ranks by matches won) has no MU column: the
+inter-club table and its key, the standings wall's table and key (`wallTableHTML`, `tableKeyHTML(model, prime,
+select)`), and the summary card, whose stats are then `.ts-stats.ts-stats--4`.
 While the view is the one the day opened on, it follows the play as the stage moves; once the reader picks, it
 stays.
 

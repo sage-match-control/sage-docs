@@ -348,7 +348,9 @@ settles it, and the team typed into the next round shows who went through.
 A **Select** bracket ranks by **matches won** first instead. Two teams level go by their
 head-to-head matchup, or, while they have not met yet, by point differential; three or more by
 point differential across the whole bracket, two left level going to the head-to-head rule, and
-three still level read **Tied** as above.
+three still level read **Tied** as above. Since its record of matchups won decides nothing, a
+Select table has no **MU** column (**Team**, **M**, **PF**, **PA**, **PD**), and neither do the
+standings wall's Select tables nor a Select team's summary card.
 
 **A second round robin.** When an event's bracket winners go on to a second round robin
 (the Pampanga Inter-Club's Choice Round 2), Standings keeps the two rounds apart: a
@@ -421,8 +423,8 @@ team's roster as before, then the same card for their team, then their matches. 
 matchup being played now and its courts, or the next one with its time and courts, the opponent and,
 once begun, the matchup score. Under it: the team's division and its round and bracket, a status
 (**Playing now**, **In Round 2**, **In the Semifinals**, **Champions**, **Did not advance** and so on),
-its rank ("#1 of 4 in Round 2 · Bracket 2") with Matchups, Matches (Match points for a Prime team), PF,
-PA and PD, and **Progression**, a row per stage reached: each round with where the team finished, each
+its rank ("#1 of 4 in Round 2 · Bracket 2") with Matchups (not for a Select team), Matches (Match points
+for a Prime team), PF, PA and PD, and **Progression**, a row per stage reached: each round with where the team finished, each
 playoff matchup with its opponent and result or time. The rank block opens Standings on that round's
 tab with that bracket chosen and the team's row marked; each Progression row opens its own tab and
 bracket. Before the day goes live the card is the next-matchup block alone.
@@ -574,7 +576,7 @@ it back to **Auto**; the wall moves within a second or two (see
 [Control Center § The desk's wall cards](control-center.md#the-desks-wall-cards)). A view fixed in the link wins over
 the card.
 
-Every table lists its teams in rank order, without rank numbers, and shows Matchups and Matches (won–lost; Prime's Match points, and Played, *3 of 4*),
+Every table lists its teams in rank order, without rank numbers, and shows Matchups and Matches (won–lost; Select's Matches alone; Prime's Match points, and Played, *3 of 4*),
 PF, PA and PD, with each bracket's leaders marked: the winner on Day 1, Select's top 2, Prime's
 top 4. Each number has its own column, a rule sets PF, PA and PD apart from the won–lost columns, PD is bold on a light
 band, and a key at the top, under the title and above the tables, says what each column of the division shown counts (Prime's names Pts in place of M,

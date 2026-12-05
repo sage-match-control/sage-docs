@@ -490,8 +490,10 @@ public event page's: see [Tournament Hub](tournament-hub.md).
 At a standard event or a dual meet each named round-robin row ends with a **›** after the quotient, and
 clicking the row (or Enter on it) opens that pair in Match Finder: the summary card with its next match,
 then its tickets, which a signed-in operator can score. On a phone the results land just under the pinned search box; on a
-computer the page goes to the search box. A slot with no names yet has no **›** and does nothing, and a
-team event's Standings have none, as on the Hub.
+computer the page goes to the search box. A slot with no names yet has no **›** and does nothing. At
+the Pampanga Inter-Club a team's row does the same, as on the Hub: it opens the team in Match Finder,
+with its summary card, and the card's rank block and **Progression** rows open Standings again on
+that round and bracket with the team's row marked. Every other team event's Standings rows open nothing.
 
 For an event with attendance, a signed-in operator sees the same greyed names with the amber dot in the
 list view: in the round-robin tables, and in the playoff matchup cards. A round-robin row is not a match,
