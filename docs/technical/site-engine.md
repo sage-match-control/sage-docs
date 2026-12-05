@@ -276,6 +276,10 @@ higher rank and its row marked Tied (*Tied · the organiser's tiebreaker match d
 the tables naming the short labels of the tables shown (`teamStandingsTabsHTML` on a division's tab names that
 division's: Prime's has **Pts** and no **M**, Select's no **Pts**).
 
+`createTeams({ rankNumbers: false })`, which the Hub passes (`apps/hub.js`), sets `hooks.rankNumbers = false`, and
+all three kinds of `groupTableHTML` table then leave the `#` head and every `td.rk` empty: the same order, flags and
+`td.rk` bars (Advances, Tied), no numbers. Control Center leaves it unset and shows them.
+
 Every team bracket table (`groupTableHTML`'s three kinds) builds its Team cell with `teamCellHTML`: a `.gt-team`
 flex box holding the mark, a `.gt-name` (its `title` the full name) and the `.chip`. `css/teams.css` makes the box
 two lines of the name tall (`min-height:2.6em` at the cell's 1.3 line height) and clamps `.gt-name` to two lines
@@ -422,7 +426,8 @@ bar on a computer and the schedule wall's bar. Then the wall's name (`.hw-title`
 also passes the banner's `img[data-organiser]` as `organiser` (`{ src, label, alt }`, the label the attribute's value),
 and the head then carries a `.hw-org` (hidden in the markup) before `.hw-note`: a `.hw-org-label` and an
 `img.hw-org-logo`; `hub-wall.css` shows it on the right (`margin-left:auto`, a rule after it, the logo 4em of its
-0.8em type), inside the head's height. A wall table's columns are a `<colgroup>` (`c-rk`, `c-tm`, `c-wl`, `c-pt`, `c-ms`, `c-pl`) so
+0.8em type), inside the head's height. A wall table is in rank order with no rank column (the leaders' rows are `tr.lead`, and PF's cells carry `.pf` for
+the rule before it). Its columns are a `<colgroup>` (`c-tm`, `c-wl`, `c-pt`, `c-ms`, `c-pl`) so
 their widths are in the table's own type, not a header cell's smaller one; a team's name is a `.tm-in` block on one
 line; a tree box's columns are a `<colgroup>` too (`c-nm`, `c-g`, `c-won`). Round 1's grid and a Day 2 half's
 brackets are `.hw-grid-auto` (`--hw-cols`, 4 until fitted), and at the top of a view, under its title (the

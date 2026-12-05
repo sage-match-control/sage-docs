@@ -37,6 +37,14 @@ has been replaced.
 
 ---
 
+## [2.136.0] — 2026-12-05
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md#at-the-venue-the-crowd-walls-team-events) and its [engine page](technical/site-engine.md): the
+  Hub's bracket tables and the standings wall list the teams in rank order without rank numbers (the wall has no
+  **#** column); Control Center still shows them.
+
 ## [2.135.0] — 2026-12-05
 
 ### Changed

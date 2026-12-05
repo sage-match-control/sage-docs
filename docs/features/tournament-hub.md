@@ -335,7 +335,7 @@ When the playoff is entered as a tiebreaker row, its result settles the tie and 
 clears; its points and wins don't appear in the table.
 
 **Inter-club events.** An event ranked by the inter-club rules (the Pampanga Inter-Club)
-decides a matchup on matches won, and its Bracket tables read **#**, **Team**, **MU**
+decides a matchup on matches won, and its Bracket tables read **Team**, **MU**
 (matchups won–lost), **M** (matches won–lost), **PF**, **PA** and **PD** (point
 differential, PF − PA), with a line above the tables naming each short label. A bracket is
 ranked by matchups won. Two teams level go by their head-to-head matchup, or, while the
@@ -451,8 +451,8 @@ tiebreakers, in order:
    scored in its matches against the others.
 4. **Pair wins** — the number of matches the team won in its bracket.
 
-Teams level on all four stay in the workbook's order. Before the first result
-the tables list the teams without rank numbers. Eight teams reach the
+Teams level on all four stay in the workbook's order. The tables list the teams
+in that order without rank numbers. Eight teams reach the
 **quarterfinals**, seeded 1–8 and paired 3 v 6, 1 v 8, 2 v 7 and 4 v 5. An
 operator enters who they are by typing their letters into the workbook
 against each seed; the site marks those teams **Advances** and never works it
@@ -569,7 +569,7 @@ it back to **Auto**; the wall moves within a second or two (see
 [Control Center § The desk's wall cards](control-center.md#the-desks-wall-cards)). A view fixed in the link wins over
 the card.
 
-Every table shows Matchups and Matches (won–lost; Prime's Match points, and Played, *3 of 4*),
+Every table lists its teams in rank order, without rank numbers, and shows Matchups and Matches (won–lost; Prime's Match points, and Played, *3 of 4*),
 PF, PA and PD, with each bracket's leaders marked: the winner on Day 1, Select's top 2, Prime's
 top 4. Each number has its own column, a rule sets PF, PA and PD apart from the won–lost columns, PD is bold on a light
 band, and a key at the top, under the title and above the tables, says what each column of the division shown counts (Prime's names Pts in place of M,
