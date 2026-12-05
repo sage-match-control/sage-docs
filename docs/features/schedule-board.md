@@ -17,7 +17,8 @@ the venue's screen.
 ## Reading a card
 
 Each card shows the two sides facing each other, the score in the middle, the
-match number, and a small pill for the stage: `RR` for pool play, and a solid
+match number as a dark tab in the card's top-left corner (`#42`, as on Match
+Finder's tickets; a small dark chip on a printed sheet and on the operator board's halves), and a small pill for the stage: `RR` for pool play, and a solid
 pill for a playoff round (`R16`, `QF`, `SF`, `BRONZE`, `FINAL`). A card is in
 one of three states:
 

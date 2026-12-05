@@ -551,8 +551,8 @@ them, inside the header's height.
 
 **Live matches** (`?wall=live`) shows every court the day uses in two columns, courts 1–9 and
 10–18, always in court order. Each court is a face-off card: the court number on a dark tile with **Court** above
-it (orange while a match is on court, faded on an idle court), the pair (WD, MD,
-XD, or a Prime team's **XD decider**) and the bracket on the left; the two teams with their
+it (orange while a match is on court, faded on an idle court), the match number (**#157**, large, white on
+dark, as on Match Finder's tickets), the pair (WD, MD, XD, or a Prime team's **XD decider**) and the bracket; the two teams with their
 players under them, the players in large bold type, and the score between them (**vs** until the
 match is in, then the score in olive with **Final**); the matchup score on the right. An idle
 court reads **No match playing**. On a day with divisions each card carries its division's

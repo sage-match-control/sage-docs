@@ -37,6 +37,15 @@ has been replaced.
 
 ---
 
+## [2.140.0] — 2026-12-05
+
+### Changed
+
+- [Schedule board](features/schedule-board.md), [Tournament Hub](features/tournament-hub.md) and the
+  [engine page](technical/site-engine.md): the match number is a dark corner tab on the schedule board's cards and
+  its wall, as on Match Finder's tickets (a dark chip on paper and on the operator board's halves), and leads the
+  live wall's court cards, large and white on dark.
+
 ## [2.139.0] — 2026-12-05
 
 ### Changed

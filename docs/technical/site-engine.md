@@ -522,6 +522,12 @@ the centred text stays centred. The strip's padding is set by `table.live-table 
 whose selector outranks the shells' own phone rules for the strip, which finished events keep; the
 strip's height is fixed (24px, 22px on a phone) so an idle row keeps the height of a live one.
 
+The schedule board's card (`apps/schedule-board.js`) has the same tab, `.cell-num`, in its own flex line
+(`.cell-top`), not absolutely placed: negative margins take back the cell's padding so it sits flush in the corner
+(`css/schedule-board.css`, the wall's in `--fs` units). On a printed sheet and on the operator board's halves, whose
+cards are measured (`PRINT_CARD_PX`) or centred in a fixed row, it is an ink chip in that line instead. The Hub's
+live wall puts the number first on a court card's line, `.hw-num` before `.hw-pair` (`views/hub-wall.js`).
+
 A ticket's category is `divisionEventLabel` of whichever side's code has one (`.tag.cat`, before the
 round's tag): the category alone, as Live Matches shows it, since a dual meet's club is already on
 each side's code.
