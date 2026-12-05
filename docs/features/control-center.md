@@ -404,8 +404,8 @@ For an event with attendance, a signed-in operator also sees [who is not in
 yet](#who-is-not-in-yet) here: the names greyed with the amber dot, and the **N not in** chip after the
 category and round. Each venue's progress card gains a line, **Still to check in N**, counting the people
 on that venue's list who have not withdrawn and are not in yet; it is left out when everyone is in, and
-until that venue's list has loaded. A team event's court rows have no name marks, but its venue cards
-still carry the **Still to check in** line.
+until that venue's list has loaded. A team event's court rows are marked the same way, as on the operator
+schedule board.
 
 At the Pampanga Inter-Club, the board lays its 18 courts out in two columns on a wide screen, courts 1–9 beside
 courts 10–18, using the screen's full width, so all of them fit a 1920×1080 screen at once; on a narrow

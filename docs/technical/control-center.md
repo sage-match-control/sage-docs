@@ -618,13 +618,14 @@ take two neutral hooks, and the attendance words live here, in `data/` and in `d
   `matchNotInCount` and `facilityNotInCount` answer from it. A name not on the roster is never marked.
 - **The view hooks.** `markPlayer(name, match)` adds a class to a name; `matchNote(match)` adds html after a
   Live Matches row's category and round. They are options of `ticketHTML`, `renderLiveMatches` and
-  `createStandings`, and without them every view returns what it did before. The Hub never passes them.
+  `createStandings`, and of a team event's live rows (`views/teams.js`'s `liveRowHTML`, which Control Center reaches
+  through `teams.liveRow(court, match, null, { markPlayer, matchNote })`), and without them every view returns what it did before. The Hub never passes them.
   Control Center's `attMarkPlayer` returns `att-not-in` only for an unplayed match that is not a series game
   never played; `css/ticket.css` draws the grey name and the amber ring, and `.att-not-in-chip` is the count.
 - **What redraws.** `attMarksChanged()` redraws Match Finder, Live Matches or Standings, whichever is on
   screen, after any list changes what the lookup answers; signing out restarts the reader, which removes every mark
-  at once. A team event's Match Finder, rows and Standings (`views/teams.js`) get no name marks; its venue
-  cards still read **Still to check in**.
+  at once. A team event's Live Matches rows are marked like a standard event's; its Match Finder and Standings
+  (`views/teams.js`) get no name marks, and its venue cards read **Still to check in**.
 
 ## Narrow screens
 

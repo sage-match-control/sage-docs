@@ -37,6 +37,14 @@ has been replaced.
 
 ---
 
+## [2.137.0] — 2026-12-05
+
+### Changed
+
+- [Control Center](features/control-center.md#live-matches) and its [technical page](technical/control-center.md#attendance-marks):
+  a team event's Live Matches rows mark who is not in yet (the greyed names and the **N not in** chip), as the
+  operator schedule board does.
+
 ## [2.136.0] — 2026-12-05
 
 ### Changed
