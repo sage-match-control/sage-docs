@@ -87,7 +87,7 @@ The two divisions share the same shape of team and matchup.
   pair and one XD pair.
 - A matchup is **all three matches, MD + WD + XD**, whatever the first two results are. The team
   that wins 2 of 3 wins the matchup, so a matchup is never level.
-- **Ranking in a round-robin bracket:**
+- **Ranking in a round-robin bracket** (Choice; Select ranks by matches won first, §2.2):
   1. Most matchups won.
   2. Two teams level: their head-to-head matchup. It always has a winner: the two met once, and a
      matchup of three matches is never level. While the bracket is still being played two level
@@ -138,6 +138,17 @@ stage before them.
 
 **Round 1, eliminations:** 22 teams in 4 brackets, each a single round robin: **A 6, B 5, C 5,
 D 6**. The **top 2** of each bracket advance: 8 teams.
+
+**Ranking in a Select bracket** (Q30), matches won first rather than Choice's matchups won:
+
+1. Most matches won, across the whole bracket.
+2. Two teams level: their head-to-head matchup. While the bracket is still being played two level
+   teams may not have met yet: then point differential across the bracket, and two still level keep
+   their sheet order.
+3. Three or more level: point differential across the whole bracket. When it leaves two of them
+   level, those two go to step 2.
+4. Three still level after point differential: the **tiebreaker match** of §2, and the site shows
+   them as **Tied** until it settles the order.
 
 **Quarterfinals**, fixed crossovers, #1 seeds v #2 seeds:
 
@@ -490,7 +501,9 @@ change, built test-first as its own phase before the pages (template §1.2).
    `QF` slot or one starting `S` is Select, one starting `P` is Prime), and applies that
    division's rules.
 4. **The rankings.**
-   - Choice and Select: matchups won; head-to-head for two (two that have not met yet, mid-bracket:
+   - Select: matches won; head-to-head for two (not met yet: point differential); for three or more,
+     point differential, two left level going to the two-team rule, three still level Tied (§2.2).
+   - Choice: matchups won; head-to-head for two (two that have not met yet, mid-bracket:
      matches won then point differential); for three, matches won then **point
      differential**, both over the whole bracket, two left level going to the two-team rule, and three
      still level to a tiebreaker match. Today's `"games"` ranker ranks by matches won, and uses
@@ -1176,6 +1189,7 @@ with the owner's go-ahead past the freeze.
 | — | Can Control Center move the schedule walls, so nobody scrolls them? | Yes. They follow the play (the slot in play, not the clock), and Mission Control's Schedule wall card moves both: ◀, ▶, Hold and Auto (§6.2, §6.5; Phases 2 and 11) |
 | — | Quotient or point differential? | Point differential, everywhere the event ranks or shows points (the note at the top; §5.4) |
 | Q29 | Club logos: each team's logo | One file per team, named by team code (the organiser's `CHOICE/`, `SELECT/` and `PRIME/` folders, 87 teams); keyed by team code in `display.teamLogos` (§5.7, §7.14), so no `club` column |
+| Q30 | Select: matchups won or matches won first? | Matches won, then head-to-head for two (point differential while they have not met) and point differential for three or more (§2.2). Choice keeps matchups won first (§2) |
 
 ---
 

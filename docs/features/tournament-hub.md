@@ -337,13 +337,18 @@ clears; its points and wins don't appear in the table.
 **Inter-club events.** An event ranked by the inter-club rules (the Pampanga Inter-Club)
 decides a matchup on matches won, and its Bracket tables read **Team**, **MU**
 (matchups won–lost), **M** (matches won–lost), **PF**, **PA** and **PD** (point
-differential, PF − PA), with a line above the tables naming each short label. A bracket is
+differential, PF − PA), with a line above the tables naming each short label. A Choice bracket is
 ranked by matchups won. Two teams level go by their head-to-head matchup, or, while the
 bracket is played and the two have not met yet, by matches won across the whole bracket and
 then point differential; three or more by matches won across the whole bracket, then point
 differential, with two left level going to the two-team rule. Three still level once the bracket is played share the higher
 rank and are marked **Tied** (*Tied · the organiser's tiebreaker match decides it*): that match
 settles it, and the team typed into the next round shows who went through.
+
+A **Select** bracket ranks by **matches won** first instead. Two teams level go by their
+head-to-head matchup, or, while they have not met yet, by point differential; three or more by
+point differential across the whole bracket, two left level going to the head-to-head rule, and
+three still level read **Tied** as above.
 
 **A second round robin.** When an event's bracket winners go on to a second round robin
 (the Pampanga Inter-Club's Choice Round 2), Standings keeps the two rounds apart: a

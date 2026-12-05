@@ -37,6 +37,15 @@ has been replaced.
 
 ---
 
+## [2.138.0] — 2026-12-05
+
+### Changed
+
+- [Tournament Hub](features/tournament-hub.md), its [engine page](technical/site-engine.md) and the Pampanga Inter-Club
+  [spec](specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §2.2 (Q30): a Select bracket ranks by matches won
+  first, then head-to-head for two (point differential while they have not met) and point differential for three or
+  more. Choice keeps matchups won first.
+
 ## [2.137.0] — 2026-12-05
 
 ### Changed
