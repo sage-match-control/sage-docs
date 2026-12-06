@@ -250,6 +250,6 @@ See [9. When something's wrong](troubleshooting.md).
 - **Dual meet:** the Awards tab opens with an **Overall Champion** banner naming the club
   with more round-robin wins.
 - **Team:** seed cells and lineups; a matchup is won on total points, or on games won where the event says so; one podium,
-  **Team Championship**.
+  **Team Championship**, or one per division on a day of divisions.
 
 **Next:** [After the event](after-the-event.md).

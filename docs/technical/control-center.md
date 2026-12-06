@@ -826,8 +826,8 @@ What differs for a team event:
 | `renderStandings()` | Calls `createTeams`' `renderStandings` instead of `createStandings`; the category toggle bar and filter stay hidden. Each bracket table is ordered by `teamRankBracket` with the event's `teamScoring` (for `"points"`: points scored, quotient, head-to-head points, pair wins) |
 | Live Matches | `createTeams`' `liveRow` (passed to `renderLiveMatches`): both team names, stage and pair label, running matchup score |
 | Match Finder | `createTeams` is the finder's `delegate`: the team-and-player index (`buildTeamIndex`), its search and the intro's team list; a saved search is `team:<letter>` or `player:<name>`, never a playoff code |
-| `renderAwards` | `buildTeamPodium()` instead of `buildPodiums()` (`domain/awards.js`) |
-| `categoryLabel` (`domain/codes.js`) | `'__team__'` reads *Team Championship* |
+| `renderAwards` | `buildTeamPodiums()` instead of `buildPodiums()` (`domain/awards.js`) |
+| `categoryLabel` (`domain/codes.js`) | `'__team__'` reads *Team Championship*, `'__team__:<division>'` *&lt;division&gt; Team Championship* |
 | `medalRowHTML`, `awardsCardHTML` | Show the team name, with the roster under it |
 | `drawPodiumCard`, `renderWholeTournamentCard` | Draw the team name with the roster beneath (`wrapCanvasList`, breaking only between names); the podium card's fixed-height row uses `fitRosterLines` (24 → 20 → 17px, then "+N more") |
 
@@ -835,8 +835,13 @@ What differs for a team event:
 matchup's winner, silver its loser and bronze the Bronze matchup's winner; each
 is `null` (Pending) until that matchup is final. A tied Final or Bronze sets a
 `warning` naming the matchup's lowest match number and leaves all three
-placings null. `computeOverallChampion` still returns `null` outside a dual
-meet.
+placings null. `buildTeamPodiums()` returns that one podium on a day without
+divisions, and on a day of two or more (`team-division-view.js`'s
+`dayDivisions`) one per division, in the day's division order: `buildTeamPodium()`
+over that division's matchups (`matchupsOfDivision`), with the category
+`__team__:<division>`. `renderAwards` falls back to `buildTeamPodium()` when a
+cached `awards.js` has no `buildTeamPodiums`. `computeOverallChampion` still
+returns `null` outside a dual meet.
 
 On localhost, `?fixture=<name>` loads `/_fixtures/config.json` as the registry
 and `/_fixtures/<eventKey>/<name>.json` as the snapshot, for testing without

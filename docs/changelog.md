@@ -37,6 +37,15 @@ has been replaced.
 
 ---
 
+## [2.146.0] — 2026-12-06
+
+### Fixed
+
+- [Control Center](features/control-center.md), its [technical page](technical/control-center.md) and
+  [Run the day](usage/run-the-day.md): a team day of two or more divisions has one podium per division on the
+  Awards tab (**Select Team Championship**, **Prime Team Championship**), each from its own Final and Bronze
+  (`buildTeamPodiums`), each with its own **Export image**.
+
 ## [2.145.0] — 2026-12-06
 
 ### Changed

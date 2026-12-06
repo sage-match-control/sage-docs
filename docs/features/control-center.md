@@ -290,7 +290,10 @@ button at the top produces a single combined image covering every category
 at once, arranged as a grid so it stays a reasonable shape regardless of how
 many categories the event has.
 
-**Team events** have one podium, **Team Championship**. Gold is the winner of
+**Team events** have one podium, **Team Championship**, or on a day of two or
+more divisions one per division, named for it (**Select Team Championship**,
+**Prime Team Championship**) in the day's division order, each from that
+division's own Final and Bronze. Gold is the winner of
 the Final matchup, silver its loser, and bronze the winner of the Bronze
 matchup, each decided on total points (or, for an event scored on games won, on
 matches won and then total points). A placing reads **Pending** until its
