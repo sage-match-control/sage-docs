@@ -268,8 +268,8 @@ still level kept in sheet order. Once the bracket's matchups are all final the r
 `ties`, `[{ codes, playoff: 'tiebreaker' }]`. A bracket whose rows are all the `Select` division (STANDINGSCSV's
 `division`) is handed by `rankInterClub` itself to the module's private `rankSelect_`, so every caller (the Hub's
 tables, `rankBracket` and the walls) ranks it alike: matches won; two level, their head-to-head matchup if they met,
-else the measure; three or more, the measure, two left going to the two-team rule and three or more still level
-Tied. `measureOf`, `measureText` (`+11`, `−7`, `0`, or
+else the measure; three or more, matchups won then the measure, a step leaving two going to the two-team rule and
+three or more still level Tied. `measureOf`, `measureText` (`+11`, `−7`, `0`, or
 three decimals; `—` before a point), `measureLabel` (`PD` / `Q`) and `measureName` serve the
 tables.
 
@@ -389,7 +389,14 @@ the day is not live. `autoStandingsView` turns them into a `{ tab, choice }`, an
 saved, model)` keeps a saved choice while `autoSignature` (the stage it was saved at) still holds.
 `bracketAdvance(model, round, bracket, division)` finds the slots a bracket feeds from the day's `matchUp`s
 (§4.1's contract: `RR2-<letter>`, `SF-<n>`, `QF-<place><letter>`, a one-bracket division's first playoff stage),
-with each slot's `seedLabels` label and the team typed in. `teamPath(model, base, { settled })` is one team's day: its
+with each slot's `seedLabels` label and the team typed in. A workbook that writes the typed team in place of the
+slot's name (`QF-SC5 v QF-2B` for `QF-1C v QF-2B`) still has its slot found, by position in the division's first
+playoff stage: for `groups` a quarterfinal's side 1 is the bracket's 1st place and side 2 its 2nd; for
+`eliminations` the n-th matchup of k (match order) is seed n v seed 2k + 1 − n. `rankBracket(model, rows, matchups,
+prime, advance, teamOf)` takes those slots: a team typed into one takes that slot's place whatever the rules say,
+the other rows fill the rest in rule order, and a tie with a typed team in it is dropped. The Hub's and Control
+Center's inter-club tables, the standings wall and `teamPath` pass it; Mission Control's `bracketProgressRows` does
+not, so its row still checks the typed team against the rules. `teamPath(model, base, { settled })` is one team's day: its
 division, its latest group standing (rank, record, done, tied, where it goes), its Progression rows (each with
 the `tab` and `choice` it links to), its status and the matchup on court now or next.
 

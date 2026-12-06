@@ -37,6 +37,18 @@ has been replaced.
 
 ---
 
+## [2.145.0] — 2026-12-06
+
+### Changed
+
+- [Pampanga Inter-Club spec](specs/in-progress/pampanga-interclub-year-end-2026-spec.md) §2.2 and the
+  [site engine page](technical/site-engine.md): three or more Select teams level on matches won go by **matchups
+  won** before point differential.
+- The same pages: a team the organiser types into a bracket's quarterfinal slot (Prime: semifinal seed) takes that
+  slot's place on every table, wall and team card, whatever the ranking rules say. A slot whose name the workbook
+  replaced with the team (`QF-SC5 v QF-2B`) is found by its position. Mission Control's bracket row still checks
+  the typed team against the rules.
+
 ## [2.144.0] — 2026-12-06
 
 ### Fixed

@@ -145,10 +145,19 @@ D 6**. The **top 2** of each bracket advance: 8 teams.
 2. Two teams level: their head-to-head matchup. While the bracket is still being played two level
    teams may not have met yet: then point differential across the bracket, and two still level keep
    their sheet order.
-3. Three or more level: point differential across the whole bracket. When it leaves two of them
-   level, those two go to step 2.
+3. Three or more level: matchups won, then point differential, both across the whole bracket. When
+   a step leaves two of them level, those two go to step 2.
 4. Three still level after point differential: the **tiebreaker match** of §2, and the site shows
    them as **Tied** until it settles the order.
+
+**The organiser's entry wins.** Once a team is typed into a bracket's quarterfinal slot (or, in
+Prime, its semifinal seed), every table, wall and team card puts that team in that slot's place,
+whatever the steps above say; the other teams follow by the steps. The workbook writes the team in
+place of the slot's name (`QF-1C v QF-2B` reads `QF-SC5 v QF-2B`), so the site reads the place from
+where it sits: a quarterfinal's first side is a bracket's 1st, its second side the 2nd; Prime's first
+semifinal is seed 1 v seed 4, its second seed 2 v seed 3. Mission Control's bracket row still
+compares the slot with the steps, so a team typed in that the steps don't put there reads
+**type … (it holds …)** for the desk to check.
 
 **Quarterfinals**, fixed crossovers, #1 seeds v #2 seeds:
 
@@ -1189,7 +1198,7 @@ with the owner's go-ahead past the freeze.
 | — | Can Control Center move the schedule walls, so nobody scrolls them? | Yes. They follow the play (the slot in play, not the clock), and Mission Control's Schedule wall card moves both: ◀, ▶, Hold and Auto (§6.2, §6.5; Phases 2 and 11) |
 | — | Quotient or point differential? | Point differential, everywhere the event ranks or shows points (the note at the top; §5.4) |
 | Q29 | Club logos: each team's logo | One file per team, named by team code (the organiser's `CHOICE/`, `SELECT/` and `PRIME/` folders, 87 teams); keyed by team code in `display.teamLogos` (§5.7, §7.14), so no `club` column |
-| Q30 | Select: matchups won or matches won first? | Matches won, then head-to-head for two (point differential while they have not met) and point differential for three or more (§2.2). Choice keeps matchups won first (§2) |
+| Q30 | Select: matchups won or matches won first? | Matches won, then head-to-head for two (point differential while they have not met) and, for three or more, matchups won then point differential (§2.2). Choice keeps matchups won first (§2) |
 
 ---
 
