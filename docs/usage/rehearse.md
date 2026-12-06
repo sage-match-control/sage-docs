@@ -34,10 +34,12 @@ numbers and team codes:
 4. **Team events — lineup and playoff slots.** Enter one matchup's lineup on
    `MatchUps`. Within about 30 seconds the site should show those players' names in
    place of *Lineup not set*. If it doesn't, check `MatchUps` is ticked in **SAGE →
-   Set up live sync**. Then type a team letter into one quarterfinal seed cell on
-   `MatchUps` (see [the seed cells](../features/team-workbook.md#playoff-seed-cells)).
-   That quarterfinal card switches from *Seed n · TBD* to the team's name, and the
-   team gets an **Advances** label. Put the seed number back afterwards.
+   Set up live sync**. Then type a team code into one quarterfinal slot (see
+   [the seed cells](../features/team-workbook.md#playoff-seed-cells), or the event's spec).
+   That quarterfinal card switches from its placeholder to the team's name, and the
+   team gets an **Advances** label. On the Hub its bracket stays in the workbook's order,
+   unranked, until every slot the bracket feeds is typed. Put the placeholder back
+   afterwards.
    - With lineup reveal on, the lineup stays hidden on the Hub and the board while
      Control Center shows it. Tick that matchup's **Show lineup** box and press
      **Resync this day now** (the tick doesn't sync by itself): the names appear.
@@ -100,6 +102,12 @@ a phone:
   chevron: the slim bar carries the tabs in a row, and its own chevron brings the banner back.
 - [ ] **The opening day:** at an event with more than one day, open the Hub in a private window.
   It opens on today's day (before the event, the first day) without a pick.
+- [ ] **Crowd walls** (an event that uses them): open each on the screen it will use. The
+  board's `?wall=1` shows Match B's slot as the slot in play; a team event's Hub
+  `?wall=live&day=<day key>` shows Match B's court, and `?wall=standings&day=<day key>` the
+  standings. At an inter-club event, take the links from Mission Control's **Wall screens**
+  tile, try the **Schedule wall** card's ◀ and ▶ and the **Standings TV** card, and set
+  both back to **Auto**.
 
 ### Check scorer links and attendance
 
@@ -109,7 +117,9 @@ a phone:
   about a minute), and set it back to **Accepting**.
 - [ ] **Attendance:** **Update roster** reports every venue's people. Mark a test person
   in, see it appear in the workbook's `ATTENDANCE` tab, and undo it: turning the switch
-  off asks **Mark … not present?**, and only **Mark not present** clears the mark. For
+  off asks **Mark … not present?**, and only **Mark not present** clears the mark. At a
+  team event, a team's card has **Check in team (n)**: it lists who isn't in yet, asks
+  once and marks them all; mark them not present again afterwards. For
   `"desks"`, **Issue desk link** and open the link on a phone.
 
 ### Check the prize draw, if the event has one
@@ -125,8 +135,10 @@ a phone:
 - [ ] Clear both scores on Match A.
 - [ ] Clear Match B from `Court Control`.
 - [ ] Restore Match C's original team code.
-- [ ] A team event: put every seed cell back to its seed number, clear the test
+- [ ] A team event: put every playoff slot back to its placeholder, clear the test
   lineup, untick any **Show lineup** box you ticked and put back the player's name.
+  Mark any team you checked in not present again, and set the **Schedule wall** and
+  **Standings TV** cards back to **Auto**.
 - [ ] If you rehearsed a prize draw, delete the workbook's `DRAWS` tab, so **Past draws**
   starts empty on the day. The first recorded spin makes the tab again.
 - [ ] **Resync this day now** once more, to publish the reverted state.

@@ -37,6 +37,41 @@ has been replaced.
 
 ---
 
+## [2.148.0] — 2026-12-06
+
+### Changed
+
+- [Team workbook](features/team-workbook.md): matchups of several matches (`display.pairs`), the adapted copies
+  that stand in for a master (Millennium, Ladies' Dink, Pampanga), Pampanga's named playoff slots in
+  `Standings` column N and what typing a slot does, and the team code, `bracket` and `division` formats.
+- [event-data config](technical/event-data-config.md): `teamRanking: "inter-club"` with the Choice, Select and
+  Prime rules, typed slot wins, and the Hub and Control Center features it turns on.
+- [Build the workbooks](usage/build-the-workbooks.md), [Rehearse](usage/rehearse.md) and
+  [Run the day](usage/run-the-day.md): the Pampanga workbook shape, playoff slot placeholders and the hold
+  order, **Check in team**, the crowd walls, the Walls cards and Bracket progress.
+- [Event spec template](specs/event-spec-template.md): questions for venue screens, title artwork and the
+  organiser's logo; the [Team] facts and `events.json` keys for divisions, Round 2, slots, `teamRanking`,
+  `pointMeasure` and `display.teamLogos`.
+- [Ranking rules](specs/not-started/ranking-rules-spec.md): revised against the inter-club rankers, `pointMeasure`,
+  the hold order and typed slots, with three new presets and rules (`muWon`, `matchPoints`, `measure`,
+  `h2hMatchups`), the `inter-club` numbers source, and a division form of `ranking` (a list per division plus a `default`),
+  decided as D6.
+- [Team Tournament Master](specs/not-started/team-tournament-master-spec.md) §2.1 and §4: Pampanga's matchups
+  of two or three matches, divisions, the `RR2` and `TB` stages and named playoff slots.
+- [Calculator team format](specs/not-started/calculator-team-format-spec.md): how the December event ran against
+  its draft; a second group stage is out of scope.
+- [Automated dry run](specs/not-started/automated-dry-run-spec.md): the fixture sets there are now, and the
+  team and inter-club checks.
+
+## [2.147.0] — 2026-12-06
+
+### Changed
+
+- [Team Tournament Master](specs/not-started/team-tournament-master-spec.md) §2.2: in a generated team workbook,
+  the organiser types only the group-stage qualifiers. Every later playoff slot (semifinals, Gold, Bronze) is a
+  formula that takes the winner, or Bronze's loser, at 2 match wins, keeps its placeholder until then, and has
+  an override cell beside it. Q3 is answered; §4, the verify script and Phase 3 follow.
+
 ## [2.146.0] — 2026-12-06
 
 ### Fixed

@@ -5,16 +5,19 @@
 [8. Run the day](../usage/run-the-day.md)
 
 The scoring workbook for a **team event**: named teams meet in **matchups** of
-four matches (men's doubles, women's doubles and two mixed doubles). A group
-stage is followed by playoffs: Quarterfinals, Semifinals, Bronze and Final.
+several matches. PickleDrive's had four (men's doubles, women's doubles and two
+mixed doubles). Other events set their own pairs in their registration
+(`display.pairs`), such as three, or two with a mixed doubles decider at 1–1.
+A group stage is followed by playoffs: Quarterfinals, Semifinals, Bronze and Final.
 
 > **There is no Team Tournament Master yet.** Its
 > [spec](../specs/not-started/team-tournament-master-spec.md) is separate work. A
-> team event's workbook is made today by copying PickleDrive's workbook and
-> clearing its inputs, and **only an event of PickleDrive's shape can be made
-> that way**: 15 teams `A`–`O` in three brackets of five, four pairs per matchup,
-> 152 matches, one venue and 10 courts. Any other shape waits for the master.
-> The steps are in [Usage step 2](../usage/build-the-workbooks.md#team-the-pickledrive-copy).
+> team event's workbook is made today by copying a past event's. An event of
+> PickleDrive's shape (15 teams `A`–`O` in three brackets of five, four pairs per
+> matchup, 152 matches, one venue and 10 courts) copies PickleDrive's workbook and
+> clears its inputs. Any other shape copies the nearest past event's workbook and is
+> adapted by hand, as the Millennium Invitational, Ladies' Dink and the Pampanga
+> Inter-Club were. The steps are in [Usage step 2](../usage/build-the-workbooks.md#team-the-pickledrive-copy).
 
 It is one workbook for the whole event, and it carries the same
 [tabs and SAGE menu](scoring-workbook.md) as the others, with the differences
@@ -66,6 +69,29 @@ and 4 v 5. After each playoff round an operator types the next round's teams
 the same way. When rehearsing, put each seed cell back to its seed number
 afterwards.
 
+The cells above are PickleDrive's. A workbook adapted for another shape has
+its own slot cells, listed in that event's spec. The Pampanga Inter-Club's are
+in `Standings` column N, with named slots (`QF-1A` "1st of A", `SF-S1` "Winner
+of QF1") in place of seed numbers.
+
+What typing a slot does on the pages:
+
+- **The Hub waits for it.** A bracket stays in the workbook's order on the Hub,
+  its standings wall and Match Finder's cards, with no rank and no **Tied**,
+  until every slot it feeds is typed (or, if it feeds none, until its matches
+  are all played). Control Center ranks it live, so type the slots as soon as
+  the bracket ends.
+- **The typed team wins.** At an inter-club event, a team typed into a slot
+  takes that slot's place on every public table, even when the ranking rules
+  say otherwise. Mission Control's **Bracket progress** card still checks it
+  against the rules, and names the team the rules expect.
+- **Each later slot belongs to one matchup.** Semifinal slot *n* is the winner
+  of quarterfinal *n*, Gold's slots the semifinal winners and Bronze's the
+  losers. Read each from its own matchup's result. At the Pampanga Inter-Club's
+  Day 2 the Select semifinal slots were typed in another order, and the wrong
+  teams met. The Team Tournament Master fills these later slots by formula
+  ([spec](../specs/not-started/team-tournament-master-spec.md) §2.2).
+
 ## Why a matchup is won on points
 
 The team with more **total points** across the four matches wins the matchup,
@@ -82,9 +108,11 @@ decide it only when each wins the same number.
 ## Team codes
 
 A team code is `<SIDE>_<PAIR>`: `A_3`, `QF-3_4`, `SF-A_2`, `Fi-J_1`. `PAIR` is the
-pair number in the matchup. `SIDE` is a team letter in the group stage and
-`<stage>-<slot>` in a playoff, where the stage is `QF`, `SF`, `Br` or `Fi` and
-the slot is a seed number until an operator types a team letter over it.
+pair number in the matchup. `SIDE` is a team code in the group stage (letters and
+digits, never a hyphen: `A`, `A1`, `SA1`) and `<stage>-<slot>` after it, where the
+stage is `QF`, `SF`, `Br` or `Fi` (a playoff), `RR2` (a second round robin) or `TB`
+(a tiebreaker match), and the slot is a seed number or a slot name (`1A`, `S1`)
+until an operator types a team code over it.
 
 A playoff matchup that can end level may carry a **tiebreaker row**, coded
 `<SIDE>_TB` on both sides (`QF-1_TB` v `QF-2_TB`) and sharing the matchup's
@@ -98,7 +126,8 @@ quotient. Check that the row reaches the `CSV` tab, which is what the site reads
 in `CSV` whose first team code is `-` isn't a match: the site leaves it off the schedule, the
 match count and the estimated finish, and it doesn't keep the day from finishing.
 
-`STANDINGSCSV`'s `bracket` column is a number (`1`) or one letter (`A`).
+`STANDINGSCSV`'s `bracket` column is a number (`1`), one letter (`A`) or a word
+(`Prime`). An event with divisions adds a `division` column (`Select`, `Prime`).
 
 ---
 **Features:** [The scoring workbook](scoring-workbook.md) · [Tournament Hub § Team events](tournament-hub.md#team-events)

@@ -271,6 +271,12 @@ rests every team one slot after each round-robin matchup, so its round robin tak
 slots; with a **50-minute** break the calculator gives the same 2:50 PM. Prime also shows
 the idle-courts alert with *about 7 slots instead of 8*.
 
+The event itself departed from the draft. Choice played 58 teams in 14 groups (top 1 advancing),
+then a **second round robin** of the 14 winners in 4 groups, then the semifinals, Bronze and Gold:
+114 matchups, 342 matches ([Pampanga Inter-Club](../in-progress/pampanga-interclub-year-end-2026-spec.md) §2.1).
+Select played 22 teams in 4 groups. The model has one group stage, so a second round robin is
+out of scope (§11); the draft rows stay the verification targets.
+
 **3 matches, 2 at a time.** PickleDrive's plan with *P* 3: block 2, the group stage stays
 12 slots, and the idle-courts alert reads *about 10 slots instead of 12*
 (`max(ceil(90 / 10) + 1, 5 × 2)`). With *P* 4 there is no such alert.
@@ -1239,6 +1245,8 @@ Answered by the owner on 2026-11-12:
 - Games to settle teams level in the standings (Ladies' Dink's): the break keeps room for them.
 - Rest between matchups, and gaps inside the playoffs: planned as a longer break (Q10).
 - Several divisions in one plan: a day with two divisions on separate courts is two plans.
+- A second group stage fed by the first (the Pampanga Inter-Club's Choice Round 2). Its slots
+  can be planned as a longer break before the playoffs.
 - Team names, rosters, lineups, row codes, bracket letters, a bracket chart, categories
   inside a team event, a best-of-3 final, a Final without a Bronze.
 - Any change to the Team Tournament Master, the event-site template, `sage-tools-api`,

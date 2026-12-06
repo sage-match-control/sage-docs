@@ -63,9 +63,10 @@ a phone check and judgement calls during play are not automatable.
   `_fixtures/` on localhost via `?fixture=<name>`. The rehearsal's three sheet
   edits (one finished match, one live court, one unmapped category code) only
   exist to produce a snapshot in a known state; a script can build that
-  snapshot directly from the real published one. Of the real events, only
-  PickleDrive has fixtures today (the other set, `attendance-demo-2026`, is
-  a fixture-only event for the attendance pages).
+  snapshot directly from the real published one. Of the real events,
+  PickleDrive and the Pampanga Inter-Club have fixtures (the other sets,
+  `attendance-demo-2026`, `bracket-demo-2026` and `team-demo-2026`, are
+  fixture-only events).
 - **Team codes and player names are often formulas.** Overwriting one in the
   UI deletes the formula. The published snapshot only carries the computed
   value, so restoring from it would leave a plain value behind.
@@ -73,8 +74,10 @@ a phone check and judgement calls during play are not automatable.
   `event-data/config/events.json`. A test of it is a real config change and
   must always end on `auto`.
 - **Per-type branches.** The team-event runbook has extra steps (the
-  `MatchUps` lineup and seed cells, e.g. `D604`), so checks vary by the
-  event's `type`.
+  `MatchUps` lineup and seed cells, e.g. `D604`, or a named playoff slot;
+  **Check in team**; the crowd walls), and an inter-club event more (the
+  Wall screens, Standings TV and Bracket progress cards), so checks vary by
+  the event's `type` and `teamRanking`.
 - **Puppeteer is already a `sage-tools-api` dependency.**
 
 ### Believed, not yet verified

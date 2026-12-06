@@ -41,6 +41,12 @@ show it sooner, for example so players can check their schedule when they arrive
 - Click **Open Tournament Hub** for the public page. It suits a second screen showing
   Standings or Live Matches, or just to confirm it looks like what a player sees.
 - Check the **hub board** is up with this event's QR panel.
+- **Crowd walls.** Any event's board opens as a crowd wall with `?wall=1` (the slot
+  in play and the next three, in large type; each screen picks its courts in the
+  **Courts** filter) or as the operator board with `?halves=1`. A team event's Hub
+  adds two walls: `?wall=live` (every court's match) and `?wall=standings`. At an
+  inter-club event Mission Control's **Wall screens** tile lists every link for the
+  day; check its **Schedule wall** and **Standings TV** cards read **Auto**.
 - A spare screen, tablet or phone can show the time: **Open clock** (under **Pages and
   tools**) shows the event's name above it, then press **Full screen**. It shows the
   device's own time, so check the device's clock. See [Clock](../features/clock.md).
@@ -143,6 +149,10 @@ overwriting it.
   **Accepting** when ready.
 - **A player asking where their match is.** The operator on players and the organizer
   uses Match Finder, in Control Center or on the Hub.
+- **The walls (inter-club events).** The schedule wall follows the play by itself. If it
+  moves on too early or too late, step it with the **Schedule wall** card's ◀ and ▶ (the
+  walls move about 2 s after the last press), or **Hold** it, then press **Auto** to give it
+  back to the play. **Standings TV** picks the standings wall's view the same way.
 
 ## Playoff hand-offs
 
@@ -170,12 +180,22 @@ Then check that the playoff matches show the right names:
 
 ### Team event: the seed cells
 
-When the group stage ends, the operator on scores types each qualifier's team letter into
-its quarterfinal seed cell on `MatchUps`. After each playoff round, enter the next round's teams the same way.
-The site takes every playoff team from those cells and never picks them itself. The cells
-are listed on [the team workbook](../features/team-workbook.md#playoff-seed-cells). Check
-that each card changes from *Seed n · TBD* to the team's name and that the team is marked
-**Advances**.
+When a bracket ends, the operator on scores types each qualifier's team code into its
+playoff slot. After each playoff round, enter the next round's teams the same way. The site
+takes every playoff team from those cells and never picks them itself. The cells are listed
+on [the team workbook](../features/team-workbook.md#playoff-seed-cells), or in the event's
+spec. Check that each card changes from its placeholder to the team's name and that the team
+is marked **Advances**.
+
+- **Type them as soon as the bracket ends.** Until its slots are typed, the Hub keeps the
+  bracket in the workbook's order, unranked.
+- **Each later slot belongs to one matchup.** Semifinal slot *n* is the winner of
+  quarterfinal *n*, Gold the semifinal winners, Bronze the losers. Read each from its own
+  matchup, not from the order the results came in.
+- **At an inter-club event**, Mission Control's **Bracket progress** card names the team to
+  type into each slot and reads **Done** once it's in. A typed team takes the slot's place on
+  every public table and wall at once, even against the rules, so check the card after
+  typing.
 
 A playoff matchup still level after its games plays its tiebreaker row (`TB`), where the
 workbook has one: type the two nominated players into that row, then enter its score like

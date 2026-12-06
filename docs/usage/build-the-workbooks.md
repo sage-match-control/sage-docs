@@ -100,19 +100,26 @@ save and reload. **SAGE → Help** then shows the version you pasted.
 [Step 5](connect-the-workbooks.md) creates the trigger and replaces the copied day key.
 
 **Another shape.** The Millennium Invitational's workbook (8 teams with colour codes,
-one round robin, Bronze and Final) was adapted from a copy of PickleDrive's, and
-Ladies' Dink's (brackets A–D, playoff tiebreaker rows) from a copy of Millennium's.
+one round robin, Bronze and Final) was adapted from a copy of PickleDrive's,
+Ladies' Dink's (brackets A–D, playoff tiebreaker rows) from a copy of Millennium's, and
+the Pampanga Inter-Club's (three divisions over two days, a second round robin, Prime's
+mixed doubles deciders, tiebreaker matches; one workbook per day) from a copy of
+Millennium's too.
 Copy whichever is closest, never editing the source. The event's spec says how the
 format differs from the copied event's and lists what the copy still holds of the old
 event, until each item is fixed. Before connecting it, check:
 
 - every team has a name in `Teams`;
-- `STANDINGSCSV` has one row per team with zero points, a bracket that is a number or
-  one letter, and no row reading `-`;
+- `STANDINGSCSV` has one row per team with zero points, a bracket that is a number,
+  one letter or a word, a `division` where the event has divisions, and no row
+  reading `-`;
 - `CSV` has every match with every score empty, every playoff row reading its seed,
   and any tiebreaker rows coded `<SIDE>_TB` on both sides;
-- the format's rules (pair labels, games or points scoring, lineup rules, lineup
-  reveal) are in the event's registration.
+- the format's rules (pair labels, games or points scoring, the inter-club ranking,
+  point differential, divisions, a second round robin, lineup rules, lineup reveal)
+  are in the event's registration;
+- every playoff slot reads its placeholder, and the event's spec lists each slot's
+  cell and which matchup fills it.
 
 ## Pack `SCHEDULE` (standard only)
 

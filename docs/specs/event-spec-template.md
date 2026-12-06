@@ -58,11 +58,17 @@ and the spec says which.
   | The first serve, if the workbook and pubmat disagree | The go-live time and every timing check |
   | With more than one day: what each day is called (a division, a wave, a generation) | Each day's `label` in `events.json` |
   | A raffle or door-prize draw: whether there is one, on which day, from which names | An operator task and a dry-run check (§8.5); nothing on the site, since the prize draw is a tool that opens on any event |
+  | The venue's screens: how many, and which shows what (the board's `?wall=1` with its courts, the operator board's `?halves=1`, a team event's Hub `?wall=live` and `?wall=standings`) | The screen plan in the dry-run checklist; nothing to build, since every wall is a link |
+  | Whether the pubmat's title is artwork, and whether the organiser is named (**Organized by:** and its logo) | The title graphic and organiser markup in the Hub and the board (`_templates/CLAUDE.md` §2 step 2) |
 
-  **[Team]** also: how teams are ranked (`teamScoring`, `headToHeadQuotient`), the pair labels
-  (`display.pairs`), the playoff seats' labels before they're filled (`display.seedLabels`), team
-  colours (`display.teamColors`), and whether lineups are hidden until shown (`lineupReveal`) or
-  checked (`lineupRules`).
+  **[Team]** also: how teams are ranked (`teamScoring`, `headToHeadQuotient`, or the inter-club
+  rules with `teamRanking`), whether the tables show point differential or the quotient
+  (`pointMeasure`), divisions and their colours (`divisions`), a second round robin (`round2`), the
+  pair labels (`display.pairs`), the playoff seats' labels before they're filled
+  (`display.seedLabels`), team colours (`display.teamColors`) or logos (`display.teamLogos`), and
+  whether lineups are hidden until shown (`lineupReveal`) or checked (`lineupRules`). Also each
+  playoff slot's cell in the workbook and which matchup fills it (semifinal slot *n* is the winner
+  of quarterfinal *n*), for the operators' typing on the day.
   **[Dual meet]** also: each club's code and name, and both clubs' logos.
 
   The answers go in the spec's Questions section, dated.
@@ -387,8 +393,9 @@ From <the pubmat and the event workbook (`Title`, `Variables`, `SCHEDULE`, `CSV`
 > **[Standard]** A table of categories: code, the workbook's name, pairs, round robin (single,
 > double, best-of-3), playoff. Then how the day runs (waves, courts per category, empty courts).
 
-> **[Team]** The teams (code, name, bracket), the matchup shape (how many games, how a matchup is
-> won), the ranking and its ties (`teamScoring`), and the playoff seeding.
+> **[Team]** The teams (code, name, bracket, division), the matchup shape (how many games, how a
+> matchup is won), the ranking and its ties (`teamScoring` or `teamRanking`), and the playoff
+> seeding: a table of every slot, its cell, its placeholder and the matchup that fills it.
 
 > **[Dual meet]** The two clubs (code, name), the categories and how many pairs each club fields,
 > and how the club score is counted.
@@ -488,7 +495,9 @@ const CAT_META = {
 ```
 
 > **[Standard]** / **[Dual meet]** One key per category token (`<DIVISION><EVENT>`).
-> **[Team]** One per bracket (`G1`, or `GA` for a lettered bracket), plus `PO` for the playoffs.
+> **[Team]** One per bracket (`G1`, `GA` for a lettered bracket, `GPrime` for a bracket named by a
+> word), `R2-<n>` per bracket of a second round robin, `TB` for tiebreaker matches, plus `PO` for
+> the playoffs.
 
 **Checks**, each with its expected output: no template example key or house colour left; the
 number of `short:` entries; the font name's count, if one was added.
@@ -549,9 +558,11 @@ console.log(Object.keys(config.events).slice(-2).join(' then '));
 > **[Standard]** `display: { divisions: { <code>: '<label>', … }, events: { MD: "Men's Doubles", … } }`.
 > The key order sets the display order. Add `playoffSeats` only if the workbook has no `seat` column.
 
-> **[Team]** No `divisions`. Add `teamScoring` (and `headToHeadQuotient`) if not points;
-> `display.pairs`, `display.seedLabels`, `display.teamColors` as the owner answered;
-> `lineupReveal` and `lineupRules` if used. Their shapes: `event-data/config/README.md`.
+> **[Team]** No `display.divisions`. Add `teamScoring` (and `headToHeadQuotient`) if not points,
+> or `teamRanking: "inter-club"`; `pointMeasure`, `divisions` (colours, on the event, not under
+> `display`) and `round2` if used; `display.pairs`, `display.seedLabels`, `display.teamColors`
+> or `display.teamLogos` as the owner answered; `lineupReveal` and `lineupRules` if used. Leave
+> each day's `walls` out: Control Center writes it. Their shapes: `event-data/config/README.md`.
 
 > **[Dual meet]** `display: { divisions, events, clubs: { <A>: '<Club A name>', <B>: '<Club B name>' } }`.
 
