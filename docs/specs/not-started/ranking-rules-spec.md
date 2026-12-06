@@ -5,7 +5,8 @@
 > `domain/awards.js`, `views/standings.js`, `views/teams.js`, `data/registry.js`) and
 > `event-data/config/events.json` as of that date. **Revised 2026-12-06** against commit `38a6484`,
 > after the Pampanga Inter-Club added three rankers (`domain/team-ranking.js`), the point measure,
-> the Hub's hold order and the organiser's typed slot. Nothing here is built. It has **no build
+> the Hub's hold order and the organiser's typed slot; later that day §2.3's account of which
+> workbooks rank was corrected, and D7–D8 (head-to-head quotient) added as open. Nothing here is built. It has **no build
 > date**: it waits for an event whose organiser needs rules the presets don't cover (D5). It
 > changes the engine, so it is never merged within 3 days of an event. The owner's decisions are
 > recorded in §10.
@@ -55,10 +56,10 @@ point differential, 6 December 2026). With a list, each would have been a line i
 | `views/teams.js` `groupTableByGamesHTML` | `teamRankBracket(rows, matches, 'games', { headToHeadQuotient, measure })` | the same, with **Tied · playoff** pills from the result's `ties` |
 | `domain/team-stages.js` `rankBracket`, called by `views/teams.js`'s inter-club tables and the standings wall (`views/hub-wall.js`) | `rankInterClub` or `rankPrime(rows, matchups, { measure })`, then the organiser's typed slots (§2.3) | an inter-club event's bracket tables, walls and cards, with **Tied** |
 
-`domain/bracket.js`'s `rankByWinsThenQuotient` is **not** a ranker in this sense. It reproduces
-the workbook's `SORTBYWINS` (wins, then quotient), so that a playoff seat's source tag
-("Br 2 · #1") says the place the sheet seated the pair from. It follows the sheet, not the
-organiser's tiebreakers, and this spec leaves it alone.
+`domain/bracket.js`'s `rankByWinsThenQuotient` is **not** a ranker in this sense. It orders by
+wins, then quotient, the order the Dual Meet Master's `SORTBYWINS` seats a playoff by, so that a
+playoff seat's source tag ("Br 2 · #1") says the place the sheet seated the pair from. It follows
+the sheet, not the organiser's tiebreakers, and this spec leaves it alone.
 
 ### 2.2 The numbers each ranker reads
 
@@ -81,10 +82,19 @@ The rankers differ in their tiebreakers and also in where their numbers come fro
 
 ### 2.3 What decides who advances
 
-The site's ranking is **display only**. The workbook decides who reaches the playoffs: the
-standard generator's `SORTBYWINS` and `fixedSeating_`, and a team workbook's playoff slots the
-organiser fills by hand. The two can already disagree on a head-to-head tie; `rankStandings`'s
-comment says so. A `ranking` list changes what the Hub and Control Center show, not the sheet. An
+The site's ranking is **display only**. The workbook decides who reaches the playoffs, and only one
+kind of workbook ranks at all:
+
+- **Dual meet:** the Dual Meet Master's `SORTBYWINS` named function (wins, then quotient) picks the
+  playoff feeders. It and the site can already disagree on a head-to-head tie; `rankStandings`'s
+  comment says so.
+- **Standard:** the workbook ranks nothing. `standard-tournament-generator.gs` deletes `SORTBYWINS`
+  from the master's copy. The operator types the qualifiers into the qualifier scaffold, reading the
+  order off the standings, so for a standard event the site's ranking is the only ranking code there
+  is. The generator's `fixedSeating_` only says which seat each qualifier takes.
+- **Team:** the organiser types the group-stage qualifiers into the first playoff round's slots, and
+  every later round fills by formula from the scores
+  ([Team Tournament Master](team-tournament-master-spec.md) §2.2). A `ranking` list changes what the Hub and Control Center show, not the sheet. An
 event whose organiser changes the rules that pick playoff feeders needs the sheet's formulas
 changed to match, by hand or by the generator (§11).
 
@@ -196,7 +206,9 @@ number depends on which teams are in the group.
 | `h2hMatchups` | matchups won in final matchups between two members of the group, **only when every two of the group have met**; otherwise every row is level on it, so it never splits the group and the list goes on | **yes** | the inter-club source |
 
 `pf` and `h2hPoints` could serve standard events too, but `STANDINGSCSV` carries no points for a
-pair, so they are team-only until a standard event needs them. A rule that is not available to an
+pair, so they are team-only until a standard event needs them. `h2hQuotient` is different: it needs
+only the scores of the matches between the group's members, which every event's matches carry. Whether
+it becomes available to standard and dual-meet events is open (D7). A rule that is not available to an
 event's type is a configuration error (§3.6).
 
 ### 3.3 Where the numbers come from
@@ -335,7 +347,8 @@ is frozen with that event and is not touched.
 
 ## 4. What does not change
 
-- The workbook, its `SORTBYWINS`, the generator's seating, and who advances (§2.3).
+- The workbooks (the Dual Meet Master's `SORTBYWINS`, the standard generator's seating, a team
+  workbook's playoff slots) and who advances (§2.3).
 - `rankByWinsThenQuotient` and the playoff seats' source tags (§2.1).
 - `teamScoring`: who wins a matchup, the table's columns, the numbers source.
 - Any visible text or layout, apart from the one corner case in D1 and a new Control Center
@@ -456,7 +469,7 @@ When built, in the present tense:
 
 ## 10. Decisions
 
-Decided by the owner on 2026-11-12, D6 on 2026-12-06.
+Decided by the owner on 2026-11-12, D6 on 2026-12-06. D7 and D8 are open.
 
 | # | Question | Decided |
 | --- | --- | --- |
@@ -466,6 +479,8 @@ Decided by the owner on 2026-11-12, D6 on 2026-12-06.
 | D4 | **Describe the rules on the page.** `RANKING_RULES`'s labels could print "Ranked by wins, then head-to-head, then quotient" under each Standings table, from the event's own list. | **Not in this spec**, for the same reason as D3. The labels are built in Phase 1, so it is cheap later. |
 | D5 | **When to build.** | **No date.** The spec waits until an organiser needs rules the presets don't cover, and is built in good time before that event, never within 3 days of one. Phase 1 changes the ranking every standard event uses, so it goes in at least one event before the one that needs it, or is dry-run on that event's fixtures. |
 | D6 | **Per-division lists.** The Pampanga Inter-Club ranks its Select and Prime brackets by different rules, picked today by the division's name written into the engine. A `ranking` keyed by division would let the next event's divisions differ by config, at the cost of a second form to parse and check. | **Yes.** `ranking` has a division form (§3.1): a list per division plus a `default`. The inter-club preset is that form, so the division names leave the engine's ranking code once it is built; `presetFor` keeps them only for an event without a `ranking` key. |
+| D7 | **Head-to-head quotient for standard events.** The owner's order, stated on 23 November 2026 over a UPAP 45+ Mixed Doubles tie, is wins → head-to-head wins → **head-to-head quotient** (points for and against in the level pairs' matches with each other only). The `pairs` preset goes to the overall quotient instead, and §3.2 makes `h2hQuotient` team-only, so the order can't be written. Make `h2hQuotient` available to the `pairs` source, and make the owner's order the `pairs` preset? Changing the preset changes what every standard and dual-meet table shows on a tie that head-to-head wins leave level. | **Open** |
+| D8 | **After head-to-head quotient.** If pairs are still level after it, what decides: the overall quotient, or nothing (they keep their sheet order)? The owner hasn't said. | **Open**; needed only if D7 is yes |
 
 ## 11. Out of scope
 

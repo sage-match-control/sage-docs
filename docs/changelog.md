@@ -37,6 +37,25 @@ has been replaced.
 
 ---
 
+## [2.149.0] — 2026-12-06
+
+### Changed
+
+- [Calculator team format](specs/not-started/calculator-team-format-spec.md): checked against the Pampanga
+  Inter-Club. Its three divisions as played (§1.1), what the model gives for each (§4), and the open questions Q11–Q14:
+  a second round robin, a partial round robin, a gap before each playoff round, and what **Save image** and
+  **Copy text** share for a team plan (§7.5). Dry-run again at the current calculator: E15's anchor moved, the other
+  28 unchanged, the 9 tests pass.
+- [Team Tournament Master](specs/not-started/team-tournament-master-spec.md): §2.3, what the hand-built Pampanga
+  workbooks got wrong, with a verify check for each; a decider is a `_TB` row; rosters of two players per pair,
+  entered pair by pair; per-division inputs, partial and second round robins, and the gap between playoff rounds (§4);
+  the formula-load audit as a design principle; a Pampanga verify scenario; open questions Q6–Q8.
+- [Ranking rules](specs/not-started/ranking-rules-spec.md) §2.3: only the Dual Meet Master ranks (`SORTBYWINS`);
+  a standard workbook ranks nothing, and a team workbook's later playoff slots fill by formula. Open questions D7–D8:
+  head-to-head quotient for standard events, the owner's order.
+
+---
+
 ## [2.148.0] — 2026-12-06
 
 ### Changed

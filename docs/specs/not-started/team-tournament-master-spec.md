@@ -7,7 +7,8 @@
 > owner has to answer first, and the work is large enough that it should be
 > phased (§6) the way the dual-meet generator was. §2.2 (later playoff rounds
 > filled by formula) and §2.1's Pampanga Inter-Club items were added on 2026-12-06, after
-> Pampanga Inter-Club Day 2.
+> Pampanga Inter-Club Day 2, and later that day §2.3 (what the hand-built Pampanga workbooks got
+> wrong), the per-division inputs in §4, the checks in §5 and the open questions Q6–Q8 in §8.
 >
 > Split out of [Team tournament](../implemented/pickledrive-club-anniversary-team-tournament-spec.md)
 > §15 item 5 ("consider a *Team Tournament Master* sheet generator. This event's
@@ -26,7 +27,9 @@ Sheets API reads take up to 58 s on event day.
 
 ## 1. Why a generator, and why now
 
-- The format has been run once. Its workbook is the only specification of itself.
+- The format has been run four times (PickleDrive, the Millennium Invitational, Ladies' Dink and the
+  Pampanga Inter-Club), each workbook after PickleDrive's a copy of an earlier one changed by hand. The workbooks are the
+  only specification of themselves, and a copy changed by hand carries the faults of §2.3.
 - A hand-built workbook cannot carry the fixes in
   [Team workbook recalculation](../implemented/team-workbook-stack-cache-spec.md) (the hidden
   `StackCache` tab, the matchup family reading `MatchLookup`, the 15 unused named functions removed)
@@ -41,7 +44,7 @@ ones `sage-tools-api` and the site depend on):
 | --- | --- | --- |
 | `CSV` | one row per match: `matchNumber`, `matchUp`, `court`, `Schedule`, `CourtAssignment`, `teamCode1`, `team1Player1`, `team1Player2`, `team1Score`, `teamCode2`, … | the sync (`matchesSheetName`) |
 | `STANDINGSCSV` | one row per team and per playoff slot: `teamCode`, `teamName`, `totalPoints`, `totalOpponentPoints`, `quotient`, `bracket` | the sync (`standingsSheetName`) |
-| `Teams` | the roster: eight players per team, with level and gender | the sync (`rosterSheetName`, default `Teams`) |
+| `Teams` | the roster: two players per pair, with level and gender (eight per team at PickleDrive, six in Pampanga's Choice and Select, four in its Prime). The row order sets who plays in which pair (§2.3) | the sync (`rosterSheetName`, default `Teams`) |
 | `MatchUps` | the organiser's entry tab: team names, the group draw, and the playoff seeds (the workbook's entry **is** the decision about who advances) | formulas |
 | `SCHEDULE` | the court-block grid scorers type scores into: 8-column court blocks, two rows per slot, the same geometry every other workbook has ([Control Center score entry](../implemented/control-center-score-entry-spec.md) §3) | scorers, score entry, `sheets-sync.gs` |
 | `Court Control` | which match is on which court now | operators, the schedule board |
@@ -74,8 +77,12 @@ hand. A generated workbook carries these too:
   `SCHEDULE` code reads that cell, so a slot is changed in one place. A slot holds a placeholder
   (`S1`, `P1`) until it is filled.
 
-Tiebreaker rows (codes ending `_TB`) are left out for now, by the owner's decision of
-7 November 2026. They may be added later.
+Tiebreaker rows (codes ending `_TB`) were left out, by the owner's decision of 7 November 2026.
+That decision no longer fits the list above: a decider played only at 1–1 **is** a `_TB` row. Pampanga's
+Prime decider is `PA_TB` v `PB_TB`, in the same `matchUp` as the MD and WD rows, and the site and
+`sage-tools-api` skip it by the existing `_TB` rule once it isn't needed. A generator that makes the
+two-match-and-decider format writes `_TB` rows. Whether it also writes Ladies' Dink's kind, a tiebreaker
+game after a level matchup of an even count, is open (§8, Q6).
 
 ### 2.2 Later playoff rounds fill themselves
 
@@ -113,6 +120,39 @@ Example, for a quarterfinal in `Standings` row 103 (first side's slot `N103`, se
 =IF(M117<>"", M117, IF(E103>=2, N103, IF(I103>=2, N104, "S1")))
 ```
 
+### 2.3 What the hand-built Pampanga workbooks got wrong
+
+The two Pampanga workbooks (58 teams and 342 matches on Day 1; two divisions and 228 matches on Day 2;
+18 courts) were copies of an earlier event's, changed by hand. Each item below was found and fixed by
+hand between 29 November and 4 December. A generated workbook must not have it, and the verify script
+(§5) checks for each one.
+
+- **Roster order.** The order of a team's rows in `Teams` sets its pairs: in Pampanga's workbooks rows
+  1–2 are WD, 3–4 MD, 5 the XD woman and 6 the XD man (Prime: 1–2 WD, 3–4 MD). The organiser's list
+  gives each team as 1–2 MD, 3–4 XD, 5–6 WD (Prime 1–2 MD, 3–4 WD). Pasted in its own order, it pairs
+  players wrongly, and a dozen teams were re-paired on 1–2 December. The generator labels every
+  `Teams` row with its pair, from the pair table, so a roster is entered pair by pair.
+- **The lineup formula.** `MatchUps` column O ("Player") was filled down with the first matchup
+  block's range, so every team showed the first team's players, in `CSV` too. Each block needs its
+  own range. The pair codes in column N (1–6) were typed into every block by hand; the generator
+  writes them, so a matchup names its players before anyone sets a lineup (at Ladies' Dink, unset
+  codes left every match reading *Lineup not set*).
+- **Sizes that didn't follow the event.** `StackCache` stacked courts 1–6 and four stale blocks,
+  not all 18 courts. `CSV` and `MatchLookup` covered row ranges that missed most matches (Day 1's
+  `CSV` found matches 1–6 only). The generator sizes `StackCache`, `CSV`, `MatchLookup` and
+  `Timeline` from the courts and the match count.
+- **Match numbers.** Day 2's `SCHEDULE` had no match numbers (every one `-`), and Day 1's had gaps
+  where copied blocks were cleared. The generator numbers matches 1 to *n* in slot order, then court
+  order.
+- **Headers and codes.** `STANDINGSCSV`'s `bracket` header read `Acket`, then `Bracket` (the site
+  needs `bracket`). Day 2's team codes were `S-A1` (the hyphen breaks a code) and `SCHEDULE` had
+  `p-B`. The generator writes every header and code from one table of constants.
+- **Leftovers.** Earlier copies of tabs (`[INITIAL]`, `[V2]`), stale court blocks beside `SCHEDULE`,
+  and Day 2 starting as a copy of Day 1 with Choice's teams in it. A master holds none.
+- **Values that published badly.** `lineupShown` published `#REF!` on 250 Day 1 rows; `CSV`'s player
+  columns showed `#N/A` and `#REF!` before they were wrapped in `IFERROR`; a name with an empty
+  second part published with a trailing space.
+
 ## 3. The hard constraint: named functions
 
 Named functions cannot be created, edited or deleted through the Sheets API or
@@ -141,12 +181,12 @@ it grows one ([Calculator team format](calculator-team-format-spec.md); §8, Q1)
 | --- | --- |
 | Event title, date, venue/facility | as the other generators; the workbook is renamed `<date> <title> - <FACILITY>` on success |
 | Teams | a name each, and a group (bracket) |
-| Rosters | eight players per team: name, level, gender. Pasted from a sheet or CSV |
-| Pairs per matchup | the pair table (MD, WD, XD, XD at PickleDrive; WD, MD, XD at the Pampanga Inter-Club), and whether the last pair is a decider played only when level |
-| Divisions | optional: each group's division (`Select`, `Prime`), for the `division` column |
-| Courts and slot length | today 10 courts, 25-minute slots; pairs 1–2 of a matchup in one slot and 3–4 in the next |
-| Group stage | round robin within each group: the matchup list and its order |
-| Playoffs | stages (QF, SF, Bronze, Final) and how many advance. The organiser types the group-stage qualifiers into the first playoff round's slots, and every later round fills by formula (§2.2) |
+| Rosters | two players per pair: name, level, gender, entered pair by pair against the labelled `Teams` rows (§2.3). Pasted from a sheet or CSV |
+| Pairs per matchup | the pair table (MD, WD, XD, XD at PickleDrive; WD, MD, XD in Pampanga's Choice and Select; MD, WD and an XD decider in its Prime), and whether the last pair is a decider played only when level (a `_TB` row, §2.1). **Per division** when there are divisions |
+| Divisions | optional: each group's division (`Select`, `Prime`), for the `division` column. Each division has its own pairs per matchup, courts, group stage and playoff: Pampanga's Day 2 workbook held Select (three matches, courts 7–18) and Prime (MD and WD and a decider, courts 1–6) side by side |
+| Courts and slot length | the courts (10 at PickleDrive, 18 at Pampanga, split between divisions) and the slot length (25 minutes at both); how many of a matchup's matches share a slot (PickleDrive pairs 1–2 then 3–4; Pampanga's Select all three at once, its Prime MD and WD, then the decider) |
+| Group stage | a round robin within each group (the matchup list and its order), a **partial round robin** whose matchups are drawn in the workbook (Pampanga's Prime: 7 teams, 4 matchups each), or a **second round robin** of the group winners (Pampanga's Choice: 14 winners in 4 groups, `RR2` codes) |
+| Playoffs | stages (QF, SF, Bronze, Final) and how many advance, and the minutes left before each round (25 at Pampanga). The organiser types the group-stage qualifiers into the first playoff round's slots, and every later round fills by formula (§2.2) |
 | Sync | the facility name and day key, set through **SAGE → Set up live sync** as in every workbook |
 
 ## 5. Design principles (taken from the two existing generators)
@@ -159,7 +199,12 @@ it grows one ([Calculator team format](calculator-team-format-spec.md); §8, Q1)
   published numbers: 152 matches, 38 matchups, QF/SF/Bronze/Final numbering. It also scores the
   playoffs to check §2.2: every later slot holds its placeholder until its matchup is decided, then
   takes the winner (or, for Bronze, the loser) at 2 match wins, and a team in the override cell
-  takes the slot.
+  takes the slot. A second scenario runs at Pampanga's size and shape: Day 1 (58 teams in 14
+  groups, a second round robin, 342 matches on 18 courts) and Day 2 (Select and Prime in one
+  workbook, 228 matches, Prime's `_TB` deciders). Both check every item of §2.3: each `Teams` row's
+  pair label, each team's own players in `CSV`, every court in `StackCache`, every match found in
+  `CSV`, match numbers 1 to *n* with no gap, the exact headers and codes, no tab beyond the
+  master's, and no error value or trailing space in `CSV` or `STANDINGSCSV`.
   `verify-attendance.mjs` also gets a check that no top-level name collides with the
   other `.gs` files, which share one script project per workbook.
 - **Pinned tab GIDs.** `SCHEDULE` and `Court Control` GIDs are pinned in
@@ -168,15 +213,22 @@ it grows one ([Calculator team format](calculator-team-format-spec.md); §8, Q1)
   exactly what [the site template](../implemented/team-tournament-template-spec.md) and Control
   Center's `team` type read; the generator ships with a fixture snapshot of its own
   output so both can be tested without Google.
+- **A light formula load.** The Pampanga audit of 4 December counted 61,083 formulas in Day 1 and
+  54,516 in Day 2; deleting leftovers and unread columns brought them to 48,609 and 40,933. The
+  master starts from the lighter shape and builds in the rewrites the audit proposed but nobody
+  applied: a helper key column for the player-name lookup (`GETPLAYERNAMESBYTEAMCODE`), `CSV`
+  reusing `MatchLookup` with array lookups, `Standings`' totals by `SUMIFS` over a helper winner
+  column, and `Timeline` as one `COUNTIFS` grid. It carries only the live conditional-format rules
+  (`SCHEDULE`'s bracket colours) and none of the dead ones the audit found.
 - **Written as phases**, like the dual-meet generator's three.
 
 ## 6. Phases (proposed)
 
 | Phase | Builds | Done when |
 | --- | --- | --- |
-| 1 | The master workbook (optimised named functions, `StackCache`, prototype tabs) built by hand from the PickleDrive workbook, with `team-workbook-stack-cache-spec` applied. No script yet | A copy of the master, filled by hand, syncs in under 6 s |
-| 2 | `team-generator.gs`: `Teams`, `MatchUps`, `Standings`, `MatchLookup`, `STANDINGSCSV` and `ATTENDANCE` from the sidebar inputs | The verify script reproduces PickleDrive's team rows and standings columns |
-| 3 | The schedule: `SCHEDULE`, `Court Control`, `CSV`, with playoffs | The verify script reproduces PickleDrive's 152 matches, slots and playoff seeds, and the later playoff slots fill by formula (§2.2) |
+| 1 | The master workbook (optimised named functions, `StackCache`, prototype tabs) built by hand from the PickleDrive workbook (or Pampanga's Day 2, Q7), with `team-workbook-stack-cache-spec` applied. No script yet | A copy of the master, filled by hand, syncs in under 6 s |
+| 2 | `team-generator.gs`: `Teams`, `MatchUps`, `Standings`, `MatchLookup`, `STANDINGSCSV` and `ATTENDANCE` from the sidebar inputs | The verify script reproduces PickleDrive's team rows and standings columns, and Pampanga's pair-labelled `Teams` rows and divisions (§2.3) |
+| 3 | The schedule: `SCHEDULE`, `Court Control`, `CSV`, with playoffs | The verify script reproduces PickleDrive's 152 matches, slots and playoff seeds and Pampanga's 342 and 228, with every §2.3 check passing, and the later playoff slots fill by formula (§2.2) |
 | 4 | The calculator's team format and **/copy** handoff, if Q1 is yes | A plan from the calculator opens the master ready to run |
 
 ## 7. Documentation and runbook
@@ -192,10 +244,13 @@ generator is not a deploy and does not bump `package.json`.
 | # | Question | Leaning |
 | --- | --- | --- |
 | Q1 | Does the Tournament Calculator get a team format, or does the sidebar take every input? | Sidebar only at first (phases 1–3); the calculator after |
-| Q2 | Is the format fixed (4 pairs, 8 players, round-robin groups, then playoffs) or configurable? | Configurable pairs and group sizes; fixed playoff shape QF/SF/Bronze/Final |
+| Q2 | Is the format fixed (4 pairs, 8 players, round-robin groups, then playoffs) or configurable? | Configurable pairs and group sizes; fixed playoff shape QF/SF/Bronze/Final. **To revisit:** Pampanga played a second round robin before its semifinals (Choice), a partial round robin and a playoff from the semifinals (Prime), and two divisions of different shapes in one workbook (§4) |
 | Q3 | Who draws the groups and seeds the playoffs: the generator, or the organiser (as today)? | **Answered 6 Dec 2026:** the organiser draws the groups and types the group-stage qualifiers. Every later playoff round fills by formula at 2 match wins, with an override cell for each slot (§2.2). The site never computes who advances |
-| Q4 | Do rosters come in through the sidebar or are they typed into `Teams` afterwards? | Typed or pasted into `Teams`, since captains change them through the day |
+| Q4 | Do rosters come in through the sidebar or are they typed into `Teams` afterwards? | Typed or pasted into `Teams`, since captains change them through the day. Pampanga bears it out: its rosters kept changing until 2 December, three days before the event, and every change was a write to `Teams` |
 | Q5 | Must it work before [Team workbook recalculation](../implemented/team-workbook-stack-cache-spec.md) is applied? | No longer open: it is applied to the PickleDrive workbook, the generator's starting point |
+| Q6 | Besides deciders (`_TB` rows the format needs, §2.1), does the generator write Ladies' Dink's tiebreaker game after a level matchup of an even count, which the 7 November decision left out? | Open |
+| Q7 | Is the master built from the PickleDrive workbook, or from Pampanga's Day 2, which already has divisions, `lineupShown`, named playoff slots, a decider format and the audit's cleanup? | Open. Pampanga's Day 2 is the nearer shape; PickleDrive's is the one §5's first verify scenario reproduces |
+| Q8 | Does the generator pack `SCHEDULE`, or leave it empty for the operator to pack, as the standard generator does? Pampanga's Day 2 was repacked by hand on 1 December (Select in three-court lanes with two matchups interlocked, Prime beside it) | Open |
 
 ## 9. Blocked on
 

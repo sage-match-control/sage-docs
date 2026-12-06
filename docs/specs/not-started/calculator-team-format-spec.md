@@ -9,12 +9,21 @@
 > [Millennium Invitational](../implemented/millennium-invitational-spec.md) (24 October)
 > and [Ladies' Dink](../implemented/ladies-dink-club-tournament-spec.md) (7 November), and
 > the draft plan of a two-day team event on 5–6 December. The owner answered every
-> question on 2026-11-12 (§10).
+> question on 2026-11-12 (§10). **Checked again on 2026-12-06**, after the Pampanga
+> Inter-Club (5–6 December, §1.1): the model reproduces its group-stage slots exactly, and
+> three shapes it played are open questions (§10, Q11–Q13).
 >
 > **Dry-run on 2026-11-12.** Every edit in §5 was applied, exactly as written, to a copy
 > of the calculator at `628412c`; every anchor matched once. §6's test file passed
 > (9 tests) against that copy, and §9's browser checks were made on it at desktop width
 > and 375 px with no console errors.
+>
+> **Dry-run again on 2026-12-06**, at `937d92b`, after the calculator gained **Save image** and
+> **Copy text** (the [share estimate](../implemented/calculator-share-estimate-spec.md)) and the
+> OMD preset. E15's anchor occurred twice there and was moved to a line that occurs once; with
+> that, all 29 edits apply and §6's 9 tests pass. §9's browser checks were not repeated.
+> **Not yet buildable:** the share buttons don't handle a team plan (§7.5), and their edits
+> are still to be written and dry-run (§10, Q14).
 
 Add a third option to the Tournament Calculator's **Format** menu, **Team
 tournament**, so a team event can be planned the way a standard tournament or a dual
@@ -76,8 +85,8 @@ Nothing in `sage-tools-api` or `event-data` changes.
 5. Commit the site change: `Tournament Calculator: team tournament format`.
 6. Report to the owner and wait for the go-ahead to merge and push.
 7. Once the site change is live, make §8's docs changes in `sage-docs` on a branch,
-   commit them as `docs 2.62.0: the calculator's team format` (or the next MINOR
-   version if 2.62.0 is taken), and wait for the go-ahead to push.
+   commit them as `docs x.y.0: the calculator's team format`, *x.y.0* being the next MINOR
+   version after the one at the top of `docs/changelog.md`, and wait for the go-ahead to push.
 
 ### 0.4 Words used
 
@@ -128,6 +137,26 @@ The model is built from these, and each is a test (§4, §6).
 
 The December draft adds a Round of 16 (16 teams: the top 2 of 8 groups) and a
 tiebreaker after any level matchup, group stage included (§4).
+
+The [Pampanga Inter-Club](../in-progress/pampanga-interclub-year-end-2026-spec.md) (5–6 December)
+played three divisions, each its own plan, at 25-minute slots from 9:00 AM on 18 courts. These are
+its workbooks' timetables (Day 2's divisions side by side, on courts of their own):
+
+| | Choice (5 Dec) | Select (6 Dec) | Prime (6 Dec) |
+| --- | --- | --- | --- |
+| Teams, groups | 58 in 14 groups (5-5-4-…-4), the winners into a **second round robin** of 4 groups (4-4-3-3) | 22 in 4 groups (6-6-5-5) | 7 in 1 group, a **partial round robin**: 4 matchups each, drawn in the workbook |
+| Matches per matchup, on court at once | 3 (WD, MD, XD), 3 | 3, 3 | 2 (MD, WD) and an XD decider at 1–1, 2 |
+| Courts | 18 | 12 (7–18) | 6 (1–6) |
+| Playoff | SF, then Bronze + Final, from the second round robin | QF, SF, Bronze + Final | SF, Bronze + Final, a decider in each |
+| Group stage | 92 matchups, 16 slots; second round robin 18 matchups, 3 slots | 50 matchups, 13 slots | 14 matchups, 10 slots |
+| Between rounds | **25 minutes before every round** after the first group stage | 25 minutes before every playoff round | 25 minutes before every playoff round |
+| Matches | 342 | 174 | 54, of which 18 are deciders played only if needed |
+| Workbook's finish | 7:00 PM (played to 6:55 PM) | 4:55 PM (played to 5:53 PM) | 3:40 PM |
+
+The model's sums give every one of those group stages exactly: `ceil(92 / 6)` = 16,
+`max(ceil(18 / 6), 3)` = 3, `ceil(50 / 4)` = 13 and `max(ceil(14 / 3), 4) × 2` = 10. What it can't
+express is the second round robin, the partial round robin and the gap before every playoff round
+(§4, §10 Q11–Q13).
 
 Scoring (points or games won), ranking and tie rules, `_TB` row codes, lettered
 brackets, playoff seeding, lineup rules and lineup reveal are the workbook's and the
@@ -271,11 +300,21 @@ rests every team one slot after each round-robin matchup, so its round robin tak
 slots; with a **50-minute** break the calculator gives the same 2:50 PM. Prime also shows
 the idle-courts alert with *about 7 slots instead of 8*.
 
-The event itself departed from the draft. Choice played 58 teams in 14 groups (top 1 advancing),
-then a **second round robin** of the 14 winners in 4 groups, then the semifinals, Bronze and Gold:
-114 matchups, 342 matches ([Pampanga Inter-Club](../in-progress/pampanga-interclub-year-end-2026-spec.md) §2.1).
-Select played 22 teams in 4 groups. The model has one group stage, so a second round robin is
-out of scope (§11); the draft rows stay the verification targets.
+The event itself departed from the draft (§1.1). Choice played 58 teams in 14 groups (top 1
+advancing), then a **second round robin** of the 14 winners in 4 groups, then the semifinals,
+Bronze and Gold: 114 matchups, 342 matches. Select played 22 teams in 4 groups. Prime played 7
+teams in a partial round robin. And every division left 25 minutes before each playoff round. The
+model as written covers only Select's plan, which it finishes at **4:05 PM** against the workbook's
+4:55 PM, the difference being the two gaps between playoff rounds:
+
+| As played | The model today | With Q11–Q13 |
+| --- | --- | --- |
+| Choice, 7:00 PM | can't be planned: one group stage only | 16 + 3 + 1 + 1 = 21 slots and three 25-minute gaps: **7:00 PM** |
+| Select, 4:55 PM | 13 + 1 + 1 + 1 = 16 slots, one break: **4:05 PM** | the same slots and three gaps: **4:55 PM** |
+| Prime, 3:40 PM | can't be planned: 7 teams in one group is a full round robin of 21 matchups | 10 + 2 + 2 = 14 slots and two gaps: **3:40 PM** |
+
+The draft rows stay the verification targets until the owner answers Q11–Q13; a yes to any adds
+its row here, to §6 and to §9.
 
 **3 matches, 2 at a time.** PickleDrive's plan with *P* 3: block 2, the group stage stays
 12 slots, and the idle-courts alert reads *about 10 slots instead of 12*
@@ -626,10 +665,10 @@ with:
 
 ### E15. recalc: the team format renders its own results
 
-**Insert after** the line containing:
+**Insert before** the line containing:
 
 ```js
-  const dual=cfg.format==='dual';
+  // per-card lines
 ```
 
 Add these lines:
@@ -1133,6 +1172,24 @@ earlier: a court that adds no lane changes nothing. Then `calcTeam`'s notes:
 | tiebreaker `playoffs` / `all` | warn | the slots kept for tiebreakers; the finish assumes all are played |
 | *P* not a multiple of *S*, or tiebreaker `all`, and *X* < the group slots | warn | a tighter schedule could finish the group stage in about *X* slots; *X* = `max( ceil(groupCourtSlots / courts) + 1, R × groupBlock )`, *groupCourtSlots* being the group matches plus their tiebreakers |
 
+### 7.5 Save image and Copy text
+
+The calculator's **Save image** and **Copy text** buttons (the
+[share estimate](../implemented/calculator-share-estimate-spec.md)) send the projected finish and a
+breakdown to an organiser. §5's edits don't reach them yet, and with those edits alone a team plan
+shares wrongly:
+
+- E15 returns from `recalc` before the lines that enable the two buttons and set their help text,
+  so in the team format they keep whatever state the last standard or dual plan left.
+- `buildEstimateSummary` reads `r.per` and `cfg.cats`. For a team plan `r.per` is empty, so the
+  image and the text read *0 pairs* and a **Categories** heading with nothing under it.
+
+What a team estimate shares (proposed; Q14): the same title, date, start, courts, match length,
+finish and verdict, then *T teams · up to N matches (incl. M tiebreakers) · S time slots · play
+time*, then a **Stages** list in place of **Categories**, one line per §3 table row (the Break row
+included), and the footer saying the finish assumes every tiebreaker is played. The edits that do
+it (E30 onward) are written and dry-run with §6's tests extended, before the build starts.
+
 ## 8. Documentation (`sage-docs`)
 
 Make these after the site change is live (§0.3 step 7). Write in the present tense:
@@ -1238,15 +1295,27 @@ Answered by the owner on 2026-11-12:
 | Q9 | A tiebreaker in the group stage? | **Yes**, as *Every matchup* (the December draft's Prime) |
 | Q10 | A rest between a team's matchups? | **No: the calculator is an estimate.** A plan that rests its teams lengthens the break. An input would only approximate it: a simple scheduler needed 10 slots for Prime where the draft manages 9 |
 
+Open, from the Pampanga Inter-Club (§1.1, §4). The build waits for Q14; Q11–Q13 each add an input
+if the answer is yes, and leave §11 as it is if no:
+
+| # | Question | Evidence |
+| --- | --- | --- |
+| Q11 | **A second round robin?** The group winners (or top *k*) play a second group stage in *G₂* groups before the playoff, which then starts from its qualifiers. | Choice: 14 winners in 4 groups, 18 matchups, 3 slots, as the model's own sum gives |
+| Q12 | **A partial round robin?** An input *matchups per team* (empty: a full round robin): the group plays *T × k ÷ 2* matchups in at least *k* rounds. | Prime: 7 teams, 4 matchups each, 14 matchups in 10 slots, as the model's own sum gives |
+| Q13 | **A gap before every playoff round?** Minutes left before each playoff round after the first, beside the break before the playoffs (default 0). | Every Pampanga division left 25 minutes before each round; PickleDrive, Millennium and Ladies' Dink left none |
+| Q14 | **What a team estimate shares**, as proposed in §7.5? | The share buttons came after this spec was written |
+
 ## 11. Out of scope
 
 - Building the schedule (which matchup is on which court in which slot), and any scoring,
   ranking, tie or seeding rule: those are the workbook's and the site's.
 - Games to settle teams level in the standings (Ladies' Dink's): the break keeps room for them.
-- Rest between matchups, and gaps inside the playoffs: planned as a longer break (Q10).
+- Rest between matchups, and gaps inside the playoffs: planned as a longer break (Q10), unless
+  Q13 adds a gap before each playoff round.
 - Several divisions in one plan: a day with two divisions on separate courts is two plans.
-- A second group stage fed by the first (the Pampanga Inter-Club's Choice Round 2). Its slots
-  can be planned as a longer break before the playoffs.
+- A second group stage fed by the first (the Pampanga Inter-Club's Choice Round 2), unless Q11
+  adds it. Until then its slots can be planned as a longer break before the playoffs.
+- A partial round robin (the Pampanga Inter-Club's Prime), unless Q12 adds it.
 - Team names, rosters, lineups, row codes, bracket letters, a bracket chart, categories
   inside a team event, a best-of-3 final, a Final without a Bronze.
 - Any change to the Team Tournament Master, the event-site template, `sage-tools-api`,
@@ -1258,4 +1327,5 @@ Answered by the owner on 2026-11-12:
 [Team Tournament Master](team-tournament-master-spec.md) ·
 [Team tournament event-site template](../implemented/team-tournament-template-spec.md) ·
 [Millennium Invitational](../implemented/millennium-invitational-spec.md) ·
-[Ladies' Dink](../implemented/ladies-dink-club-tournament-spec.md)
+[Ladies' Dink](../implemented/ladies-dink-club-tournament-spec.md) ·
+[Pampanga Inter-Club](../in-progress/pampanga-interclub-year-end-2026-spec.md)
