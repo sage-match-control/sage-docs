@@ -37,6 +37,18 @@ has been replaced.
 
 ---
 
+## [2.144.0] — 2026-12-06
+
+### Fixed
+
+- [Control Center](features/control-center.md) and the [sync pipeline page](technical/sync-pipeline.md): a live
+  socket that misses its pong is replaced at once instead of waiting for the browser's late close event, the
+  browser coming back online reconnects at once, and the **Live updates** line follows the connection as it
+  changes (`createLiveChannel`'s `onStatus`). The attendance signal drops a dead socket the same way.
+- [Control Center](features/control-center.md) and its [technical page](technical/control-center.md): the court
+  dialog's **Next up** no longer offers a match that will never be played, such as a matchup's tiebreaker game once
+  one side has won its other games (`courtSuggestions` applies `unneededSeriesGames`).
+
 ## [2.143.0] — 2026-12-05
 
 ### Changed

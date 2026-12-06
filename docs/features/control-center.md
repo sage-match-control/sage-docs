@@ -100,7 +100,9 @@ it, or reach it with the keyboard, on a computer; tap it on a phone, and tap any
   Below the venues, a **Live updates** line reads **push connected** when
   this page is receiving scores the moment they are published, or **polling
   GitHub (push not connected)** when it is not. In the second case updates
-  still arrive, just 30–60 seconds slower.
+  still arrive, just 30–60 seconds slower. The line changes the moment the
+  connection does; after a network drop the page reconnects within about a
+  minute, or at once when the computer reports it is back online.
 
   **Resync this day now**, right under the venues, pulls a fresh copy from
   the spreadsheet(s) immediately, instead of waiting for the next automatic
@@ -425,7 +427,9 @@ The dialog has three steps:
 
 1. **Pick.** The court's title (with the venue when the event has several), and what is on it
    now. Under **Next up** are the next three matches at that venue that are not played, not on a
-   court and not a BYE, in schedule order and with this court's own scheduled matches first within a
+   court, not a BYE and not one that will never be played (a tiebreaker game whose matchup the other
+   games already settled, a series game after the decider, a tiebreaker match whose teams are not in
+   yet), in schedule order and with this court's own scheduled matches first within a
    time. Choose one, or type a match number. A number that is not at this venue, is a BYE, is already
    on this court, or is on another court (**Clear that court first**) shows why and cannot be
    reviewed. **Clear court** is offered when a match is on the court.

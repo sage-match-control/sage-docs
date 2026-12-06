@@ -838,6 +838,12 @@ has the later `publishedAt`, which catches a push path that has quietly
 stopped while the socket stays open. If GitHub fails (a `404` before a day's
 first archive, say) but a pushed copy exists, the pushed copy is used. With
 the socket down, the page polls GitHub every 10 seconds. A hidden tab closes its socket and reopens it when shown.
+The page sends `ping` every `LIVE_PING_MS` (50 s); with no `pong` within `LIVE_PONG_TIMEOUT_MS` (10 s) it drops
+the socket, detaching its handlers, and opens a new one after the retry delay (about a second), rather than waiting
+for the browser's close event, which on a dead connection (Wi-Fi dropped, laptop asleep) waits for a closing
+handshake that never comes. The browser's `online` event reconnects at once. An optional `onStatus(open)` reports
+each change of state; Control Center redraws its **Live updates** line with it. The attendance signal
+(`lib/v1/data/attendance-signal.js`) drops a socket that misses its pong the same way.
 Pages opened with `?fixture=` on localhost never connect.
 
 `LIVE_BASE_URL` is one constant in every page's shell (and

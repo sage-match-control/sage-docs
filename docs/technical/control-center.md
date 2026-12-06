@@ -478,10 +478,11 @@ disappear with sign-in.
 **The dialog** is `createCourtDialog` in `lib/v1/views/court-dialog.js`, the score dialog's sibling:
 the same `.score-*` frame, the same save, slow-timer (five seconds), two-minute timeout, conflict
 and key-guard code, and the `<dialog id="courtDialog">` markup Control Center carries. Its options are
-the score dialog's, plus `matchesFor(facility)`, `dayMatches()`, `eventType()` and
-`multiFacility()`, and it shares `describeMatchForDialog(m)` with the score dialog. It returns
+the score dialog's, plus `matchesFor(facility)`, `dayMatches()`, `teamCodes()` (the day's `STANDINGSCSV` team codes),
+`eventType()` and `multiFacility()`, and it shares `describeMatchForDialog(m)` with the score dialog. It returns
 `{ open, close, refresh, isOpen }`. The rules it shows (`matchOnCourt`, `courtSuggestions`,
-`courtPickError`, `courtWarnings`, `clearWarnings`) are pure functions in `lib/v1/domain/courts.js`.
+`courtPickError`, `courtWarnings`, `clearWarnings`) are pure functions in `lib/v1/domain/courts.js`; `courtSuggestions` leaves out what
+`unneededSeriesGames` (`domain/series.js`) says is never played, the same rule as the matches-left count.
 Its steps are `pick`, `review`, `saving` and `conflict`. It holds the court's current match and the
 `expected` match number the operator was shown, and `refresh()`, called after every snapshot beside
 the score dialog's, only changes the note ("The published data now shows #N on this court.");
